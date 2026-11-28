@@ -8,6 +8,24 @@ import {
 
 const ordenarRegistros = (a, b) => a.registrado_em.localeCompare(b.registrado_em);
 
+// ----- Cache local: mostra os últimos dados na hora e atualiza em segundo plano -----
+const chaveCache = (uid) => `gymrank:agua:v1:${uid}`;
+function lerCache(uid) {
+  try {
+    const c = JSON.parse(localStorage.getItem(chaveCache(uid)) ?? "null");
+    return c && Array.isArray(c.registros) && Array.isArray(c.metas) ? c : null;
+  } catch {
+    return null;
+  }
+}
+function gravarCache(uid, dados) {
+  try {
+    localStorage.setItem(chaveCache(uid), JSON.stringify(dados));
+  } catch {
+    /* sem armazenamento (aba anônima cheia etc.): segue sem cache */
+  }
+}
+
 // Acompanha a virada do dia no fuso do usuário (confere a cada minuto e ao voltar para a aba)
 function useHoje() {
   const [hoje, setHoje] = useState(hojeISO());
@@ -23,41 +41,49 @@ function useHoje() {
   return hoje;
 }
 
-// diasPlanejados vem do useFichas (dias da semana marcados nas fichas de treino)
-export function useHidratacao({ diasPlanejados = [], fichasCarregando = false } = {}) {
+export function useHidratacao() {
   const { user } = useAuth();
   const uid = user?.id;
   const hoje = useHoje();
 
-  const [registros, setRegistros] = useState([]);
-  const [metas, setMetas] = useState([]);
-  const [dadosCorpo, setDadosCorpo] = useState(null);
-  const [carregando, setCarregando] = useState(true);
+  // Começa com o que estava salvo no aparelho (se houver): a seção aparece na hora
+  const [cache] = useState(() => (uid ? lerCache(uid) : null));
+  const [registros, setRegistros] = useState(cache?.registros ?? []);
+  const [metas, setMetas] = useState(cache?.metas ?? []);
+  const [dadosCorpo, setDadosCorpo] = useState(cache?.dadosCorpo ?? null);
+  const [diasPlanejados, setDiasPlanejados] = useState(cache?.diasPlanejados ?? []);
+  const [carregando, setCarregando] = useState(!cache);
+  const [sincronizado, setSincronizado] = useState(false); // já veio a resposta do servidor?
   const [erro, setErro] = useState("");
-  const [primeiroDia, setPrimeiroDia] = useState(null);
+  const [primeiroDia, setPrimeiroDia] = useState(cache?.primeiroDia ?? null);
   const [primeiraVez, setPrimeiraVez] = useState(false);
   const criandoMeta = useRef(false);
 
   const carregar = useCallback(async () => {
     if (!uid) return;
-    const [r, m, p, inicio] = await Promise.all([
+    // Tudo em paralelo, buscando só as colunas necessárias
+    const [r, m, p, inicio, f] = await Promise.all([
       supabase.from("hidratacao_registros").select("id,data,quantidade_ml,registrado_em")
         .gte("data", addDias(hoje, -6)).order("registrado_em"),
       supabase.from("hidratacao_metas").select("vigente_desde,meta_ml,origem,estimativa_ml").order("vigente_desde"),
       supabase.from("perfis").select("peso_kg,nivel_atividade").eq("user_id", uid).maybeSingle(),
       supabase.from("hidratacao_registros").select("data").order("data").limit(1).maybeSingle(),
+      supabase.from("fichas").select("dias_semana"),
     ]);
     if (r.error || m.error) {
-      setErro("Não foi possível carregar sua hidratação. Tente atualizar a página.");
+      // Se já há dados do cache na tela, mantém e não mostra erro
+      if (!cache) setErro("Não foi possível carregar sua hidratação. Tente atualizar a página.");
     } else {
       setRegistros(r.data ?? []);
       setMetas(m.data ?? []);
       setPrimeiroDia(inicio.data?.data ?? null);
       setErro("");
+      setSincronizado(true);
     }
     setDadosCorpo(p.data ?? {});
+    if (!f.error) setDiasPlanejados([...new Set((f.data ?? []).flatMap((x) => x.dias_semana ?? []))]);
     setCarregando(false);
-  }, [uid, hoje]);
+  }, [uid, hoje, cache]);
 
   useEffect(() => {
     carregar();
@@ -69,6 +95,12 @@ export function useHidratacao({ diasPlanejados = [], fichasCarregando = false } 
     document.addEventListener("visibilitychange", aoVoltar);
     return () => document.removeEventListener("visibilitychange", aoVoltar);
   }, [carregar]);
+
+  // Guarda o estado atual no aparelho para a próxima abertura
+  useEffect(() => {
+    if (!uid || !sincronizado) return;
+    gravarCache(uid, { registros, metas, dadosCorpo, diasPlanejados, primeiroDia });
+  }, [uid, sincronizado, registros, metas, dadosCorpo, diasPlanejados, primeiroDia]);
 
   // ----- Meta -----
   const sugestao = useMemo(
@@ -92,7 +124,8 @@ export function useHidratacao({ diasPlanejados = [], fichasCarregando = false } 
   }, [uid, hoje, sugestao.meta_ml]);
 
   // Primeira visita: grava a estimativa como meta inicial (ela fica no histórico)
-  const pronto = !carregando && !fichasCarregando && dadosCorpo != null && !erro;
+  // Decisões que gravam no banco só depois da resposta do servidor (nunca com base no cache)
+  const pronto = sincronizado && dadosCorpo != null && !erro;
   useEffect(() => {
     if (!pronto || metas.length > 0 || criandoMeta.current) return;
     criandoMeta.current = true;
@@ -146,7 +179,7 @@ export function useHidratacao({ diasPlanejados = [], fichasCarregando = false } 
   );
 
   return {
-    hoje, carregando: carregando || fichasCarregando, erro,
+    hoje, carregando, erro,
     sugestao, metaAtual, meta_ml, resumo, registrosHoje, semana,
     primeiraVez, dispensarBoasVindas: () => setPrimeiraVez(false),
     novaEstimativa, aceitarEstimativa, manterMeta, definirMeta,

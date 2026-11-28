@@ -1,7 +1,6 @@
 import { Link } from "react-router-dom";
 import { Camera, Droplet, Flame, Target } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
-import { useFichas } from "../hooks/useFichas";
 import { ToastProvider } from "../components/Toast";
 import SecaoHidratacao from "../components/hidratacao/SecaoHidratacao";
 import { calcularIdade, calcularTMB, calcularGastoDiario, calcularMeta } from "../lib/calorias";
@@ -15,12 +14,11 @@ function metaDoPerfil(perfil) {
   return { tmb, gasto, meta: calcularMeta(gasto, perfil.objetivo, tmb) };
 }
 
-// Só montado com usuário logado (useFichas e a hidratação dependem do login)
+// Só montado com usuário logado (a hidratação depende do login)
 function HidratacaoDoUsuario() {
-  const f = useFichas();
   return (
     <ToastProvider>
-      <SecaoHidratacao diasPlanejados={f.diasPlanejados} fichasCarregando={f.carregando} />
+      <SecaoHidratacao />
     </ToastProvider>
   );
 }

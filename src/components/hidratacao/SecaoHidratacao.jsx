@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { Suspense, lazy, useCallback, useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   BellRing, CalendarCheck, Check, Clock, Droplet, Droplets, GlassWater, Info, Loader2, Pencil, Plus, RefreshCw, Sparkles, TrendingUp, X,
@@ -6,12 +6,14 @@ import {
 import { useHidratacao } from "../../hooks/useHidratacao";
 import { useToast } from "../Toast";
 import CopoOndas from "./CopoOndas";
-import GraficoSemanal from "./GraficoSemanal";
 import MetaAlcancada from "./MetaAlcancada";
 import { FolhaMeta, FolhaRegistro } from "./FolhasHidratacao";
 import {
   QUANTIDADES_RAPIDAS, cruzouAMeta, formatarHora, formatarLitros, formatarMl, precisaLembrete, ritmoDoDia, validarQuantidade,
 } from "../../lib/hidratacao.js";
+
+// O gráfico (biblioteca recharts) é carregado à parte, sem atrasar o resto da seção
+const GraficoSemanal = lazy(() => import("./GraficoSemanal"));
 
 const COR_NIVEL = { verde: "text-ok-400", azul: "text-azul-300", laranja: "text-brand-400" };
 
@@ -63,8 +65,8 @@ function textoRitmo(r, resumo) {
   return `No ritmo certo. Cerca de ${formatarMl(r.porHora)} por hora mantém você na meta.`;
 }
 
-export default function SecaoHidratacao({ diasPlanejados, fichasCarregando }) {
-  const h = useHidratacao({ diasPlanejados, fichasCarregando });
+export default function SecaoHidratacao() {
+  const h = useHidratacao();
   const { avisar } = useToast();
   const agora = useAgora();
 
@@ -344,7 +346,9 @@ export default function SecaoHidratacao({ diasPlanejados, fichasCarregando }) {
           </div>
         </div>
         <div className="mt-4">
-          <GraficoSemanal dias={semana.dias} hoje={h.hoje} />
+          <Suspense fallback={<div className="h-52 w-full animate-pulse rounded-xl bg-white/5" />}>
+            <GraficoSemanal dias={semana.dias} hoje={h.hoje} />
+          </Suspense>
           <p className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-zinc-500">
             <span className="flex items-center gap-1.5"><span className="size-2.5 rounded-sm bg-azul-500" /> Consumo</span>
             <span className="flex items-center gap-1.5"><span className="size-2.5 rounded-sm bg-ok-400" /> Meta atingida</span>

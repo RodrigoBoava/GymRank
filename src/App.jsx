@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { Suspense, lazy, useEffect } from "react";
 import { Routes, Route, useLocation, useNavigate } from "react-router-dom";
 import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import Navbar from "./components/Navbar";
@@ -6,19 +6,31 @@ import BottomNav from "./components/BottomNav";
 import Rodape from "./components/Rodape";
 import RotaPrivada from "./components/RotaPrivada";
 import Home from "./pages/Home";
-import Ranking from "./pages/Ranking";
-import Calorias from "./pages/Calorias";
-import Login from "./pages/Login";
-import Cadastro from "./pages/Cadastro";
-import EsqueciSenha from "./pages/EsqueciSenha";
-import NovaSenha from "./pages/NovaSenha";
-import Painel from "./pages/Painel";
-import Exercicios from "./pages/Exercicios";
-import Treino from "./pages/Treino";
-import Ficha from "./pages/Ficha";
-import Perfil from "./pages/Perfil";
-import Onboarding from "./pages/Onboarding";
-import NaoEncontrada from "./pages/NaoEncontrada";
+import { Loader2 } from "lucide-react";
+
+// Cada página é baixada só quando for aberta (a Home vem junto, por ser a porta de entrada)
+const Ranking = lazy(() => import("./pages/Ranking"));
+const Calorias = lazy(() => import("./pages/Calorias"));
+const Login = lazy(() => import("./pages/Login"));
+const Cadastro = lazy(() => import("./pages/Cadastro"));
+const EsqueciSenha = lazy(() => import("./pages/EsqueciSenha"));
+const NovaSenha = lazy(() => import("./pages/NovaSenha"));
+const Painel = lazy(() => import("./pages/Painel"));
+const Exercicios = lazy(() => import("./pages/Exercicios"));
+const Treino = lazy(() => import("./pages/Treino"));
+const Ficha = lazy(() => import("./pages/Ficha"));
+const Perfil = lazy(() => import("./pages/Perfil"));
+const Onboarding = lazy(() => import("./pages/Onboarding"));
+const NaoEncontrada = lazy(() => import("./pages/NaoEncontrada"));
+
+function CarregandoPagina() {
+  return (
+    <div className="grid min-h-[50vh] place-items-center" role="status">
+      <Loader2 className="size-8 animate-spin text-brand-500" />
+      <span className="sr-only">Carregando</span>
+    </div>
+  );
+}
 import { useAuth } from "./context/AuthContext";
 import { supabase } from "./lib/supabase";
 import { jaPulou, onboardingCompleto } from "./lib/onboarding";
@@ -78,6 +90,7 @@ export default function App() {
               exit={{ opacity: 0 }}
               transition={{ duration: 0.18 }}
             >
+              <Suspense fallback={<CarregandoPagina />}>
               <Routes location={location}>
                 <Route path="/" element={<Home />} />
                 <Route path="/exercicios" element={<Exercicios />} />
@@ -96,6 +109,7 @@ export default function App() {
 
                 <Route path="*" element={<NaoEncontrada />} />
               </Routes>
+              </Suspense>
             </motion.div>
           </AnimatePresence>
         </div>
