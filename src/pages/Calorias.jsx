@@ -46,16 +46,15 @@ export default function Calorias() {
 
   return (
     <main className="mx-auto max-w-3xl px-4 py-10">
-      <span className="rounded-full bg-azul-500/15 px-2.5 py-0.5 text-xs font-bold text-azul-300">Em breve</span>
-      <h1 className="mt-3 font-display text-4xl font-extrabold uppercase tracking-wide sm:text-5xl">
-        Calorias por <span className="text-brand-500">foto</span>
+      <h1 className="font-display text-4xl font-extrabold uppercase tracking-wide sm:text-5xl">
+        Calorias e <span className="text-azul-400">hidratação</span>
       </h1>
       <p className="mt-2 text-zinc-400">
-        Em breve você fotografa o prato (ou descreve em texto) e a IA estima calorias e macros, comparando com a sua meta do dia.
+        Sua meta de calorias, seu gasto estimado e o controle da água que você bebe no dia.
       </p>
 
       {m && (
-        <div className="mt-8 grid gap-3 sm:grid-cols-2">
+        <div className="mt-6 grid gap-3 sm:grid-cols-2">
           <div className="cartao flex items-center gap-4 p-4">
             <span className="flex size-11 items-center justify-center rounded-xl bg-brand-500/10 text-brand-400"><Target className="size-5" /></span>
             <div>
@@ -77,10 +76,18 @@ export default function Calorias() {
         {carregando ? null : user ? <HidratacaoDoUsuario /> : <ConviteHidratacao />}
       </div>
 
-      <div className="cartao mt-6 flex flex-col items-center gap-3 border-dashed p-10 text-center text-zinc-400">
-        <Camera className="size-10 text-zinc-500" />
-        <p>O envio de foto será liberado junto com a IA de calorias.</p>
-      </div>
+      <section className="cartao mt-4 border-dashed p-5" aria-labelledby="titulo-foto">
+        <div className="flex items-center justify-between gap-3">
+          <h2 id="titulo-foto" className="flex items-center gap-2 font-display text-2xl font-extrabold uppercase tracking-wide">
+            <Camera className="size-5 shrink-0 text-brand-400" />
+            <span>Calorias por <span className="text-brand-500">foto</span></span>
+          </h2>
+          <span className="shrink-0 rounded-full bg-azul-500/15 px-2.5 py-0.5 text-xs font-bold text-azul-300">Em breve</span>
+        </div>
+        <p className="mt-2 text-sm text-zinc-400">
+          Você vai fotografar o prato (ou descrever em texto) e a IA vai estimar calorias e macros, comparando com a sua meta do dia.
+        </p>
+      </section>
     </main>
   );
 }
