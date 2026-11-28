@@ -179,7 +179,7 @@ function Questionario({ user, perfil, recarregarPerfil }) {
               São estimativas e não substituem a avaliação de um médico ou nutricionista.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Link to="/treino" className="btn-primary">Montar meu treino</Link>
+              <Link to="/ficha?aba=treinos" className="btn-primary">Montar meu treino</Link>
               <Link to="/ficha" className="btn-ghost">Ver minha ficha</Link>
             </div>
           </motion.div>

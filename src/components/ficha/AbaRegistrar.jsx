@@ -10,6 +10,13 @@ import { diaDaSemanaId, formatarData, hojeISO } from "../../lib/datas.js";
 import { formatarKg } from "../../lib/cargas.js";
 import { sugerirCarga } from "../../lib/progressao.js";
 
+function textoUltima(linhas) {
+  const ordenadas = [...linhas].sort((a, b) => a.serie_num - b.serie_num);
+  if (ordenadas[0].duracao_min) return `${ordenadas[0].duracao_min} min`;
+  const maior = Math.max(...ordenadas.map((r) => Number(r.carga_total_kg) || 0));
+  return `${ordenadas.length} ${ordenadas.length === 1 ? "série" : "séries"} · até ${formatarKg(maior)}`;
+}
+
 // Resumo curto da sugestão na lista. Mostra só a direção; os números exatos
 // (na unidade de cada equipamento) aparecem ao abrir o exercício.
 function chipSugestao(item, linhas) {
@@ -27,7 +34,7 @@ function chipSugestao(item, linhas) {
   return { texto: "= mantenha a carga e busque as reps", cor: "text-azul-300" };
 }
 
-export default function AbaRegistrar({ f, fichaInicialId, irParaTreinos }) {
+export default function AbaRegistrar({ f, fichaInicialId, irParaTreinos, titulo = "Registrar treino" }) {
   const { avisar } = useToast();
   const [data, setData] = useState(hojeISO());
   const [escolhida, setEscolhida] = useState(fichaInicialId ?? null);
@@ -94,7 +101,7 @@ export default function AbaRegistrar({ f, fichaInicialId, irParaTreinos }) {
 
   return (
     <div>
-      <h2 className="font-display text-3xl font-extrabold uppercase tracking-wide">Registrar treino</h2>
+      {titulo && <h2 className="font-display text-3xl font-extrabold uppercase tracking-wide">{titulo}</h2>}
 
       <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-end">
         <div className="flex-1">
