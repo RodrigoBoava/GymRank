@@ -10,6 +10,8 @@ import Ranking from "./pages/Ranking";
 import Calorias from "./pages/Calorias";
 import Login from "./pages/Login";
 import Cadastro from "./pages/Cadastro";
+import EsqueciSenha from "./pages/EsqueciSenha";
+import NovaSenha from "./pages/NovaSenha";
 import Painel from "./pages/Painel";
 import Exercicios from "./pages/Exercicios";
 import Treino from "./pages/Treino";
@@ -83,6 +85,8 @@ export default function App() {
                 <Route path="/calorias" element={<Calorias />} />
                 <Route path="/login" element={<Login />} />
                 <Route path="/cadastro" element={<Cadastro />} />
+                <Route path="/esqueci-senha" element={<EsqueciSenha />} />
+                <Route path="/nova-senha" element={<NovaSenha />} />
 
                 <Route path="/painel" element={privada(<Painel />)} />
                 <Route path="/treino" element={privada(<Treino />)} />

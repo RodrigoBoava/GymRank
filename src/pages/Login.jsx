@@ -56,6 +56,12 @@ export default function Login() {
           }
         />
 
+        <div className="-mt-1 text-right">
+          <Link to="/esqueci-senha" state={{ email }} className="text-sm font-semibold text-brand-400 hover:underline">
+            Esqueci minha senha
+          </Link>
+        </div>
+
         {erro && (
           <p role="alert" className="rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-sm text-red-300">
             {erro}
