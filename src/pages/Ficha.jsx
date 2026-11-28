@@ -4,6 +4,7 @@ import { CalendarCheck, ClipboardList, PenLine, TrendingUp, UserRound } from "lu
 import { useAuth } from "../context/AuthContext";
 import { useFichas } from "../hooks/useFichas";
 import { ToastProvider } from "../components/Toast";
+import { DescansoProvider } from "../components/ficha/Descanso";
 import AbaTreinos from "../components/ficha/AbaTreinos";
 import AbaRegistrar from "../components/ficha/AbaRegistrar";
 import AbaEvolucao from "../components/ficha/AbaEvolucao";
@@ -75,7 +76,9 @@ export default function Ficha() {
   if (!user) return <Navigate to="/login" replace />;
   return (
     <ToastProvider>
-      <Conteudo />
+      <DescansoProvider>
+        <Conteudo />
+      </DescansoProvider>
     </ToastProvider>
   );
 }

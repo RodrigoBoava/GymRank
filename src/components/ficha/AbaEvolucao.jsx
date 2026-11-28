@@ -6,6 +6,7 @@ import { formatarData } from "../../lib/datas.js";
 import { formatarKg } from "../../lib/cargas.js";
 import { melhoresMarcas, resumirSessoes } from "../../lib/recordes.js";
 import { nomeDoGrupo } from "../../lib/catalogo";
+import VolumeSemanal from "./VolumeSemanal";
 
 const METRICAS = [
   { id: "cargaMax", nome: "Carga máxima", cor: "#ff6a13", unidade: "kg" },
@@ -82,7 +83,12 @@ export default function AbaEvolucao() {
     <div>
       <h2 className="font-display text-3xl font-extrabold uppercase tracking-wide">Evolução</h2>
 
-      <label className="mt-4 block text-xs font-medium text-zinc-400" htmlFor="exercicio-evolucao">Exercício</label>
+      <div className="mt-4">
+        <VolumeSemanal />
+      </div>
+
+      <h3 className="mt-8 font-display text-2xl font-extrabold uppercase tracking-wide">Por exercício</h3>
+      <label className="mt-3 block text-xs font-medium text-zinc-400" htmlFor="exercicio-evolucao">Exercício</label>
       <select id="exercicio-evolucao" value={escolhido ?? ""} onChange={(e) => setEscolhido(e.target.value)}
         className="mt-1 min-h-12 w-full rounded-xl border border-white/10 bg-ink-900 px-3 text-base text-white outline-none focus:border-brand-500">
         {lista.map((x) => (

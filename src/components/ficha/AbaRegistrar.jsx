@@ -8,12 +8,23 @@ import { useToast } from "../Toast";
 import { supabase } from "../../lib/supabase.js";
 import { diaDaSemanaId, formatarData, hojeISO } from "../../lib/datas.js";
 import { formatarKg } from "../../lib/cargas.js";
+import { sugerirCarga } from "../../lib/progressao.js";
 
-function textoUltima(linhas) {
-  const ordenadas = [...linhas].sort((a, b) => a.serie_num - b.serie_num);
-  if (ordenadas[0].duracao_min) return `${ordenadas[0].duracao_min} min`;
-  const maior = Math.max(...ordenadas.map((r) => Number(r.carga_total_kg) || 0));
-  return `${ordenadas.length} ${ordenadas.length === 1 ? "série" : "séries"} · até ${formatarKg(maior)}`;
+// Resumo curto da sugestão na lista. Mostra só a direção; os números exatos
+// (na unidade de cada equipamento) aparecem ao abrir o exercício.
+function chipSugestao(item, linhas) {
+  if (!linhas?.length || item.tipo_carga === "cardio") return null;
+  const lado = linhas.some((l) => l.lado === "ambos") ? "ambos" : "esquerdo";
+  const s = sugerirCarga({
+    series: linhas.filter((l) => l.lado === lado).map((l) => ({ reps: l.repeticoes, kg: l.carga_total_kg })),
+    alvoReps: item.repeticoes,
+    tipo: item.tipo_carga,
+  });
+  if (!s) return null;
+  if (s.acao === "subir") return { texto: "↑ hora de subir a carga", cor: "text-ok-400" };
+  if (s.acao === "reps") return { texto: `↑ tente ${s.alvoReps} reps`, cor: "text-ok-400" };
+  if (s.acao === "reduzir") return { texto: "↓ considere reduzir a carga", cor: "text-brand-400" };
+  return { texto: "= mantenha a carga e busque as reps", cor: "text-azul-300" };
 }
 
 export default function AbaRegistrar({ f, fichaInicialId, irParaTreinos }) {
@@ -124,6 +135,7 @@ export default function AbaRegistrar({ f, fichaInicialId, irParaTreinos }) {
           <ul className="mt-4 space-y-2">
             {itens.map((item) => {
               const r = resumo[item.exercicio];
+              const chip = r && !r.feito ? chipSugestao(item, r.linhasUltima) : null;
               return (
                 <li key={item.id}>
                   <button onClick={() => setAberto(item)}
@@ -136,6 +148,7 @@ export default function AbaRegistrar({ f, fichaInicialId, irParaTreinos }) {
                       <span className="block text-xs text-zinc-500">
                         {r?.ultima ? `Última vez (${formatarData(r.ultima)}): ${textoUltima(r.linhasUltima)}` : "Ainda sem registro anterior"}
                       </span>
+                      {chip && <span className={`mt-0.5 block text-xs font-semibold ${chip.cor}`}>{chip.texto}</span>}
                     </span>
                     <ChevronRight className="size-5 shrink-0 text-zinc-500" />
                   </button>
