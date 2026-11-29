@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { Link, Navigate, useNavigate } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
-import { Activity, CalendarDays, ChevronLeft, Flame, Loader2, Ruler, Scale, Target } from "lucide-react";
+import { Activity, CalendarDays, ChevronLeft, ClipboardList, Flame, Loader2, Ruler, Scale, Sparkles, Target } from "lucide-react";
 import { supabase } from "../lib/supabase";
 import { useAuth } from "../context/AuthContext";
 import Campo from "../components/Campo";
@@ -9,6 +9,7 @@ import { PASSOS, CONDICOES } from "../data/questionario";
 import { marcarPulou, objetivoDaMeta } from "../lib/onboarding";
 import { hojeISO } from "../lib/datas";
 import { calcularIdade, calcularTMB, calcularGastoDiario, calcularMeta } from "../lib/calorias";
+import { nivelAtividadeDosDias } from "../lib/sugestaoTreino.js";
 
 const tituloClasse =
   "font-display text-4xl font-extrabold uppercase leading-[0.95] tracking-wide sm:text-5xl";
@@ -111,7 +112,8 @@ function Questionario({ user, perfil, recarregarPerfil }) {
     const peso = Number(r.peso);
     const altura = Number(r.altura);
     const idade = calcularIdade(r.nascimento);
-    const nivel = r.frequencia ?? "moderado";
+    const dias = Number(r.frequencia) || null;
+    const nivel = dias ? nivelAtividadeDosDias(dias) : "moderado";
     const objetivo = objetivoDaMeta(r.meta);
 
     const { error } = await supabase.from("perfis").upsert({
@@ -122,6 +124,7 @@ function Questionario({ user, perfil, recarregarPerfil }) {
       peso_kg: peso,
       altura_cm: altura,
       nivel_atividade: nivel,
+      dias_treino_semana: dias,
       objetivo,
       meta_principal: r.meta,
       desafio: r.desafio,
@@ -151,7 +154,7 @@ function Questionario({ user, perfil, recarregarPerfil }) {
       <Tela>
         <div className="mx-auto w-full max-w-xl px-4 py-12">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-            <p className="text-sm font-semibold uppercase tracking-wider text-ok-400">Ficha criada</p>
+            <p className="text-sm font-semibold uppercase tracking-wider text-ok-400">Perfil pronto</p>
             <h1 className={`${tituloClasse} mt-2`}>Tudo pronto{primeiroNome ? `, ${primeiroNome}` : ""}!</h1>
             <p className="mt-3 text-zinc-300">Com base nas suas respostas, estas são as suas estimativas diárias:</p>
 
@@ -178,9 +181,30 @@ function Questionario({ user, perfil, recarregarPerfil }) {
             <p className="mt-4 text-xs text-zinc-500">
               São estimativas e não substituem a avaliação de um médico ou nutricionista.
             </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Link to="/ficha?aba=treinos" className="btn-primary">Montar meu treino</Link>
-              <Link to="/ficha" className="btn-ghost">Ver minha ficha</Link>
+            <h2 className="mt-10 font-display text-3xl font-extrabold uppercase tracking-wide">Como quer começar seu treino?</h2>
+            <div className="mt-4 grid gap-3">
+              <Link to="/sugestao-treino" className="group cartao block border border-ok-500/30 p-5 transition hover:border-ok-500/60">
+                <span className="flex items-center gap-3">
+                  <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-ok-500/15 text-ok-400"><Sparkles className="size-5" /></span>
+                  <span className="font-display text-2xl font-extrabold uppercase tracking-wide">Sugerir meu treino</span>
+                </span>
+                <span className="mt-2 block text-sm text-zinc-400">
+                  Deixe que o GymRank monte uma ficha de treinamento personalizada de acordo com seu nível de experiência,
+                  seus objetivos e sua disponibilidade semanal.
+                </span>
+                <span className="btn-primary mt-4 w-full">Gerar minha ficha de treino</span>
+              </Link>
+              <Link to="/ficha?aba=treinos" className="cartao block p-5 transition hover:border-white/25">
+                <span className="flex items-center gap-3">
+                  <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-brand-500/15 text-brand-400"><ClipboardList className="size-5" /></span>
+                  <span className="font-display text-2xl font-extrabold uppercase tracking-wide">Montar meu próprio treino</span>
+                </span>
+                <span className="mt-2 block text-sm text-zinc-400">
+                  Você tem liberdade para criar sua própria rotina, escolhendo os exercícios e organizando seus grupos musculares
+                  da maneira que preferir.
+                </span>
+                <span className="btn-ghost mt-4 w-full">Montar meu treino</span>
+              </Link>
             </div>
           </motion.div>
         </div>

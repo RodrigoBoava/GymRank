@@ -4,8 +4,8 @@ import { Eye, Search } from "lucide-react";
 import { GRUPOS, contarExercicios, normalizar } from "../data/exercicios";
 import DetalheExercicio from "./DetalheExercicio";
 
-export default function SeletorExercicios({ renderAcao }) {
-  const [grupoId, setGrupoId] = useState(GRUPOS[0].id);
+export default function SeletorExercicios({ renderAcao, grupoInicial }) {
+  const [grupoId, setGrupoId] = useState(GRUPOS.some((g) => g.id === grupoInicial) ? grupoInicial : GRUPOS[0].id);
   const [busca, setBusca] = useState("");
   const [aberto, setAberto] = useState(null);
 

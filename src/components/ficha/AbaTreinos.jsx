@@ -1,5 +1,6 @@
 import { useCallback, useState } from "react";
-import { ArrowDown, ArrowUp, Check, ChevronDown, ClipboardList, Loader2, Pencil, Play, Plus, Trash2 } from "lucide-react";
+import { Link, useLocation } from "react-router-dom";
+import { ArrowDown, ArrowUp, Check, ChevronDown, ClipboardList, Loader2, Pencil, Play, Plus, Repeat, Sparkles, StickyNote, Trash2 } from "lucide-react";
 import { motion } from "framer-motion";
 import { DIAS } from "../../data/exercicios";
 import SeletorExercicios from "../SeletorExercicios";
@@ -8,6 +9,7 @@ import Folha from "../Folha";
 import { useToast } from "../Toast";
 import { TIPOS_CARGA } from "../../lib/cargas.js";
 import { infoDoExercicio } from "../../lib/catalogo";
+import { NIVEIS } from "../../lib/sugestaoTreino.js";
 
 const SUGESTOES = ["Peito e Tríceps", "Costas e Bíceps", "Pernas", "Ombros e Abdômen", "Full body"];
 const DESCANSOS = [0, 30, 45, 60, 90, 120, 150, 180, 240, 300];
@@ -33,7 +35,7 @@ function CampoNumero({ rotulo, valor, onChange, onBlur, min = 1, max }) {
   );
 }
 
-function LinhaExercicio({ item, indice, total, f, avisar }) {
+function LinhaExercicio({ item, indice, total, f, avisar, onTrocar }) {
   const cardio = item.tipo_carga === "cardio";
   const info = infoDoExercicio(item.grupo, item.exercicio);
 
@@ -58,6 +60,10 @@ function LinhaExercicio({ item, indice, total, f, avisar }) {
             onClick={() => tentar(() => f.moverExercicio(item.ficha_id, item.id, 1), "Não foi possível reordenar.")}
             className="grid size-9 place-items-center rounded-lg text-zinc-400 hover:bg-white/10 disabled:opacity-30">
             <ArrowDown className="size-4" />
+          </button>
+          <button aria-label={`Trocar ${item.exercicio} por outro exercício`} onClick={onTrocar}
+            className="grid size-9 place-items-center rounded-lg text-zinc-400 hover:bg-white/10">
+            <Repeat className="size-4" />
           </button>
           <button aria-label={`Remover ${item.exercicio}`}
             onClick={() => tentar(() => f.removerExercicio(item.id), "Não foi possível remover.")}
@@ -94,6 +100,17 @@ function LinhaExercicio({ item, indice, total, f, avisar }) {
         )}
       </div>
 
+      <label className="mt-3 flex items-center gap-2 rounded-xl border border-white/10 bg-ink-900 px-3 focus-within:border-brand-500">
+        <StickyNote className="size-4 shrink-0 text-zinc-500" />
+        <span className="sr-only">Observação</span>
+        <input
+          value={item.observacao ?? ""} maxLength={200} placeholder="Observação (ex.: drop-set na última série)"
+          onChange={(e) => f.editarLocal(item.id, { observacao: e.target.value })}
+          onBlur={() => tentar(() => f.salvarExercicio(item.id), "Não foi possível salvar a observação.")}
+          className="min-h-11 w-full bg-transparent text-sm text-white outline-none placeholder:text-zinc-600"
+        />
+      </label>
+
       <div className="mt-3 flex flex-wrap items-center gap-2">
         <BotaoComoFazer grupoId={item.grupo} nome={item.exercicio} />
         <select aria-label="Tipo de carga" value={item.tipo_carga}
@@ -113,7 +130,7 @@ function LinhaExercicio({ item, indice, total, f, avisar }) {
   );
 }
 
-function CartaoFicha({ ficha, f, aberta, onAlternar, onEditar, onAdicionar, onRegistrar, avisar }) {
+function CartaoFicha({ ficha, f, aberta, onAlternar, onEditar, onAdicionar, onTrocar, onRegistrar, avisar }) {
   const itens = f.itensDaFicha(ficha.id);
   const dias = DIAS.filter((d) => ficha.dias_semana.includes(d.id));
 
@@ -126,6 +143,11 @@ function CartaoFicha({ ficha, f, aberta, onAlternar, onEditar, onAdicionar, onRe
             <ChevronDown className={`size-5 text-zinc-500 transition ${aberta ? "rotate-180" : ""}`} />
           </div>
           {ficha.descricao && <p className="text-sm text-zinc-400">{ficha.descricao}</p>}
+          {ficha.origem === "sugerida" && (
+            <p className="mt-1 inline-flex items-center gap-1 rounded-full bg-ok-500/10 px-2 py-0.5 text-[11px] font-bold text-ok-400">
+              <Sparkles className="size-3" /> Sugerida pelo GymRank{ficha.nivel ? ` · ${NIVEIS[ficha.nivel]?.nome ?? ficha.nivel}` : ""}
+            </p>
+          )}
           <div className="mt-2 flex flex-wrap items-center gap-1.5">
             {dias.length > 0
               ? dias.map((d) => <span key={d.id} className="rounded-full bg-azul-500/15 px-2.5 py-0.5 text-xs font-bold text-azul-300">{d.curto}</span>)
@@ -147,7 +169,7 @@ function CartaoFicha({ ficha, f, aberta, onAlternar, onEditar, onAdicionar, onRe
           ) : (
             <ul className="space-y-3">
               {itens.map((item, i) => (
-                <LinhaExercicio key={item.id} item={item} indice={i} total={itens.length} f={f} avisar={avisar} />
+                <LinhaExercicio key={item.id} item={item} indice={i} total={itens.length} f={f} avisar={avisar} onTrocar={() => onTrocar(item)} />
               ))}
             </ul>
           )}
@@ -165,14 +187,18 @@ function CartaoFicha({ ficha, f, aberta, onAlternar, onEditar, onAdicionar, onRe
 
 export default function AbaTreinos({ f, irParaRegistrar }) {
   const { avisar } = useToast();
+  const { state } = useLocation();
+  const [recemSugerida, setRecemSugerida] = useState(Boolean(state?.sugestaoSalva));
   const [abertaId, setAbertaId] = useState(null);
   const [form, setForm] = useState(null); // { id?, nome, descricao, dias }
   const [seletorId, setSeletorId] = useState(null);
+  const [trocando, setTrocando] = useState(null); // exercício a substituir
   const [salvando, setSalvando] = useState(false);
   const [confirmaExclusao, setConfirmaExclusao] = useState(false);
 
   const fecharForm = useCallback(() => { setForm(null); setConfirmaExclusao(false); }, []);
   const fecharSeletor = useCallback(() => setSeletorId(null), []);
+  const fecharTroca = useCallback(() => setTrocando(null), []);
 
   const novaFicha = () => setForm({ nome: proximoNome(f.fichas), descricao: "", dias: [] });
   const alternarDia = (id) =>
@@ -219,15 +245,32 @@ export default function AbaTreinos({ f, irParaRegistrar }) {
           <h2 className="font-display text-3xl font-extrabold uppercase tracking-wide">Meus treinos</h2>
           <p className="text-sm text-zinc-400">Monte fichas como Treino A, B e C, com os dias da semana.</p>
         </div>
-        <button onClick={novaFicha} className="btn-primary btn-sm shrink-0"><Plus className="size-5" /> Nova ficha</button>
+        <div className="flex shrink-0 flex-col gap-2 sm:flex-row">
+          <Link to="/sugestao-treino" className="btn-ghost btn-sm"><Sparkles className="size-4 text-ok-400" /> Sugerir treino</Link>
+          <button onClick={novaFicha} className="btn-primary btn-sm"><Plus className="size-5" /> Nova ficha</button>
+        </div>
       </div>
+
+      {recemSugerida && (
+        <div className="mt-5 flex items-start gap-3 rounded-2xl border border-ok-500/30 bg-ok-500/10 p-4 text-sm">
+          <Sparkles className="mt-0.5 size-5 shrink-0 text-ok-400" />
+          <p className="flex-1 text-zinc-200">
+            <strong className="text-white">Sua ficha está pronta!</strong> Abra cada treino para trocar exercícios, mudar séries,
+            repetições, descanso e observações. Tudo é salvo automaticamente.
+          </p>
+          <button onClick={() => setRecemSugerida(false)} aria-label="Fechar aviso" className="-m-1 grid size-8 place-items-center rounded-full text-zinc-400 hover:bg-white/10">✕</button>
+        </div>
+      )}
 
       {f.fichas.length === 0 ? (
         <div className="cartao mt-6 p-8 text-center">
           <ClipboardList className="mx-auto size-12 text-brand-400" />
           <p className="mt-3 font-semibold">Você ainda não tem nenhuma ficha</p>
-          <p className="mt-1 text-sm text-zinc-400">Exemplo: Treino A (Peito e Tríceps), Treino B (Costas e Bíceps), Treino C (Pernas).</p>
-          <button onClick={novaFicha} className="btn-primary mt-5">Criar minha primeira ficha</button>
+          <p className="mt-1 text-sm text-zinc-400">Receba uma ficha A/B/C montada para o seu nível ou crie a sua do zero.</p>
+          <div className="mt-5 flex flex-col justify-center gap-2 sm:flex-row">
+            <Link to="/sugestao-treino" className="btn-primary"><Sparkles className="size-5" /> Gerar minha ficha de treino</Link>
+            <button onClick={novaFicha} className="btn-ghost">Montar do zero</button>
+          </div>
         </div>
       ) : (
         <ul className="mt-6 space-y-4">
@@ -237,6 +280,7 @@ export default function AbaTreinos({ f, irParaRegistrar }) {
               onAlternar={() => setAbertaId(abertaId === ficha.id ? null : ficha.id)}
               onEditar={() => setForm({ id: ficha.id, nome: ficha.nome, descricao: ficha.descricao ?? "", dias: ficha.dias_semana })}
               onAdicionar={() => setSeletorId(ficha.id)}
+              onTrocar={(item) => setTrocando(item)}
               onRegistrar={() => irParaRegistrar(ficha.id)}
             />
           ))}
@@ -319,6 +363,35 @@ export default function AbaTreinos({ f, irParaRegistrar }) {
             )
           }
         />
+      </Folha>
+
+      {/* Trocar um exercício por outro (mantém séries, repetições, descanso e posição) */}
+      <Folha aberta={!!trocando} onFechar={fecharTroca} titulo={trocando ? `Trocar: ${trocando.exercicio}` : "Trocar exercício"}>
+        {trocando && (
+          <SeletorExercicios
+            grupoInicial={trocando.grupo}
+            renderAcao={(grupo, nome) =>
+              nome === trocando.exercicio ? (
+                <span className="shrink-0 text-xs font-semibold text-zinc-500">Atual</span>
+              ) : (
+                <button
+                  onClick={async () => {
+                    try {
+                      await f.substituirExercicio(trocando.id, grupo.id, nome);
+                      avisar(`Trocado por ${nome}.`);
+                      setTrocando(null);
+                    } catch (e) {
+                      avisar(e?.message === "Este exercício já está na ficha" ? e.message : "Não foi possível trocar o exercício.", "erro");
+                    }
+                  }}
+                  className="btn-primary min-h-9 rounded-lg px-2.5 py-1 text-xs"
+                >
+                  <Repeat className="size-4" /> Usar este
+                </button>
+              )
+            }
+          />
+        )}
       </Folha>
     </div>
   );

@@ -218,6 +218,9 @@ export default function RegistroSeries({ item, data, onSalvo }) {
         <p className="text-sm text-zinc-400">
           Meta: {cardio ? `${item.duracao_min ?? 20} min` : `${item.series} × ${item.repeticoes}`} · descanso {item.descanso_seg}s
         </p>
+        {item.observacao && (
+          <p className="w-full rounded-lg bg-brand-500/10 px-3 py-2 text-xs font-semibold text-brand-400">{item.observacao}</p>
+        )}
         <div className="flex items-center gap-2">
           {temDescanso && (
             <button onClick={() => descanso?.iniciar(item.descanso_seg)} className="btn-ghost btn-sm !px-3" aria-label={`Iniciar descanso de ${item.descanso_seg} segundos`}>

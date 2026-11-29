@@ -99,7 +99,26 @@ export function useFichas() {
     if (!i) return Promise.resolve();
     return persistirExercicio(id, {
       series: i.series, repeticoes: i.repeticoes, descanso_seg: i.descanso_seg, duracao_min: i.duracao_min,
+      observacao: i.observacao?.trim() ? i.observacao.trim().slice(0, 200) : null,
     });
+  };
+
+  // Troca o exercício mantendo séries, repetições, descanso, ordem e observação
+  const substituirExercicio = async (id, grupoId, nome) => {
+    const atual = itens.find((x) => x.id === id);
+    if (!atual) return;
+    if (itens.some((x) => x.ficha_id === atual.ficha_id && x.id !== id && x.exercicio === nome)) {
+      throw new Error("Este exercício já está na ficha");
+    }
+    const tipo = tipoCargaDoExercicio(nome, equipamentoDoExercicio(nome), grupoId);
+    const campos = {
+      grupo: grupoId, exercicio: nome, tipo_carga: tipo,
+      unilateral: tipo === "cardio" ? false : ehUnilateral(nome),
+      ...(tipo === "cardio" ? { series: 1, repeticoes: 1, duracao_min: atual.duracao_min ?? 20 } : {}),
+    };
+    const { data, error } = await supabase.from("ficha_exercicios").update(campos).eq("id", id).select().single();
+    if (error) throw error;
+    setItens((a) => a.map((x) => (x.id === id ? data : x)));
   };
 
   const removerExercicio = async (id) => {
@@ -124,6 +143,6 @@ export function useFichas() {
   return {
     fichas, itens, carregando, erro, recarregar: carregar, itensDaFicha, diasPlanejados,
     criarFicha, atualizarFicha, excluirFicha,
-    adicionarExercicio, editarLocal, atualizarExercicio, salvarExercicio, removerExercicio, moverExercicio,
+    adicionarExercicio, editarLocal, atualizarExercicio, salvarExercicio, removerExercicio, moverExercicio, substituirExercicio,
   };
 }

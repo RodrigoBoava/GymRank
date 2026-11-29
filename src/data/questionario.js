@@ -65,10 +65,13 @@ export const PASSOS = [
   {
     id: "frequencia",
     titulo: "Quantos dias por semana pretende treinar?",
+    colunas: 2,
     opcoes: [
-      { valor: "leve", titulo: "1 a 2 dias", desc: "Rotina leve" },
-      { valor: "moderado", titulo: "3 a 5 dias", desc: "Rotina moderada" },
-      { valor: "intenso", titulo: "6 a 7 dias", desc: "Rotina intensa" },
+      { valor: 2, titulo: "1 a 2 dias", desc: "Rotina leve" },
+      { valor: 3, titulo: "3 dias", desc: "Ótimo para começar" },
+      { valor: 4, titulo: "4 dias", desc: "Rotina moderada" },
+      { valor: 5, titulo: "5 dias", desc: "Rotina puxada" },
+      { valor: 6, titulo: "6 dias ou mais", desc: "Rotina intensa" },
     ],
   },
 ];
