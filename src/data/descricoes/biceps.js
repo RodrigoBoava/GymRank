@@ -554,4 +554,153 @@ export const DESCRICOES_BICEPS = {
       "Faça os giros de punho de forma lenta e controlada.",
     ],
   },
+
+  /* ───────── NOVOS EXERCÍCIOS ───────── */
+  "Rosca na polia alta (duplo bíceps)": {
+    equipamento: "Crossover com duas polias altas e pegadores simples",
+    posicao: "Fique no centro do crossover com as polias na altura dos ombros ou um pouco acima. Segure um pegador em cada mão, com as palmas para cima, e abra os braços para os lados na altura dos ombros, como na pose de duplo bíceps.",
+    execucao: [
+      "Flexione os cotovelos trazendo os pegadores em direção às orelhas, sem baixar os braços.",
+      "Contraia os bíceps por um instante no fim.",
+      "Estenda os cotovelos devagar até os braços ficarem quase retos, mantendo-os na altura dos ombros.",
+    ],
+    respiracao: ROSCA,
+    principais: ["Bíceps braquial (cabeça curta)"],
+    secundarios: ["Braquial", "Deltoide (estabilização)"],
+    erros: [
+      "Deixar os cotovelos caírem abaixo da linha dos ombros",
+      "Inclinar o tronco para a frente para puxar",
+      "Usar carga que impede a extensão completa",
+    ],
+    dicas: [
+      "Use cargas leves: é um exercício de contração e pico, não de força máxima.",
+      "Pode ser feito com um braço por vez para mais foco.",
+    ],
+  },
+  "Rosca concentrada na polia": {
+    equipamento: "Polia baixa e pegador simples",
+    posicao: "Sente em um banco à frente da polia baixa, com as pernas afastadas. Segure o pegador com uma mão, palma para cima, e apoie a parte de trás do braço na parte interna da coxa, com o cotovelo estendido.",
+    execucao: [
+      "Flexione o cotovelo levando o pegador em direção ao ombro, sem tirar o braço da coxa.",
+      "Gire levemente o mindinho para cima no final para contrair mais.",
+      "Desça devagar até quase estender o cotovelo.",
+    ],
+    respiracao: ROSCA,
+    principais: ["Bíceps braquial (cabeça curta)"],
+    secundarios: ["Braquial", "Braquiorradial"],
+    erros: [
+      "Tirar o cotovelo da coxa para ajudar com o ombro",
+      "Inclinar o tronco para trás durante a subida",
+      "Cortar a descida pela metade",
+    ],
+    dicas: [
+      "O cabo mantém tensão no início do movimento, onde o halter fica mais leve.",
+      "Comece pelo braço mais fraco.",
+    ],
+  },
+  "Rosca deitado na polia": {
+    equipamento: "Polia baixa, barra reta ou W curta e tapete (ou banco)",
+    posicao: "Deite de costas no chão (ou no banco) com os pés voltados para a polia baixa. Segure a barra com as palmas para cima, braços estendidos ao lado do corpo e cotovelos apoiados no chão.",
+    execucao: [
+      "Flexione os cotovelos levando a barra em direção aos ombros, mantendo os braços no chão.",
+      "Contraia os bíceps no topo por um instante.",
+      "Volte devagar até estender os cotovelos.",
+    ],
+    respiracao: ROSCA,
+    principais: ["Bíceps braquial"],
+    secundarios: ["Braquial", "Braquiorradial"],
+    erros: [
+      "Tirar os cotovelos do chão",
+      "Puxar com o corpo, deslizando em direção à polia",
+      "Usar carga alta e perder o controle na volta",
+    ],
+    dicas: [
+      "Deitado, não dá para roubar com o tronco: o bíceps faz todo o trabalho.",
+      "Peça ajuda para entregar a barra na posição inicial.",
+    ],
+  },
+  "Rosca martelo com barra H (romana)": {
+    equipamento: "Barra H (barra romana, com pegadas paralelas)",
+    posicao: "Em pé, segure a barra H pelas pegadas paralelas, com as palmas voltadas uma para a outra, braços estendidos à frente das coxas e cotovelos junto ao corpo.",
+    execucao: [
+      "Flexione os cotovelos levando a barra em direção aos ombros, sem mover os cotovelos para a frente.",
+      "Contraia por um instante no topo.",
+      "Desça devagar até estender os braços.",
+    ],
+    respiracao: ROSCA,
+    principais: ["Braquial", "Braquiorradial"],
+    secundarios: ["Bíceps braquial"],
+    erros: [
+      "Balançar o tronco para levantar a barra",
+      "Deixar os cotovelos irem para a frente",
+      "Dobrar os punhos",
+    ],
+    dicas: [
+      "Permite usar mais carga do que a rosca martelo com halteres.",
+      "Ajuda a engrossar o braço e fortalece a pegada.",
+    ],
+  },
+  "Rosca taça (waiter curl)": {
+    equipamento: "Um halter",
+    posicao: "Em pé, segure um halter na vertical com as duas mãos sob a anilha de cima, palmas para cima, como se estivesse carregando uma bandeja. Braços estendidos à frente das coxas e cotovelos junto ao corpo.",
+    execucao: [
+      "Flexione os cotovelos levando o halter até a altura do peito, mantendo-o na vertical.",
+      "Contraia os bíceps no topo.",
+      "Desça devagar até estender os braços.",
+    ],
+    respiracao: ROSCA,
+    principais: ["Bíceps braquial"],
+    secundarios: ["Braquial", "Flexores do punho"],
+    erros: [
+      "Deixar o halter inclinar para a frente",
+      "Mover os cotovelos para longe do corpo",
+      "Usar impulso do quadril",
+    ],
+    dicas: [
+      "A posição das mãos mantém o bíceps contraído o tempo todo; uma carga moderada já basta.",
+      "Bom exercício para terminar o treino de bíceps.",
+    ],
+  },
+  "Rosca inversa no banco Scott": {
+    equipamento: "Banco Scott e barra W ou reta",
+    posicao: "Sente no banco Scott com a parte de trás dos braços apoiada no estofado. Segure a barra com as palmas voltadas para baixo (pegada pronada), na largura dos ombros, com os braços quase estendidos.",
+    execucao: [
+      "Flexione os cotovelos levando a barra em direção aos ombros, mantendo os punhos firmes e alinhados.",
+      "Pare quando os antebraços ficarem quase na vertical.",
+      "Desça devagar até quase estender os braços, sem perder o apoio.",
+    ],
+    respiracao: ROSCA,
+    principais: ["Braquiorradial", "Braquial"],
+    secundarios: ["Bíceps braquial", "Extensores do punho"],
+    erros: [
+      "Deixar os punhos caírem para trás",
+      "Tirar os braços do apoio",
+      "Estender os cotovelos de forma brusca no fim da descida",
+    ],
+    dicas: [
+      "Use bem menos carga do que na rosca Scott normal.",
+      "Fortalece os antebraços e ajuda a evitar dores no cotovelo.",
+    ],
+  },
+  "Rosca com elástico": {
+    equipamento: "Elástico (faixa de resistência)",
+    posicao: "Em pé, pise no meio do elástico com os pés na largura do quadril. Segure as pontas com as palmas para cima, braços estendidos ao lado do corpo e cotovelos junto ao tronco.",
+    execucao: [
+      "Flexione os cotovelos levando as mãos em direção aos ombros.",
+      "Contraia os bíceps no topo, onde a tensão do elástico é maior.",
+      "Desça devagar, resistindo à força do elástico.",
+    ],
+    respiracao: ROSCA,
+    principais: ["Bíceps braquial"],
+    secundarios: ["Braquial", "Braquiorradial"],
+    erros: [
+      "Deixar o elástico voltar rápido na descida",
+      "Afastar os cotovelos do corpo",
+      "Usar um elástico desgastado ou com fissuras",
+    ],
+    dicas: [
+      "Ótimo para treinar em casa ou em viagem.",
+      "Para aumentar a dificuldade, afaste os pés ou use um elástico mais forte.",
+    ],
+  },
 };

@@ -576,4 +576,258 @@ export const DESCRICOES_ABDOMEN = {
       "Comece com poucos segundos de contração e aumente aos poucos.",
     ],
   },
+
+  /* ───────── NOVOS EXERCÍCIOS ───────── */
+  "Abdominal remador": {
+    equipamento: "Peso corporal e tapete",
+    posicao: "Sente no tapete com as pernas estendidas e o tronco levemente inclinado para trás, apoiado nas mãos ao lado do quadril (ou com os braços à frente).",
+    execucao: [
+      "Ao mesmo tempo, traga os joelhos em direção ao peito e o tronco em direção aos joelhos, abraçando as pernas sem encostar os pés no chão.",
+      "Contraia o abdômen no ponto mais fechado.",
+      "Volte devagar estendendo as pernas e inclinando o tronco para trás, sem deitar totalmente.",
+    ],
+    respiracao: CONTRAIR,
+    principais: ["Reto abdominal"],
+    secundarios: ["Iliopsoas", "Oblíquos"],
+    erros: [
+      "Fazer rápido, usando impulso",
+      "Arredondar demais as costas e puxar o pescoço",
+      "Apoiar os pés no chão a cada repetição",
+    ],
+    dicas: [
+      "Mantenha o olhar à frente e o pescoço relaxado.",
+      "Para facilitar, mantenha as mãos apoiadas no chão; para dificultar, tire-as.",
+    ],
+  },
+  "Abdominal supra com pernas a 90°": {
+    equipamento: "Peso corporal e tapete",
+    posicao: "Deite de costas com as pernas elevadas, quadris e joelhos dobrados a 90° (canelas paralelas ao chão). Mãos atrás da cabeça ou cruzadas no peito.",
+    execucao: [
+      "Contraia o abdômen e tire as escápulas do chão, levando as costelas em direção ao quadril.",
+      "Segure um instante no alto.",
+      "Desça devagar sem encostar totalmente a cabeça.",
+    ],
+    respiracao: CONTRAIR,
+    principais: ["Reto abdominal (porção superior)"],
+    secundarios: ["Oblíquos"],
+    erros: [
+      "Puxar a cabeça com as mãos",
+      "Mexer as pernas durante o movimento",
+      "Subir com impulso",
+    ],
+    dicas: [
+      "Com as pernas elevadas, a lombar fica apoiada no chão e os flexores do quadril ajudam menos.",
+      "Faça devagar: 2 segundos para subir e 2 para descer.",
+    ],
+  },
+  "Elevação de pernas no banco declinado": {
+    equipamento: "Banco declinado (ou reto)",
+    posicao: "Deite no banco declinado com a cabeça na parte mais alta e segure o banco atrás da cabeça. Pernas estendidas, um pouco acima do banco.",
+    execucao: [
+      "Eleve as pernas até ficarem perto da vertical.",
+      "No fim, tire levemente o quadril do banco, enrolando a parte de baixo das costas.",
+      "Desça as pernas devagar, sem encostá-las no banco.",
+    ],
+    respiracao: CONTRAIR,
+    principais: ["Reto abdominal (porção inferior)"],
+    secundarios: ["Iliopsoas", "Reto femoral"],
+    erros: [
+      "Deixar a lombar descolar do banco na descida",
+      "Balançar as pernas com impulso",
+      "Usar inclinação maior do que consegue controlar",
+    ],
+    dicas: [
+      "Dobrar os joelhos deixa o exercício mais fácil.",
+      "A pequena elevação do quadril no topo é o que mais trabalha o abdômen.",
+    ],
+  },
+  "Limpador de para-brisa (windshield wiper)": {
+    equipamento: "Peso corporal e tapete (ou barra fixa, na versão avançada)",
+    posicao: "Deite de costas com os braços abertos em cruz, palmas no chão. Eleve as pernas estendidas (ou com joelhos dobrados) até a vertical.",
+    execucao: [
+      "Mantendo os ombros no chão, leve as pernas juntas para um lado, até perto do chão.",
+      "Volte ao centro contraindo o abdômen.",
+      "Repita para o outro lado, alternando.",
+    ],
+    respiracao: "Inspire ao levar as pernas para o lado e expire ao voltar ao centro.",
+    principais: ["Oblíquos interno e externo"],
+    secundarios: ["Reto abdominal", "Transverso do abdômen"],
+    erros: [
+      "Tirar os ombros do chão",
+      "Deixar as pernas caírem sem controle",
+      "Ir longe demais e forçar a lombar",
+    ],
+    dicas: [
+      "Comece com os joelhos dobrados e amplitude pequena.",
+      "A versão pendurado na barra fixa é bem mais difícil.",
+    ],
+  },
+  "Abdominal toque no calcanhar (heel touch)": {
+    equipamento: "Peso corporal e tapete",
+    posicao: "Deite de costas com os joelhos dobrados e os pés no chão, um pouco afastados. Tire levemente as escápulas do chão, braços estendidos ao lado do corpo.",
+    execucao: [
+      "Incline o tronco para um lado, levando a mão a tocar o calcanhar do mesmo lado.",
+      "Volte ao centro e toque o outro calcanhar.",
+      "Continue alternando sem apoiar as escápulas no chão.",
+    ],
+    respiracao: "Expire a cada toque e inspire ao passar pelo centro.",
+    principais: ["Oblíquos"],
+    secundarios: ["Reto abdominal"],
+    erros: [
+      "Apoiar a cabeça e as escápulas entre as repetições",
+      "Fazer rápido demais, sem contrair",
+      "Puxar o pescoço",
+    ],
+    dicas: [
+      "Mantenha o queixo afastado do peito, como se segurasse uma laranja entre eles.",
+      "Afastar mais os pés deixa o exercício mais difícil.",
+    ],
+  },
+  "Flexão lateral na polia": {
+    equipamento: "Polia baixa e pegador simples",
+    posicao: "Em pé, de lado para a polia baixa, segure o pegador com a mão mais próxima, braço estendido. Pés na largura do quadril e a outra mão na cintura ou atrás da cabeça.",
+    execucao: [
+      "Incline o tronco para o lado oposto à polia, puxando o cabo só com a lateral do abdômen.",
+      "Segure um instante no fim.",
+      "Volte devagar, deixando o tronco inclinar um pouco em direção à polia.",
+    ],
+    respiracao: CONTRAIR,
+    principais: ["Oblíquos", "Quadrado lombar"],
+    secundarios: ["Reto abdominal"],
+    erros: [
+      "Girar o tronco ou inclinar para a frente",
+      "Dobrar o cotovelo para puxar",
+      "Usar carga alta e perder o controle na volta",
+    ],
+    dicas: [
+      "Faça o mesmo número de repetições dos dois lados.",
+      "O cabo mantém tensão durante todo o movimento, diferente do halter.",
+    ],
+  },
+  "Rotação de tronco na máquina": {
+    equipamento: "Máquina de rotação de tronco (torso rotation)",
+    posicao: "Sente (ou ajoelhe, conforme a máquina) com o quadril travado, as costas apoiadas e o peito encostado no apoio. Ajuste a amplitude e segure os pegadores.",
+    execucao: [
+      "Gire o tronco para um lado, levando o movimento pela cintura, sem mexer o quadril.",
+      "Segure um instante no fim do giro.",
+      "Volte devagar ao centro e complete as repetições antes de trocar de lado.",
+    ],
+    respiracao: "Expire ao girar e inspire ao voltar ao centro.",
+    principais: ["Oblíquos interno e externo"],
+    secundarios: ["Reto abdominal", "Transverso do abdômen"],
+    erros: [
+      "Girar rápido, com tranco no fim",
+      "Usar amplitude maior que a confortável para a coluna",
+      "Deixar o quadril girar junto",
+    ],
+    dicas: [
+      "Use carga moderada e movimento controlado: a coluna não gosta de rotações bruscas com peso.",
+      "Se tiver dor nas costas, prefira o Pallof press.",
+    ],
+  },
+  "Prancha com elevação de perna": {
+    equipamento: "Peso corporal e tapete",
+    posicao: "Fique em prancha apoiado nos antebraços e nas pontas dos pés, corpo alinhado da cabeça aos calcanhares e abdômen firme.",
+    execucao: [
+      "Sem mexer o quadril, eleve uma perna estendida alguns centímetros do chão.",
+      "Segure 2 segundos e desça.",
+      "Repita com a outra perna, alternando.",
+    ],
+    respiracao: SUSTENTAR,
+    principais: ["Transverso do abdômen", "Reto abdominal"],
+    secundarios: ["Glúteo máximo", "Oblíquos", "Eretores da espinha"],
+    erros: [
+      "Girar o quadril ao levantar a perna",
+      "Deixar a lombar afundar",
+      "Subir a perna alto demais e arquear as costas",
+    ],
+    dicas: [
+      "Afastar um pouco os pés deixa mais fácil manter o quadril parado.",
+      "É uma progressão da prancha frontal comum.",
+    ],
+  },
+  "Rollout com bola suíça": {
+    equipamento: "Peso corporal e bola suíça",
+    posicao: "Ajoelhe no tapete com a bola à frente e apoie os antebraços (ou os punhos) sobre ela. Tronco alinhado com as coxas e abdômen contraído.",
+    execucao: [
+      "Role a bola para a frente estendendo os braços e inclinando o corpo, mantendo a linha reta dos joelhos aos ombros.",
+      "Vá até onde conseguir sem deixar a lombar afundar.",
+      "Puxe a bola de volta usando o abdômen até a posição inicial.",
+    ],
+    respiracao: "Inspire ao rolar a bola para a frente e expire ao voltar.",
+    principais: ["Reto abdominal", "Transverso do abdômen"],
+    secundarios: ["Latíssimo do dorso", "Serrátil anterior"],
+    erros: [
+      "Deixar o quadril cair e arquear a lombar",
+      "Ir longe demais logo no começo",
+      "Usar os braços para puxar em vez do abdômen",
+    ],
+    dicas: [
+      "É mais fácil que a roda abdominal e funciona como preparação para ela.",
+      "Contraia os glúteos para proteger a lombar.",
+    ],
+  },
+  "Body saw (prancha deslizante)": {
+    equipamento: "Peso corporal e deslizadores (ou toalha em piso liso)",
+    posicao: "Fique em prancha nos antebraços, com os pés apoiados sobre deslizadores ou uma toalha, corpo alinhado e abdômen firme.",
+    execucao: [
+      "Empurre o corpo para trás com os antebraços, deslizando os pés, como um serrote.",
+      "Vá até onde conseguir manter o corpo alinhado.",
+      "Puxe o corpo de volta à frente, até os ombros ficarem sobre os cotovelos.",
+    ],
+    respiracao: SUSTENTAR,
+    principais: ["Transverso do abdômen", "Reto abdominal"],
+    secundarios: ["Serrátil anterior", "Deltoides", "Glúteos"],
+    erros: [
+      "Levantar o quadril para facilitar",
+      "Deixar a lombar afundar ao ir para trás",
+      "Movimento grande demais e sem controle",
+    ],
+    dicas: [
+      "Comece com movimentos de poucos centímetros.",
+      "É uma prancha que se mexe: trabalha o abdômen mais do que a prancha parada.",
+    ],
+  },
+  "Caminhada do urso (bear crawl)": {
+    equipamento: "Peso corporal",
+    posicao: "Fique de quatro, com as mãos sob os ombros e os joelhos sob o quadril. Tire os joelhos do chão alguns centímetros, com as costas retas.",
+    execucao: [
+      "Ande para a frente movendo ao mesmo tempo a mão direita e o pé esquerdo, depois a mão esquerda e o pé direito.",
+      "Mantenha os joelhos baixos e o quadril na altura dos ombros.",
+      "Ande a distância ou o tempo planejado e depois volte de ré.",
+    ],
+    respiracao: "Respire de forma contínua, sem prender o ar.",
+    principais: ["Transverso do abdômen", "Reto abdominal"],
+    secundarios: ["Deltoides", "Quadríceps", "Serrátil anterior"],
+    erros: [
+      "Levantar demais o quadril",
+      "Deixar o quadril balançar de um lado para o outro",
+      "Passos grandes e desordenados",
+    ],
+    dicas: [
+      "Passos curtos mantêm o corpo estável.",
+      "Funciona bem como aquecimento ou no fim do treino.",
+    ],
+  },
+  "Carregamento unilateral (suitcase carry)": {
+    equipamento: "Halter ou kettlebell",
+    posicao: "Em pé, segure um halter pesado em uma mão, ao lado do corpo, como uma mala. Ombros nivelados, peito aberto e abdômen firme.",
+    execucao: [
+      "Caminhe em linha reta com passos normais, sem deixar o tronco inclinar para o lado do peso.",
+      "Ande a distância ou o tempo planejado.",
+      "Troque o peso de mão e repita.",
+    ],
+    respiracao: "Respire de forma curta e controlada, mantendo o abdômen firme.",
+    principais: ["Oblíquos", "Quadrado lombar"],
+    secundarios: ["Trapézio", "Antebraços (pegada)", "Glúteo médio"],
+    erros: [
+      "Inclinar o tronco para o lado do peso ou para o lado oposto",
+      "Encolher o ombro que segura o peso",
+      "Andar rápido e perder a postura",
+    ],
+    dicas: [
+      "Ótimo para o abdômen lateral e para a pegada ao mesmo tempo.",
+      "Comece com cerca de 20 a 30 metros por lado.",
+    ],
+  },
 };

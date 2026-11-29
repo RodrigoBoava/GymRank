@@ -22,7 +22,7 @@ export function num(v) {
 export const arredondar = (x) => Math.round(x * 100) / 100;
 
 const UNILATERAL =
-  /unilateral|serrote|concentrada|pistol|meadows|landmine press|bayesian|coice|rotacao (externa|interna)|abducao de quadril|aducao de quadril|deitado de lado|hidrante|scott com halteres/;
+  /unilateral|serrote|concentrada|pistol|meadows|landmine press|bayesian|coice|rotacao (externa|interna)|abducao de quadril|aducao de quadril|deitado de lado|hidrante|scott com halteres|lean-away|desvio (radial|ulnar)|waiter|suitcase/;
 
 export function ehUnilateral(nome) {
   return UNILATERAL.test(norm(nome));

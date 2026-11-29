@@ -724,4 +724,216 @@ export const DESCRICOES_PEITO = {
       "Execute mais devagar do que faria no chão para manter o controle.",
     ],
   },
+
+  /* ───────── NOVOS EXERCÍCIOS ───────── */
+  "Voador reto (fly na máquina)": {
+    equipamento: "Máquina voador (pec fly) com pegadores",
+    posicao: "Ajuste o banco para que os pegadores fiquem na altura do meio do peito. Sente com as costas apoiadas, os pés firmes no chão e segure os pegadores com os cotovelos levemente flexionados, braços abertos ao lado do corpo.",
+    execucao: [
+      "Mantendo a leve flexão dos cotovelos fixa, feche os braços à frente do peito em um arco amplo, como se fosse abraçar uma árvore.",
+      "Aproxime os pegadores até quase se tocarem e contraia o peitoral por um instante.",
+      "Abra os braços devagar até sentir o alongamento do peito, sem deixar as mãos passarem muito da linha dos ombros.",
+    ],
+    respiracao: ABRIR_FECHAR,
+    principais: ["Peitoral maior (porção esternal)"],
+    secundarios: ["Deltoide anterior", "Bíceps (estabilização do cotovelo)"],
+    erros: [
+      "Dobrar e esticar os cotovelos durante o movimento, transformando o voador em supino",
+      "Tirar as costas do encosto e projetar os ombros para a frente",
+      "Deixar o peso bater no fim da volta, perdendo a tensão",
+    ],
+    dicas: [
+      "Pense em levar os cotovelos (não as mãos) em direção ao centro do peito.",
+      "Use uma carga que permita 1 segundo de pausa com o peito contraído.",
+    ],
+  },
+  "Voador inclinado na máquina": {
+    equipamento: "Máquina de voador inclinado (ou voador com banco reclinado)",
+    posicao: "Sente com as costas apoiadas no encosto inclinado e ajuste o assento para que os pegadores fiquem na altura da parte alta do peito. Segure os pegadores com os cotovelos levemente flexionados e os braços abertos.",
+    execucao: [
+      "Feche os braços em arco, de baixo para cima e para o centro, mantendo os cotovelos com a mesma flexão.",
+      "Aproxime as mãos na altura da parte alta do peito e contraia a região próxima à clavícula.",
+      "Volte devagar até sentir o alongamento, sem deixar os braços passarem da linha do corpo.",
+    ],
+    respiracao: ABRIR_FECHAR,
+    principais: ["Peitoral maior (porção clavicular)"],
+    secundarios: ["Deltoide anterior", "Peitoral maior (porção esternal)"],
+    erros: [
+      "Assento baixo demais, levando o esforço para os ombros",
+      "Encolher os ombros em direção às orelhas no fechamento",
+      "Usar impulso do tronco para fechar os braços",
+    ],
+    dicas: [
+      "Mantenha as escápulas encostadas e levemente aproximadas durante toda a série.",
+      "Se a sua academia não tiver essa máquina, faça o crucifixo inclinado no cabo, que trabalha a mesma região.",
+    ],
+  },
+  "Supino inclinado com pegada invertida": {
+    equipamento: "Barra e banco inclinado (ou Smith)",
+    posicao: "Com o banco entre 15° e 30°, deite com os pés no chão e as escápulas apoiadas. Segure a barra com as palmas voltadas para você (pegada supinada), na largura dos ombros.",
+    execucao: [
+      "Retire a barra com ajuda de um parceiro e posicione-a sobre a parte alta do peito, com os cotovelos quase estendidos.",
+      "Desça a barra de forma controlada até a parte baixa do peito, mantendo os cotovelos próximos ao corpo.",
+      "Empurre a barra para cima e levemente para trás, até quase estender os cotovelos.",
+    ],
+    respiracao: DESCER_SUBIR,
+    principais: ["Peitoral maior (porção clavicular)"],
+    secundarios: ["Tríceps braquial", "Deltoide anterior"],
+    erros: [
+      "Fazer sem parceiro ou sem travas: a pegada invertida é menos firme para retirar e devolver a barra",
+      "Abrir os cotovelos para os lados",
+      "Deixar os punhos dobrarem para trás",
+    ],
+    dicas: [
+      "Comece com uma carga bem menor do que a do supino tradicional até se acostumar com a pegada.",
+      "No Smith a execução fica mais segura e é uma boa forma de aprender o movimento.",
+    ],
+  },
+  "Crossover unilateral na polia": {
+    equipamento: "Polia (crossover) com pegador simples",
+    posicao: "Ajuste a polia na altura do ombro. Fique de lado para a máquina, segure o pegador com a mão mais próxima da polia, dê um passo à frente e mantenha o cotovelo levemente flexionado e o braço aberto.",
+    execucao: [
+      "Traga o braço em arco para a frente e para o centro do corpo, até a mão passar um pouco da linha do meio do peito.",
+      "Contraia o peitoral por um instante no final.",
+      "Volte devagar até sentir o alongamento do peito, sem girar o tronco junto.",
+    ],
+    respiracao: ABRIR_FECHAR,
+    principais: ["Peitoral maior"],
+    secundarios: ["Deltoide anterior", "Músculos do core (estabilização)"],
+    erros: [
+      "Girar o tronco para ajudar a puxar",
+      "Flexionar e estender o cotovelo durante o movimento",
+      "Deixar o ombro ser puxado para trás na volta",
+    ],
+    dicas: [
+      "Trabalhar um lado por vez permite cruzar o braço além do centro e aumentar a contração.",
+      "Mude a altura da polia para enfatizar a parte de cima (polia baixa) ou de baixo (polia alta) do peito.",
+    ],
+  },
+  "Crucifixo deitado na polia": {
+    equipamento: "Duas polias baixas e banco reto",
+    posicao: "Coloque o banco reto no centro do crossover, com as polias na posição mais baixa. Deite segurando um pegador em cada mão, braços estendidos acima do peito, cotovelos levemente flexionados.",
+    execucao: [
+      "Abra os braços em arco, descendo as mãos para os lados até sentir o alongamento do peito.",
+      "Volte fechando os braços pelo mesmo caminho, até as mãos se encontrarem acima do peito.",
+      "Mantenha a tensão do cabo no topo antes de iniciar a próxima repetição.",
+    ],
+    respiracao: ABRIR_FECHAR,
+    principais: ["Peitoral maior (porção esternal)"],
+    secundarios: ["Deltoide anterior"],
+    erros: [
+      "Descer os braços abaixo da linha do banco e forçar o ombro",
+      "Dobrar demais os cotovelos, virando um supino",
+      "Banco fora do centro, puxando mais um lado que o outro",
+    ],
+    dicas: [
+      "A vantagem sobre o crucifixo com halteres é que o cabo mantém tensão também no fim do movimento.",
+      "Pegue os pegadores antes de deitar e peça ajuda para não perder a posição.",
+    ],
+  },
+  "Supino na máquina unilateral": {
+    equipamento: "Máquina de supino articulada (braços independentes)",
+    posicao: "Ajuste o banco para que os pegadores fiquem na altura do meio do peito. Sente com as costas apoiadas, os pés no chão e segure apenas um pegador, com o outro braço apoiado ou segurando a máquina.",
+    execucao: [
+      "Empurre o pegador para a frente até quase estender o cotovelo, sem girar o tronco.",
+      "Volte de forma controlada até sentir o alongamento do peito.",
+      "Complete as repetições de um lado e depois troque.",
+    ],
+    respiracao: "Expire ao empurrar e inspire ao voltar.",
+    principais: ["Peitoral maior"],
+    secundarios: ["Tríceps braquial", "Deltoide anterior", "Oblíquos (estabilização)"],
+    erros: [
+      "Girar o tronco e tirar o ombro do encosto",
+      "Travar o cotovelo com força no final",
+      "Usar cargas diferentes em cada lado sem perceber",
+    ],
+    dicas: [
+      "Ótimo para corrigir diferença de força entre os lados.",
+      "Comece pelo lado mais fraco e repita o mesmo número de repetições no outro.",
+    ],
+  },
+  "Mergulho nas paralelas com peso": {
+    equipamento: "Barras paralelas e cinto com anilha (ou halter entre as pernas)",
+    posicao: "Prenda a carga no cinto, suba nas paralelas com os braços estendidos e incline levemente o tronco à frente, com os joelhos flexionados e os pés cruzados.",
+    execucao: [
+      "Desça flexionando os cotovelos, mantendo a inclinação do tronco, até os ombros ficarem na altura dos cotovelos.",
+      "Empurre o corpo para cima até quase estender os braços.",
+      "Mantenha os ombros longe das orelhas durante todo o movimento.",
+    ],
+    respiracao: DESCER_SUBIR,
+    principais: ["Peitoral maior (porção costal)", "Tríceps braquial"],
+    secundarios: ["Deltoide anterior"],
+    erros: [
+      "Adicionar peso antes de fazer pelo menos 10 repetições limpas sem carga",
+      "Descer fundo demais e sentir dor na frente do ombro",
+      "Balançar a carga entre as pernas",
+    ],
+    dicas: [
+      "Aumente o peso aos poucos, de 2,5 em 2,5 kg.",
+      "Quanto mais inclinado o tronco, mais peito; quanto mais reto, mais tríceps.",
+    ],
+  },
+  "Crucifixo declinado na polia": {
+    equipamento: "Duas polias altas (crossover) e banco declinado, ou em pé",
+    posicao: "Com as polias em posição média ou alta, deite no banco declinado entre elas (ou fique em pé com o tronco levemente inclinado à frente). Segure os pegadores com os braços abertos e os cotovelos levemente flexionados.",
+    execucao: [
+      "Leve as mãos para baixo e para o centro, em direção à parte baixa do abdômen.",
+      "Encontre as mãos à frente do corpo e contraia a parte inferior do peitoral.",
+      "Volte devagar, abrindo os braços até sentir o alongamento.",
+    ],
+    respiracao: ABRIR_FECHAR,
+    principais: ["Peitoral maior (porção costal)"],
+    secundarios: ["Deltoide anterior", "Serrátil anterior"],
+    erros: [
+      "Puxar com os braços dobrando os cotovelos",
+      "Projetar a cabeça e os ombros para a frente",
+      "Usar carga alta e perder o controle na volta",
+    ],
+    dicas: [
+      "Pense em descrever um arco para baixo, como se fosse fechar um livro grande à frente do quadril.",
+      "Funciona bem como último exercício do treino de peito.",
+    ],
+  },
+  "Flexão com joelhos apoiados": {
+    equipamento: "Peso corporal e tapete",
+    posicao: "Apoie os joelhos no tapete e as mãos no chão, um pouco mais abertas que os ombros. Alinhe cabeça, tronco e quadril, formando uma linha reta dos joelhos aos ombros.",
+    execucao: [
+      "Flexione os cotovelos e desça o peito em direção ao chão, com os cotovelos a cerca de 45° do corpo.",
+      "Desça até o peito ficar a poucos centímetros do chão.",
+      "Empurre o chão até estender os braços, mantendo o corpo alinhado.",
+    ],
+    respiracao: DESCER_SUBIR,
+    principais: ["Peitoral maior"],
+    secundarios: ["Tríceps braquial", "Deltoide anterior", "Abdômen (estabilização)"],
+    erros: [
+      "Dobrar o quadril, deixando o bumbum para cima",
+      "Abrir os cotovelos em 90° com o corpo",
+      "Descer só a cabeça, sem levar o peito",
+    ],
+    dicas: [
+      "É a porta de entrada para a flexão tradicional: quando fizer 15 a 20 repetições, passe para a versão com os pés.",
+      "Use uma almofada sob os joelhos para mais conforto.",
+    ],
+  },
+  "Flexão hindu (dive bomber)": {
+    equipamento: "Peso corporal",
+    posicao: "Comece em posição de V invertido: mãos e pés no chão, afastados um pouco mais que os ombros, quadril elevado e braços estendidos.",
+    execucao: [
+      "Flexione os cotovelos e leve o peito para baixo e para a frente, passando rente ao chão, como se fosse passar por baixo de uma cerca.",
+      "Ao chegar à frente, estenda os braços e eleve o peito, com o quadril baixo e o olhar à frente.",
+      "Volte empurrando o quadril para cima até a posição inicial.",
+    ],
+    respiracao: "Inspire na fase de descida e expire ao subir o peito.",
+    principais: ["Peitoral maior", "Deltoide anterior"],
+    secundarios: ["Tríceps braquial", "Serrátil anterior", "Lombar e abdômen (mobilidade e estabilização)"],
+    erros: [
+      "Fazer rápido demais, sem controle",
+      "Forçar a lombar na hiperextensão final",
+      "Deixar os ombros desabarem perto das orelhas",
+    ],
+    dicas: [
+      "Exige mobilidade de ombro e coluna: comece com poucas repetições e amplitude confortável.",
+      "Funciona bem como aquecimento dinâmico para treinos de empurrar.",
+    ],
+  },
 };

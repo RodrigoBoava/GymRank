@@ -1334,4 +1334,342 @@ export const DESCRICOES_PERNA = {
       "É um músculo pequeno: use cargas leves e mais repetições.",
     ],
   },
+
+  /* ───────── NOVOS EXERCÍCIOS ───────── */
+  "Agachamento com halteres": {
+    equipamento: "Halteres",
+    posicao: "Em pé, com os pés na largura dos ombros e as pontas levemente para fora. Segure um halter em cada mão ao lado do corpo, braços estendidos, peito aberto e olhar à frente.",
+    execucao: [
+      "Leve o quadril para trás e flexione os joelhos, descendo como se fosse sentar em uma cadeira.",
+      "Desça até as coxas ficarem pelo menos paralelas ao chão, com os joelhos na direção das pontas dos pés.",
+      "Empurre o chão com os pés inteiros e suba até estender o quadril e os joelhos.",
+    ],
+    respiracao: AGACHAR,
+    principais: ["Quadríceps", "Glúteo máximo"],
+    secundarios: ["Adutores", "Posteriores de coxa", "Eretores da espinha", "Trapézio e antebraços (pegada)"],
+    erros: [
+      "Deixar os joelhos caírem para dentro",
+      "Tirar os calcanhares do chão",
+      "Arredondar as costas no fundo",
+    ],
+    dicas: [
+      "Boa opção para quem ainda não se sente seguro com a barra nas costas.",
+      "Quando a pegada cansar antes das pernas, passe para o agachamento com barra ou goblet.",
+    ],
+  },
+  "Agachamento Zercher": {
+    equipamento: "Barra e suporte (rack)",
+    posicao: "Com a barra no rack na altura do abdômen, encaixe-a na dobra dos cotovelos, com os braços flexionados e as mãos juntas ou entrelaçadas à frente. Retire a barra e afaste os pés na largura dos ombros.",
+    execucao: [
+      "Desça flexionando os joelhos e o quadril, mantendo o tronco o mais reto possível e os cotovelos à frente.",
+      "Vá até as coxas ficarem paralelas ao chão ou um pouco abaixo.",
+      "Suba empurrando o chão, sem deixar o tronco cair para a frente.",
+    ],
+    respiracao: AGACHAR,
+    principais: ["Quadríceps", "Glúteo máximo"],
+    secundarios: ["Eretores da espinha", "Abdômen", "Trapézio superior", "Bíceps (sustentação da barra)"],
+    erros: [
+      "Deixar a barra rolar para os antebraços",
+      "Arredondar as costas para segurar a carga",
+      "Começar com carga alta antes de se acostumar com o desconforto nos braços",
+    ],
+    dicas: [
+      "Uma toalha ou almofada em volta da barra deixa a posição mais confortável.",
+      "A carga à frente obriga o tronco a ficar reto e trabalha muito o abdômen.",
+    ],
+  },
+  "Agachamento no banco (box squat)": {
+    equipamento: "Barra, rack e banco ou caixa",
+    posicao: "Coloque o banco atrás de você, numa altura em que as coxas fiquem perto de paralelas ao sentar. Posicione a barra nas costas como no agachamento livre e afaste os pés um pouco mais que os ombros.",
+    execucao: [
+      "Leve o quadril para trás e desça de forma controlada até sentar de leve no banco, sem relaxar o corpo.",
+      "Fique um instante sentado, com o tronco firme e o abdômen contraído.",
+      "Suba empurrando o chão com força, estendendo quadril e joelhos ao mesmo tempo.",
+    ],
+    respiracao: AGACHAR,
+    principais: ["Glúteo máximo", "Quadríceps"],
+    secundarios: ["Posteriores de coxa", "Adutores", "Eretores da espinha"],
+    erros: [
+      "Despencar no banco e bater a coluna",
+      "Relaxar totalmente ao sentar e perder a postura",
+      "Balançar o tronco para trás e para a frente para levantar",
+    ],
+    dicas: [
+      "O banco ajuda a controlar a profundidade e ensina a levar o quadril para trás.",
+      "Bom para quem está aprendendo ou voltando de lesão, com orientação.",
+    ],
+  },
+  "Agachamento búlgaro no Smith": {
+    equipamento: "Smith machine e banco",
+    posicao: "Posicione a barra do Smith nas costas e coloque um banco atrás de você. Apoie o peito de um pé no banco e coloque o outro pé à frente, longe o suficiente para o joelho não passar muito da ponta do pé ao descer.",
+    execucao: [
+      "Destrave a barra e desça flexionando o joelho da frente, levando o joelho de trás em direção ao chão.",
+      "Desça até a coxa da frente ficar paralela ao chão.",
+      "Suba empurrando o chão com o pé da frente. Complete as repetições e troque de perna.",
+    ],
+    respiracao: AGACHAR,
+    principais: ["Quadríceps", "Glúteo máximo"],
+    secundarios: ["Adutores", "Posteriores de coxa"],
+    erros: [
+      "Pé da frente muito perto do banco",
+      "Empurrar com a perna de trás",
+      "Deixar o joelho da frente cair para dentro",
+    ],
+    dicas: [
+      "O Smith tira a preocupação com equilíbrio e permite usar mais carga.",
+      "Tronco mais inclinado trabalha mais o glúteo; tronco reto, mais o quadríceps.",
+    ],
+  },
+  "Leg press vertical": {
+    equipamento: "Máquina de leg press vertical",
+    posicao: "Deite no encosto com o quadril bem apoiado e coloque os pés na plataforma acima de você, na largura dos ombros. Destrave a plataforma com as pernas quase estendidas.",
+    execucao: [
+      "Desça a plataforma flexionando os joelhos em direção ao peito, de forma controlada.",
+      "Pare antes de o quadril sair do apoio.",
+      "Empurre a plataforma para cima até quase estender os joelhos, sem travá-los.",
+    ],
+    respiracao: EMPURRAR,
+    principais: ["Quadríceps", "Glúteo máximo"],
+    secundarios: ["Adutores", "Posteriores de coxa"],
+    erros: [
+      "Travar os joelhos no topo com a carga",
+      "Descer demais e tirar a lombar do encosto",
+      "Esquecer de travar a plataforma ao terminar",
+    ],
+    dicas: [
+      "A máquina ocupa pouco espaço, mas o peso fica todo sobre você: comece com cargas menores do que no leg press 45°.",
+      "Pés mais altos na plataforma trabalham mais glúteo; mais baixos, mais quadríceps.",
+    ],
+  },
+  "Agachamento espanhol (spanish squat)": {
+    equipamento: "Peso corporal e faixa elástica forte presa a um suporte",
+    posicao: "Prenda uma faixa elástica forte em um suporte baixo e passe-a por trás dos dois joelhos. Dê passos para trás até a faixa ficar esticada e afaste os pés na largura do quadril.",
+    execucao: [
+      "Desça sentando para trás, mantendo as canelas na vertical, apoiado na tensão da faixa.",
+      "Desça até as coxas ficarem perto de paralelas ao chão, com o tronco reto.",
+      "Suba estendendo os joelhos até ficar em pé.",
+    ],
+    respiracao: AGACHAR,
+    principais: ["Quadríceps"],
+    secundarios: ["Glúteo máximo", "Abdômen (estabilização)"],
+    erros: [
+      "Faixa fraca, que não segura os joelhos",
+      "Deixar os joelhos irem para a frente junto com a faixa",
+      "Inclinar demais o tronco à frente",
+    ],
+    dicas: [
+      "Muito usado em reabilitação de joelho por exigir o quadríceps com as canelas na vertical, com pouca carga na articulação.",
+      "Pode ser feito como isometria: desça e segure de 30 a 45 segundos.",
+    ],
+  },
+  "Stiff no Smith": {
+    equipamento: "Smith machine",
+    posicao: "Em pé, de frente para a barra do Smith na altura das coxas, com os pés na largura do quadril. Segure a barra com as palmas para trás, na largura dos ombros, e destrave-a. Joelhos levemente flexionados.",
+    execucao: [
+      "Leve o quadril para trás, descendo a barra rente às coxas, com as costas retas.",
+      "Desça até sentir o alongamento atrás das coxas, geralmente com a barra na altura da canela.",
+      "Suba empurrando o quadril para a frente e contraindo os glúteos no topo.",
+    ],
+    respiracao: "Inspire ao descer e expire ao subir, mantendo o abdômen firme.",
+    principais: ["Posteriores de coxa", "Glúteo máximo"],
+    secundarios: ["Eretores da espinha", "Antebraços (pegada)"],
+    erros: [
+      "Arredondar as costas para descer mais",
+      "Dobrar demais os joelhos, virando um agachamento",
+      "Ficar longe da barra e forçar a lombar",
+    ],
+    dicas: [
+      "O Smith guia a barra e ajuda quem ainda está aprendendo o movimento de dobrar o quadril.",
+      "Se a máquina tiver trilho inclinado, posicione-se de forma que a barra desça rente às pernas.",
+    ],
+  },
+  "Cadeira flexora unilateral": {
+    equipamento: "Cadeira flexora",
+    posicao: "Sente na cadeira flexora e ajuste o encosto para o joelho ficar alinhado ao eixo da máquina. Apoie o rolo atrás do tornozelo de uma perna, trave a coxa sob o apoio e segure os pegadores.",
+    execucao: [
+      "Flexione o joelho puxando o rolo para baixo e para trás o máximo que conseguir.",
+      "Segure um instante no fim.",
+      "Volte devagar até quase estender a perna.",
+    ],
+    respiracao: "Expire ao flexionar o joelho e inspire ao voltar.",
+    principais: ["Posteriores de coxa"],
+    secundarios: ["Gastrocnêmio"],
+    erros: [
+      "Tirar o quadril do assento",
+      "Soltar o peso na volta",
+      "Usar a perna livre para ajudar",
+    ],
+    dicas: [
+      "Comece pela perna mais fraca e repita o número de repetições na outra.",
+      "Sentado, o posterior trabalha mais alongado, o que é ótimo para hipertrofia.",
+    ],
+  },
+  "Mesa flexora unilateral": {
+    equipamento: "Mesa flexora",
+    posicao: "Deite de barriga para baixo na mesa flexora, com os joelhos logo após a borda do banco. Apoie o rolo atrás do tornozelo de uma perna e segure os pegadores.",
+    execucao: [
+      "Flexione o joelho levando o calcanhar em direção ao glúteo.",
+      "Segure um instante no topo.",
+      "Desça devagar até quase estender a perna.",
+    ],
+    respiracao: "Expire ao flexionar o joelho e inspire ao voltar.",
+    principais: ["Posteriores de coxa"],
+    secundarios: ["Gastrocnêmio"],
+    erros: [
+      "Levantar o quadril do banco",
+      "Girar o tronco para ajudar",
+      "Descer rápido, sem controle",
+    ],
+    dicas: [
+      "Mantenha o quadril pressionado contra o banco o tempo todo.",
+      "Ajuda a corrigir diferença de força entre as pernas.",
+    ],
+  },
+  "Elevação pélvica no Smith": {
+    equipamento: "Smith machine, banco e protetor de barra",
+    posicao: "Sente no chão com a parte de cima das costas apoiada no banco, posicionado sob o Smith. Encaixe a barra (com protetor) sobre o quadril, pés no chão na largura do quadril e joelhos dobrados.",
+    execucao: [
+      "Destrave a barra e eleve o quadril empurrando o chão com os calcanhares, até o tronco ficar alinhado com as coxas.",
+      "Contraia os glúteos no topo por 1 segundo, com o queixo levemente para baixo.",
+      "Desça devagar até o quadril ficar perto do chão.",
+    ],
+    respiracao: "Expire ao subir o quadril e inspire ao descer.",
+    principais: ["Glúteo máximo"],
+    secundarios: ["Posteriores de coxa", "Quadríceps", "Adutores"],
+    erros: [
+      "Arquear a lombar no topo em vez de contrair o glúteo",
+      "Pés longe demais, levando o esforço para o posterior",
+      "Banco fora da posição, fazendo a barra escorregar",
+    ],
+    dicas: [
+      "No Smith a barra não rola, o que deixa mais fácil se concentrar no glúteo.",
+      "No topo, as canelas devem ficar na vertical.",
+    ],
+  },
+  "Passada cruzada (curtsy lunge)": {
+    equipamento: "Peso corporal ou halteres",
+    posicao: "Em pé, com os pés na largura do quadril e as mãos na cintura (ou um halter em cada mão).",
+    execucao: [
+      "Dê um passo para trás e na diagonal, cruzando uma perna atrás da outra, como numa reverência.",
+      "Desça flexionando os dois joelhos até a coxa da frente ficar perto de paralela ao chão.",
+      "Empurre o chão com o pé da frente e volte à posição inicial. Alterne as pernas ou faça todas de um lado.",
+    ],
+    respiracao: AGACHAR,
+    principais: ["Glúteo médio", "Glúteo máximo"],
+    secundarios: ["Quadríceps", "Adutores"],
+    erros: [
+      "Deixar o joelho da frente cair para dentro",
+      "Girar o quadril em vez de manter o tronco de frente",
+      "Passo curto demais, que força o joelho",
+    ],
+    dicas: [
+      "Trabalha a lateral do glúteo mais do que o afundo comum.",
+      "Comece sem peso até pegar o equilíbrio.",
+    ],
+  },
+  "Ponte de glúteos com barra": {
+    equipamento: "Barra com anilhas e protetor de barra",
+    posicao: "Deite de costas no chão com a barra (com protetor) sobre o quadril, joelhos dobrados e pés no chão na largura do quadril. Segure a barra com as duas mãos.",
+    execucao: [
+      "Eleve o quadril empurrando o chão com os calcanhares, até formar uma linha reta dos joelhos aos ombros.",
+      "Contraia os glúteos por 1 a 2 segundos no topo.",
+      "Desça devagar até quase encostar o quadril no chão.",
+    ],
+    respiracao: "Expire ao subir o quadril e inspire ao descer.",
+    principais: ["Glúteo máximo"],
+    secundarios: ["Posteriores de coxa", "Abdômen"],
+    erros: [
+      "Arquear a lombar no topo",
+      "Empurrar com as pontas dos pés",
+      "Deixar os joelhos abrirem ou fecharem",
+    ],
+    dicas: [
+      "Mais fácil de montar que o hip thrust, porque não precisa de banco.",
+      "Anilhas grandes (de 20 kg) facilitam rolar a barra até o quadril.",
+    ],
+  },
+  "Frog pump (ponte com pés unidos)": {
+    equipamento: "Peso corporal (carga extra opcional sobre o quadril)",
+    posicao: "Deite de costas, junte as solas dos pés e deixe os joelhos abrirem para os lados, como uma perna de sapo. Calcanhares perto do quadril e braços ao lado do corpo.",
+    execucao: [
+      "Eleve o quadril empurrando a borda externa dos pés no chão.",
+      "Contraia os glúteos no topo por um instante.",
+      "Desça devagar e repita em ritmo constante.",
+    ],
+    respiracao: "Expire ao subir o quadril e inspire ao descer.",
+    principais: ["Glúteo máximo"],
+    secundarios: ["Glúteo médio", "Rotadores externos do quadril"],
+    erros: [
+      "Arquear a lombar no topo",
+      "Deixar os joelhos se fecharem durante a subida",
+      "Fazer movimentos curtos demais",
+    ],
+    dicas: [
+      "Ótimo para terminar o treino de glúteos com muitas repetições (20 a 30).",
+      "Segure um halter sobre o quadril para aumentar a dificuldade.",
+    ],
+  },
+  "Adução de quadril deitado de lado": {
+    equipamento: "Peso corporal e tapete (caneleira opcional)",
+    posicao: "Deite de lado, apoiado no antebraço. Cruze a perna de cima à frente, com o pé apoiado no chão, e deixe a perna de baixo estendida.",
+    execucao: [
+      "Eleve a perna de baixo estendida alguns centímetros do chão.",
+      "Segure um instante no alto.",
+      "Desça devagar, sem encostar totalmente. Complete as repetições e troque de lado.",
+    ],
+    respiracao: "Expire ao subir a perna e inspire ao descer.",
+    principais: ["Adutores"],
+    secundarios: ["Abdômen (estabilização)"],
+    erros: [
+      "Girar o tronco para trás",
+      "Dobrar o joelho da perna que sobe",
+      "Fazer rápido, balançando a perna",
+    ],
+    dicas: [
+      "Ótimo para treinar em casa.",
+      "Use uma caneleira leve quando 20 repetições ficarem fáceis.",
+    ],
+  },
+  "Panturrilha no hack": {
+    equipamento: "Máquina de agachamento hack",
+    posicao: "Fique de frente para a máquina (ou na posição normal, de costas para o encosto), com as pontas dos pés na borda da plataforma e os calcanhares para fora. Ombros sob os apoios e joelhos quase estendidos.",
+    execucao: [
+      "Desça os calcanhares abaixo da linha da plataforma até sentir o alongamento da panturrilha.",
+      "Suba na ponta dos pés o mais alto que conseguir.",
+      "Segure 1 segundo no topo e desça devagar.",
+    ],
+    respiracao: "Expire ao subir e inspire ao descer.",
+    principais: ["Gastrocnêmio"],
+    secundarios: ["Sóleo"],
+    erros: [
+      "Dobrar os joelhos para ajudar a subir",
+      "Quicar no fundo do movimento",
+      "Amplitude curta",
+    ],
+    dicas: [
+      "Faça uma pausa de 1 a 2 segundos embaixo, com a panturrilha alongada.",
+      "Boa alternativa quando a máquina de panturrilha em pé está ocupada.",
+    ],
+  },
+  "Panturrilha sentada com halteres": {
+    equipamento: "Halteres, banco e um degrau ou anilha",
+    posicao: "Sente na ponta do banco com as pontas dos pés sobre um degrau ou anilha e os calcanhares para fora. Apoie um halter sobre cada coxa, perto dos joelhos.",
+    execucao: [
+      "Desça os calcanhares até sentir o alongamento.",
+      "Suba na ponta dos pés o mais alto que conseguir, levantando os halteres.",
+      "Segure 1 segundo no topo e desça devagar.",
+    ],
+    respiracao: "Expire ao subir e inspire ao descer.",
+    principais: ["Sóleo"],
+    secundarios: ["Gastrocnêmio"],
+    erros: [
+      "Fazer muito rápido e quicar",
+      "Deixar os halteres escorregarem das coxas",
+      "Amplitude curta",
+    ],
+    dicas: [
+      "Uma toalha dobrada sobre as coxas deixa o apoio dos halteres mais confortável.",
+      "Com os joelhos dobrados, o sóleo trabalha mais do que o gastrocnêmio.",
+    ],
+  },
 };

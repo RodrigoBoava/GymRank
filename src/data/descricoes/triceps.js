@@ -447,4 +447,174 @@ export const DESCRICOES_TRICEPS = {
       "Faça o mesmo número de repetições nos dois braços.",
     ],
   },
+
+  /* ───────── NOVOS EXERCÍCIOS ───────── */
+  "Tríceps cruzado na polia alta": {
+    equipamento: "Crossover com duas polias altas e pegadores simples (ou sem pegador)",
+    posicao: "Com as duas polias no alto, fique no centro do crossover. Segure o cabo da polia esquerda com a mão direita e o da direita com a esquerda, formando um X à frente do rosto. Cotovelos flexionados à frente do corpo, na altura do peito.",
+    execucao: [
+      "Estenda os cotovelos levando as mãos para baixo e para fora, abrindo o X até os braços ficarem estendidos ao lado do quadril.",
+      "Contraia o tríceps por um instante no fim, com os cotovelos parados.",
+      "Volte devagar ao X, controlando a tensão dos cabos.",
+    ],
+    respiracao: ESTENDER,
+    principais: ["Tríceps braquial (cabeça lateral)"],
+    secundarios: ["Cabeça longa e medial do tríceps", "Ancôneo"],
+    erros: [
+      "Mover os cotovelos para trás e para a frente, transformando em um puxão com o ombro",
+      "Usar carga alta e inclinar o tronco",
+      "Encolher os ombros",
+    ],
+    dicas: [
+      "Também pode ser feito com um braço por vez, cruzando o cabo à frente do corpo.",
+      "Pense em abrir os braços como se quisesse rasgar uma folha de papel para baixo.",
+    ],
+  },
+  "Tríceps francês na polia com barra": {
+    equipamento: "Polia baixa (ou média) e barra reta curta ou barra W",
+    posicao: "De costas para a polia, segure a barra acima da cabeça com as palmas para a frente e dê um passo à frente. Incline levemente o tronco, com um pé à frente do outro e os cotovelos apontados para o teto, flexionados atrás da cabeça.",
+    execucao: [
+      "Estenda os cotovelos levando a barra para cima e para a frente, até os braços ficarem quase retos.",
+      "Contraia o tríceps no topo sem abrir os cotovelos.",
+      "Volte devagar, deixando o cabo levar a barra para trás da cabeça até sentir o alongamento.",
+    ],
+    respiracao: ESTENDER,
+    principais: ["Tríceps braquial (cabeça longa)"],
+    secundarios: ["Cabeças lateral e medial do tríceps"],
+    erros: [
+      "Abrir os cotovelos para os lados",
+      "Arquear a lombar para empurrar a barra",
+      "Encurtar a descida e perder o alongamento",
+    ],
+    dicas: [
+      "A posição com o braço acima da cabeça alonga a cabeça longa do tríceps, o que estimula bem o crescimento.",
+      "Mantenha o abdômen firme e os glúteos contraídos para proteger a lombar.",
+    ],
+  },
+  "Tríceps testa declinado com barra W": {
+    equipamento: "Barra W e banco declinado",
+    posicao: "Deite no banco declinado com os pés presos no apoio. Segure a barra W com as palmas para cima na pegada mais fechada e estenda os braços acima do peito, inclinados levemente em direção à cabeça.",
+    execucao: [
+      "Flexione apenas os cotovelos, descendo a barra em direção à testa ou um pouco atrás da cabeça.",
+      "Pare quando os antebraços passarem da linha horizontal.",
+      "Estenda os cotovelos até a posição inicial, sem mover os braços.",
+    ],
+    respiracao: ESTENDER,
+    principais: ["Tríceps braquial"],
+    secundarios: ["Ancôneo"],
+    erros: [
+      "Abrir os cotovelos para fora",
+      "Mover os ombros e transformar em um pullover",
+      "Descer rápido em direção ao rosto",
+    ],
+    dicas: [
+      "A inclinação do banco mantém o tríceps sob tensão por mais tempo do que no banco reto.",
+      "Peça ajuda para pegar e entregar a barra.",
+    ],
+  },
+  "JM press": {
+    equipamento: "Barra (ou Smith) e banco reto",
+    posicao: "Deite no banco como no supino, com pegada fechada (na largura dos ombros ou um pouco menos). Comece com os braços estendidos acima do peito e os cotovelos apontados para os pés.",
+    execucao: [
+      "Desça a barra flexionando os cotovelos e deixando-os ir levemente à frente, levando a barra em direção ao queixo ou ao pescoço.",
+      "Pare quando os antebraços estiverem quase encostando nos bíceps, com a barra alguns centímetros acima do rosto.",
+      "Empurre a barra de volta pelo mesmo caminho, estendendo os cotovelos.",
+    ],
+    respiracao: ESTENDER,
+    principais: ["Tríceps braquial"],
+    secundarios: ["Peitoral maior", "Deltoide anterior"],
+    erros: [
+      "Abrir os cotovelos para os lados, virando um supino fechado",
+      "Descer a barra até o pescoço com carga alta",
+      "Fazer sem parceiro ou sem travas",
+    ],
+    dicas: [
+      "É uma mistura de supino fechado com tríceps testa: permite cargas maiores do que a testa.",
+      "No Smith é mais fácil aprender o caminho da barra.",
+    ],
+  },
+  "Extensão de tríceps de costas para a polia": {
+    equipamento: "Polia alta e corda",
+    posicao: "De costas para a polia alta, segure a corda acima da cabeça e dê um passo à frente, inclinando o tronco para a frente. Os cotovelos ficam ao lado da cabeça, flexionados, com as mãos atrás da nuca.",
+    execucao: [
+      "Estenda os cotovelos levando a corda para a frente, até os braços ficarem alinhados com o tronco.",
+      "Abra levemente as pontas da corda no final para contrair mais.",
+      "Volte devagar até sentir o alongamento atrás do braço.",
+    ],
+    respiracao: ESTENDER,
+    principais: ["Tríceps braquial (cabeça longa)"],
+    secundarios: ["Cabeças lateral e medial do tríceps"],
+    erros: [
+      "Mover os braços para baixo junto com a extensão",
+      "Inclinar pouco o tronco e perder a linha do cabo",
+      "Soltar a corda rápido na volta",
+    ],
+    dicas: [
+      "Um pé à frente do outro dá mais estabilidade.",
+      "Boa alternativa ao francês com halter para quem sente o ombro ao levantar o peso acima da cabeça.",
+    ],
+  },
+  "Tate press": {
+    equipamento: "Halteres e banco reto",
+    posicao: "Deite no banco com um halter em cada mão, braços estendidos acima do peito e palmas voltadas para os pés. Os halteres ficam encostados um no outro pelas pontas.",
+    execucao: [
+      "Flexione os cotovelos abrindo-os para os lados, levando os halteres em direção ao peito, com as pontas se tocando.",
+      "Pare quando os halteres encostarem levemente no peito.",
+      "Estenda os cotovelos voltando à posição inicial, mantendo os braços parados.",
+    ],
+    respiracao: ESTENDER,
+    principais: ["Tríceps braquial (cabeças lateral e medial)"],
+    secundarios: ["Ancôneo"],
+    erros: [
+      "Usar carga alta e deixar os halteres caírem no peito",
+      "Mover os ombros em vez de apenas os cotovelos",
+      "Separar os halteres no meio do movimento",
+    ],
+    dicas: [
+      "Use cargas leves a moderadas e repetições controladas.",
+      "Mantenha os punhos firmes e alinhados com os antebraços.",
+    ],
+  },
+  "Tríceps pulley unilateral supinado": {
+    equipamento: "Polia alta e pegador simples",
+    posicao: "De frente para a polia alta, segure o pegador com uma mão, com a palma voltada para cima. Mantenha o cotovelo junto ao corpo, flexionado, e o tronco levemente inclinado à frente.",
+    execucao: [
+      "Estenda o cotovelo empurrando o pegador para baixo até o braço ficar quase reto.",
+      "Contraia o tríceps no fim, sem mover o cotovelo.",
+      "Volte devagar até o antebraço passar um pouco da horizontal.",
+    ],
+    respiracao: ESTENDER,
+    principais: ["Tríceps braquial (cabeça medial)"],
+    secundarios: ["Cabeças lateral e longa do tríceps"],
+    erros: [
+      "Afastar o cotovelo do corpo",
+      "Dobrar o punho para trás para empurrar",
+      "Usar o peso do corpo para baixar o cabo",
+    ],
+    dicas: [
+      "A pegada supinada exige cargas menores do que a pronada; reduza o peso.",
+      "Faça o mesmo número de repetições com os dois braços.",
+    ],
+  },
+  "Supino fechado no Smith": {
+    equipamento: "Smith machine e banco reto",
+    posicao: "Posicione o banco para que a barra desça sobre a parte baixa do peito. Deite com os pés firmes e segure a barra na largura dos ombros, com as escápulas apoiadas no banco.",
+    execucao: [
+      "Destrave a barra e desça de forma controlada até a parte baixa do peito, mantendo os cotovelos próximos ao corpo.",
+      "Toque levemente o peito sem quicar.",
+      "Empurre até quase estender os cotovelos e trave a barra nos ganchos ao terminar.",
+    ],
+    respiracao: "Inspire durante a descida e expire ao empurrar a barra para cima.",
+    principais: ["Tríceps braquial"],
+    secundarios: ["Peitoral maior", "Deltoide anterior"],
+    erros: [
+      "Pegada fechada demais, forçando os punhos",
+      "Abrir os cotovelos para os lados",
+      "Posicionar o banco de forma que a barra desça no pescoço",
+    ],
+    dicas: [
+      "O Smith dá segurança para treinar pesado sem parceiro.",
+      "Mãos na largura dos ombros já são suficientes para focar no tríceps.",
+    ],
+  },
 };

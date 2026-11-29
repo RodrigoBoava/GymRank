@@ -1,7 +1,7 @@
 import { useCallback, useMemo, useState, lazy, Suspense } from "react";
 import { AnimatePresence } from "framer-motion";
 import { Eye, Search } from "lucide-react";
-import { GRUPOS, contarExercicios, normalizar } from "../data/exercicios";
+import { GRUPOS, contarExercicios, correspondeBusca, normalizar } from "../data/exercicios";
 
 // A tela "Como fazer" (com as descrições, 46 KB) só é baixada quando alguém abre um exercício
 const DetalheExercicio = lazy(() => import("./DetalheExercicio"));
@@ -27,7 +27,7 @@ export default function SeletorExercicios({ renderAcao, grupoInicial, nivelTitul
           grupo,
           subgrupo,
           exercicios: buscando
-            ? subgrupo.exercicios.filter((nome) => normalizar(nome).includes(termo))
+            ? subgrupo.exercicios.filter((nome) => correspondeBusca(nome, termo))
             : subgrupo.exercicios,
         }))
         .filter((b) => b.exercicios.length > 0)

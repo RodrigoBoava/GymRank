@@ -681,4 +681,195 @@ export const DESCRICOES_OMBRO = {
       "A elevação nesse plano costuma ser mais confortável para os ombros que a elevação lateral pura.",
     ],
   },
+
+  /* ───────── NOVOS EXERCÍCIOS ───────── */
+  "Desenvolvimento com halteres em pé": {
+    equipamento: "Halteres",
+    posicao: "Em pé, com os pés na largura do quadril, segure um halter em cada mão na altura dos ombros, palmas para a frente e cotovelos um pouco à frente do corpo. Contraia o abdômen e os glúteos.",
+    execucao: [
+      "Empurre os halteres para cima até quase estender os cotovelos, aproximando-os levemente no topo.",
+      "Mantenha o tronco firme, sem inclinar para trás.",
+      "Desça devagar até a altura das orelhas ou do queixo.",
+    ],
+    respiracao: EMPURRAR_CIMA,
+    principais: ["Deltoide anterior", "Deltoide lateral"],
+    secundarios: ["Tríceps braquial", "Trapézio superior", "Abdômen e lombar (estabilização)"],
+    erros: [
+      "Arquear a lombar para empurrar o peso",
+      "Usar impulso dos joelhos (isso já é outro exercício, o push press)",
+      "Bater os halteres no alto",
+    ],
+    dicas: [
+      "Em pé, o core trabalha mais do que no desenvolvimento sentado.",
+      "Se sentir a lombar, faça sentado com encosto.",
+    ],
+  },
+  "Desenvolvimento unilateral com halter": {
+    equipamento: "Um halter",
+    posicao: "Em pé (ou ajoelhado em um joelho), segure o halter com uma mão na altura do ombro, palma para a frente ou voltada para dentro. A outra mão fica na cintura ou estendida ao lado. Abdômen firme.",
+    execucao: [
+      "Empurre o halter para cima até quase estender o cotovelo, sem inclinar o tronco para o lado.",
+      "Segure por um instante no topo.",
+      "Desça de forma controlada até a altura do ombro.",
+    ],
+    respiracao: EMPURRAR_CIMA,
+    principais: ["Deltoide anterior", "Deltoide lateral"],
+    secundarios: ["Tríceps braquial", "Oblíquos e quadrado lombar (estabilização)"],
+    erros: [
+      "Inclinar o tronco para o lado oposto para ajudar a empurrar",
+      "Arquear a lombar",
+      "Deixar o punho dobrar para trás",
+    ],
+    dicas: [
+      "Ajoelhado em um joelho, a postura fica mais estável e protege a lombar.",
+      "Ajuda a identificar e corrigir diferença de força entre os lados.",
+    ],
+  },
+  "Elevação lateral inclinada (lean-away)": {
+    equipamento: "Um halter e um apoio firme para segurar",
+    posicao: "De lado para um apoio firme, segure-o com a mão mais próxima e incline o corpo para longe, com os pés juntos perto da base. Segure o halter com a outra mão, braço estendido à frente da coxa.",
+    execucao: [
+      "Eleve o braço para o lado, com o cotovelo levemente flexionado, até a altura do ombro.",
+      "Segure um instante no topo, sem encolher o ombro.",
+      "Desça devagar até o halter passar à frente do corpo.",
+    ],
+    respiracao: ELEVAR,
+    principais: ["Deltoide lateral"],
+    secundarios: ["Supraespinhal", "Trapézio superior"],
+    erros: [
+      "Subir o braço acima da linha do ombro",
+      "Girar o tronco durante a subida",
+      "Usar carga alta e balançar o corpo",
+    ],
+    dicas: [
+      "A inclinação deixa o deltoide trabalhando desde o começo do movimento, onde a elevação comum fica leve.",
+      "Use halteres mais leves do que na elevação lateral normal.",
+    ],
+  },
+  "Elevação em Y na polia": {
+    equipamento: "Crossover com duas polias baixas (sem pegador ou com pegadores)",
+    posicao: "Fique no centro do crossover com as polias na posição mais baixa. Segure o cabo da polia esquerda com a mão direita e o da direita com a esquerda, cruzados à frente do quadril. Joelhos levemente flexionados.",
+    execucao: [
+      "Eleve os braços para cima e para fora, formando um Y, até as mãos ficarem um pouco acima da altura dos ombros.",
+      "Mantenha os cotovelos levemente flexionados e os ombros longe das orelhas.",
+      "Volte devagar cruzando os cabos à frente do quadril.",
+    ],
+    respiracao: ELEVAR,
+    principais: ["Deltoide lateral"],
+    secundarios: ["Deltoide anterior", "Trapézio inferior", "Supraespinhal"],
+    erros: [
+      "Encolher os ombros durante a subida",
+      "Usar carga que obriga a inclinar o tronco para trás",
+      "Soltar os cabos na descida",
+    ],
+    dicas: [
+      "O cabo cruzado mantém tensão no deltoide durante todo o caminho.",
+      "Pense em levar as mãos para longe, não apenas para cima.",
+    ],
+  },
+  "Remada alta no Smith": {
+    equipamento: "Smith machine",
+    posicao: "Em pé, de frente para a barra do Smith na altura das coxas. Segure a barra com as palmas para baixo, um pouco mais aberta que a largura dos ombros, braços estendidos.",
+    execucao: [
+      "Destrave a barra e puxe-a para cima, rente ao corpo, levando os cotovelos para os lados e para cima.",
+      "Pare quando a barra chegar entre o umbigo e o peito, com os cotovelos na altura dos ombros.",
+      "Desça devagar até estender os braços.",
+    ],
+    respiracao: ELEVAR,
+    principais: ["Deltoide lateral", "Trapézio superior"],
+    secundarios: ["Deltoide anterior", "Bíceps braquial"],
+    erros: [
+      "Pegada muito fechada, que aperta a frente do ombro",
+      "Subir os cotovelos acima da linha dos ombros",
+      "Puxar a barra até o queixo",
+    ],
+    dicas: [
+      "Pegada mais aberta coloca mais foco no deltoide e menos estresse no ombro.",
+      "Se sentir dor no ombro, troque pela elevação lateral.",
+    ],
+  },
+  "Crucifixo inverso cruzado na polia alta": {
+    equipamento: "Crossover com duas polias na altura dos ombros (sem pegador)",
+    posicao: "Fique no centro do crossover, com as polias na altura dos ombros. Segure o cabo da polia esquerda com a mão direita e o da direita com a esquerda, braços cruzados e estendidos à frente do peito.",
+    execucao: [
+      "Abra os braços para trás em linha reta, na altura dos ombros, mantendo os cotovelos levemente flexionados.",
+      "Pare quando as mãos ficarem alinhadas com o corpo e contraia a parte de trás dos ombros.",
+      "Volte devagar cruzando os braços à frente.",
+    ],
+    respiracao: "Expire ao abrir os braços e inspire ao voltar de forma controlada.",
+    principais: ["Deltoide posterior"],
+    secundarios: ["Romboides", "Trapézio médio", "Infraespinhal"],
+    erros: [
+      "Juntar as escápulas no final, transformando em remada",
+      "Dobrar os cotovelos para puxar",
+      "Inclinar o tronco para trás",
+    ],
+    dicas: [
+      "Pense em afastar as mãos uma da outra, não em puxá-las para trás.",
+      "Cargas leves e mais repetições (12 a 20) funcionam bem para o deltoide posterior.",
+    ],
+  },
+  "Pull-apart com elástico": {
+    equipamento: "Elástico (faixa de resistência)",
+    posicao: "Em pé, segure o elástico com as duas mãos, palmas para baixo, braços estendidos à frente na altura dos ombros e mãos na largura dos ombros.",
+    execucao: [
+      "Abra os braços para os lados, esticando o elástico até ele encostar no peito.",
+      "Aproxime levemente as escápulas no final.",
+      "Volte devagar à posição inicial, sem deixar o elástico afrouxar.",
+    ],
+    respiracao: "Expire ao abrir os braços e inspire ao voltar.",
+    principais: ["Deltoide posterior", "Romboides"],
+    secundarios: ["Trapézio médio", "Infraespinhal"],
+    erros: [
+      "Encolher os ombros",
+      "Arquear a lombar para abrir os braços",
+      "Dobrar os cotovelos",
+    ],
+    dicas: [
+      "Ótimo como aquecimento antes de supinos e desenvolvimentos.",
+      "Varie a pegada (palmas para cima) e a direção (diagonais) para trabalhar o ombro de forma mais completa.",
+    ],
+  },
+  "Rotação externa a 90° no cabo": {
+    equipamento: "Polia na altura do ombro e pegador simples",
+    posicao: "De frente para a polia ajustada na altura do ombro, segure o pegador com uma mão. Eleve o braço para o lado até o cotovelo ficar na altura do ombro, dobrado a 90°, com o antebraço apontando para a frente.",
+    execucao: [
+      "Gire o ombro levando o antebraço para cima até ficar na vertical, sem baixar o cotovelo.",
+      "Segure um instante no topo.",
+      "Volte devagar até o antebraço ficar paralelo ao chão.",
+    ],
+    respiracao: "Expire ao girar o braço para cima e inspire ao voltar.",
+    principais: ["Infraespinhal", "Redondo menor"],
+    secundarios: ["Deltoide posterior"],
+    erros: [
+      "Deixar o cotovelo cair abaixo da linha do ombro",
+      "Usar carga alta e compensar com o tronco",
+      "Fazer rápido, sem controle",
+    ],
+    dicas: [
+      "Use cargas bem leves: o manguito rotador é formado por músculos pequenos.",
+      "Ajuda quem faz esportes de arremesso e treinos pesados de empurrar.",
+    ],
+  },
+  "Elevação lateral com elástico": {
+    equipamento: "Elástico (faixa de resistência)",
+    posicao: "Em pé, pise no meio do elástico com os pés na largura do quadril. Segure as pontas ao lado do corpo, com os cotovelos levemente flexionados.",
+    execucao: [
+      "Eleve os braços para os lados até a altura dos ombros.",
+      "Segure um instante no topo, onde a tensão é maior.",
+      "Desça devagar, controlando a volta do elástico.",
+    ],
+    respiracao: ELEVAR,
+    principais: ["Deltoide lateral"],
+    secundarios: ["Supraespinhal", "Trapézio superior"],
+    erros: [
+      "Encolher os ombros",
+      "Subir acima da linha dos ombros",
+      "Deixar o elástico puxar os braços rápido para baixo",
+    ],
+    dicas: [
+      "Para mais tensão, pise com os pés mais afastados ou cruze as pontas à frente do corpo.",
+      "Boa opção para treinar em casa.",
+    ],
+  },
 };

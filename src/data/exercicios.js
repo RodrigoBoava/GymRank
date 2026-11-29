@@ -25,6 +25,7 @@ export const GRUPOS = [
           "Cadeira extensora", "Cadeira extensora unilateral",
           "Afundo (passada estacionária)", "Avanço (passada andando)", "Avanço reverso",
           "Avanço no Smith", "Subida no banco (step-up)",
+          "Agachamento com halteres", "Agachamento Zercher", "Agachamento no banco (box squat)", "Agachamento búlgaro no Smith", "Leg press vertical", "Agachamento espanhol (spanish squat)",
         ],
       },
       {
@@ -37,6 +38,7 @@ export const GRUPOS = [
           "Levantamento terra romeno", "Levantamento terra convencional",
           "Levantamento terra sumô", "Levantamento terra com barra hexagonal",
           "Bom dia (good morning)", "Pull-through no cabo", "Swing com kettlebell",
+          "Stiff no Smith", "Cadeira flexora unilateral", "Mesa flexora unilateral",
         ],
       },
       {
@@ -48,6 +50,7 @@ export const GRUPOS = [
           "Cadeira abdutora", "Abdução de quadril no cabo", "Coice na polia",
           "Coice na máquina", "Coice quatro apoios com caneleira", "Hidrante (fire hydrant)",
           "Caminhada lateral com elástico",
+          "Elevação pélvica no Smith", "Passada cruzada (curtsy lunge)", "Ponte de glúteos com barra", "Frog pump (ponte com pés unidos)",
         ],
       },
       {
@@ -56,6 +59,7 @@ export const GRUPOS = [
         exercicios: [
           "Cadeira adutora", "Adução de quadril no cabo", "Agachamento sumô",
           "Afundo lateral", "Prancha Copenhagen",
+          "Adução de quadril deitado de lado",
         ],
       },
       {
@@ -66,6 +70,7 @@ export const GRUPOS = [
           "Panturrilha sentada (sóleo)", "Panturrilha no leg press",
           "Panturrilha unilateral com halter", "Panturrilha no burrinho (donkey)",
           "Panturrilha no degrau (peso corporal)", "Tibial anterior (dorsiflexão)",
+          "Panturrilha no hack", "Panturrilha sentada com halteres",
         ],
       },
     ],
@@ -82,6 +87,7 @@ export const GRUPOS = [
           "Supino inclinado no Smith", "Supino inclinado na máquina",
           "Crucifixo inclinado com halteres", "Crucifixo inclinado no cabo",
           "Crossover polia baixa (baixo para cima)",
+          "Voador inclinado na máquina", "Supino inclinado com pegada invertida",
         ],
       },
       {
@@ -93,6 +99,7 @@ export const GRUPOS = [
           "Supino no chão (floor press)", "Supino com pegada neutra (halteres)",
           "Svend press", "Crucifixo reto com halteres", "Crucifixo na máquina (peck deck)",
           "Crossover polia média",
+          "Voador reto (fly na máquina)", "Crossover unilateral na polia", "Crucifixo deitado na polia", "Supino na máquina unilateral",
         ],
       },
       {
@@ -104,6 +111,7 @@ export const GRUPOS = [
           "Crucifixo declinado com halteres", "Crossover polia alta (cima para baixo)",
           "Mergulho nas paralelas (foco em peito)",
           "Mergulho assistido na máquina (foco em peito)",
+          "Mergulho nas paralelas com peso", "Crucifixo declinado na polia",
         ],
       },
       {
@@ -113,6 +121,7 @@ export const GRUPOS = [
           "Flexão de braço tradicional", "Flexão com pés elevados", "Flexão com mãos elevadas",
           "Flexão aberta", "Flexão archer", "Flexão com palmas", "Flexão no TRX",
           "Flexão com instabilidade (bola/bosu)",
+          "Flexão com joelhos apoiados", "Flexão hindu (dive bomber)",
         ],
       },
     ],
@@ -132,6 +141,7 @@ export const GRUPOS = [
           "Puxada unilateral na polia", "Puxada atrás da nuca",
           "Puxada articulada na máquina", "Pulldown com braços estendidos",
           "Pullover com halter",
+          "Pullover na máquina", "Barra fixa negativa (excêntrica)",
         ],
       },
       {
@@ -144,6 +154,7 @@ export const GRUPOS = [
           "Remada baixa pegada aberta", "Remada sentada na máquina",
           "Remada com apoio no peito (chest supported)", "Remada no Smith",
           "Remada invertida (barra baixa)", "Remada no TRX", "Remada unilateral na polia",
+          "Remada curvada com halteres", "Remada unilateral na máquina", "Remada articulada alta (high row)", "Remada Seal (deitado no banco)",
         ],
       },
       {
@@ -153,6 +164,7 @@ export const GRUPOS = [
           "Encolhimento com barra", "Encolhimento com halteres", "Encolhimento no Smith",
           "Encolhimento na máquina", "Rack pull", "Elevação em Y (decúbito)",
           "Elevação em T (decúbito)", "Retração escapular na barra fixa",
+          "Encolhimento na polia", "Encolhimento atrás do corpo com barra", "Encolhimento Kelso (apoiado no banco)",
         ],
       },
       {
@@ -179,6 +191,7 @@ export const GRUPOS = [
           "Landmine press", "Elevação frontal com halteres", "Elevação frontal com barra",
           "Elevação frontal com anilha", "Elevação frontal na polia",
           "Flexão em parada de mão",
+          "Desenvolvimento com halteres em pé", "Desenvolvimento unilateral com halter",
         ],
       },
       {
@@ -189,6 +202,7 @@ export const GRUPOS = [
           "Elevação lateral unilateral na polia", "Elevação lateral na máquina",
           "Elevação lateral deitado de lado", "Remada alta com barra",
           "Remada alta com halteres", "Remada alta na polia",
+          "Elevação lateral inclinada (lean-away)", "Elevação em Y na polia", "Remada alta no Smith", "Elevação lateral com elástico",
         ],
       },
       {
@@ -198,6 +212,7 @@ export const GRUPOS = [
           "Crucifixo inverso com halteres", "Crucifixo inverso na máquina",
           "Crucifixo inverso na polia", "Elevação posterior no banco inclinado",
           "Face pull", "Remada aberta para deltoide posterior",
+          "Crucifixo inverso cruzado na polia alta", "Pull-apart com elástico",
         ],
       },
       {
@@ -207,6 +222,7 @@ export const GRUPOS = [
           "Rotação externa com halter (deitado)", "Rotação externa no cabo",
           "Rotação interna no cabo", "Rotação externa com elástico",
           "Elevação no plano da escápula (scaption)",
+          "Rotação externa a 90° no cabo",
         ],
       },
     ],
@@ -230,6 +246,7 @@ export const GRUPOS = [
           "Rosca Scott com barra W", "Rosca Scott com halteres", "Rosca Scott na máquina",
           "Rosca Scott na polia", "Rosca concentrada", "Rosca spider",
           "Rosca direta pegada aberta",
+          "Rosca na polia alta (duplo bíceps)", "Rosca concentrada na polia",
         ],
       },
       {
@@ -240,6 +257,7 @@ export const GRUPOS = [
           "Rosca alternada com halteres", "Rosca simultânea com halteres",
           "Rosca na polia baixa com barra", "Rosca unilateral na polia",
           "Rosca na máquina", "Rosca 21",
+          "Rosca deitado na polia", "Rosca taça (waiter curl)", "Rosca com elástico",
         ],
       },
       {
@@ -249,6 +267,7 @@ export const GRUPOS = [
           "Rosca martelo com halteres", "Rosca martelo alternada",
           "Rosca martelo na corda (polia)", "Rosca martelo cruzada",
           "Rosca inversa com barra", "Rosca inversa na polia", "Rosca Zottman",
+          "Rosca martelo com barra H (romana)", "Rosca inversa no banco Scott",
         ],
       },
     ],
@@ -265,6 +284,7 @@ export const GRUPOS = [
           "Tríceps francês com barra W", "Tríceps francês na polia (corda)",
           "Tríceps testa com barra W", "Tríceps testa com halteres",
           "Tríceps testa na polia", "Extensão de tríceps na máquina",
+          "Tríceps francês na polia com barra", "Tríceps testa declinado com barra W", "Extensão de tríceps de costas para a polia",
         ],
       },
       {
@@ -276,6 +296,7 @@ export const GRUPOS = [
           "Mergulho no banco", "Mergulho nas paralelas (foco em tríceps)",
           "Mergulho assistido na máquina (foco em tríceps)",
           "Mergulho na máquina (dip machine)", "Flexão diamante",
+          "Tríceps cruzado na polia alta", "JM press", "Supino fechado no Smith",
         ],
       },
       {
@@ -284,6 +305,7 @@ export const GRUPOS = [
         exercicios: [
           "Tríceps pulley pegada supinada", "Tríceps coice com halter",
           "Tríceps coice na polia",
+          "Tate press", "Tríceps pulley unilateral supinado",
         ],
       },
     ],
@@ -306,6 +328,7 @@ export const GRUPOS = [
         exercicios: [
           "Rosca de punho inversa com barra", "Rosca de punho inversa com halteres",
           "Extensão de punho no cabo",
+          "Extensão de dedos com elástico",
         ],
       },
       {
@@ -315,6 +338,14 @@ export const GRUPOS = [
           "Suspensão na barra fixa", "Caminhada do fazendeiro",
           "Rolo de punho (wrist roller)", "Pinça com anilha",
           "Pronação e supinação com halter",
+          "Hand grip", "Suspensão na toalha", "Isometria de pegada com barra (deadlift hold)",
+        ],
+      },
+      {
+        id: "desvios",
+        nome: "Desvios do punho",
+        exercicios: [
+          "Desvio radial com halter", "Desvio ulnar com halter",
         ],
       },
     ],
@@ -330,6 +361,7 @@ export const GRUPOS = [
           "Abdominal supra (crunch)", "Abdominal na máquina", "Abdominal na polia (ajoelhado)",
           "Abdominal com bola suíça", "Abdominal declinado", "Abdominal com anilha",
           "Abdominal canivete (V-up)",
+          "Abdominal remador", "Abdominal supra com pernas a 90°",
         ],
       },
       {
@@ -339,6 +371,7 @@ export const GRUPOS = [
           "Elevação de pernas deitado", "Elevação de pernas na barra fixa",
           "Elevação de joelhos suspenso", "Elevação de joelhos na cadeira romana",
           "Abdominal infra (reverse crunch)", "Tesoura (flutter kicks)",
+          "Elevação de pernas no banco declinado",
         ],
       },
       {
@@ -348,6 +381,7 @@ export const GRUPOS = [
           "Abdominal bicicleta", "Abdominal oblíquo (cruzado)", "Prancha lateral",
           "Rotação russa (Russian twist)", "Lenhador no cabo (woodchop)",
           "Flexão lateral com halter",
+          "Limpador de para-brisa (windshield wiper)", "Abdominal toque no calcanhar (heel touch)", "Flexão lateral na polia", "Rotação de tronco na máquina",
         ],
       },
       {
@@ -356,6 +390,7 @@ export const GRUPOS = [
         exercicios: [
           "Prancha frontal", "Prancha com toque no ombro", "Roda abdominal", "Dead bug",
           "Bird dog", "Hollow hold", "Pallof press", "Vacuum abdominal",
+          "Prancha com elevação de perna", "Rollout com bola suíça", "Body saw (prancha deslizante)", "Caminhada do urso (bear crawl)", "Carregamento unilateral (suitcase carry)",
         ],
       },
     ],
@@ -404,4 +439,50 @@ export function contarExercicios(grupo) {
 // Tira acentos e deixa minúsculo, para a busca achar "agachamento" e "Agachamento"
 export function normalizar(texto) {
   return texto.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+}
+
+// Apelidos usados nas academias: a busca por "voador", "cross", "pulley" ou "gêmeos"
+// encontra o exercício mesmo que o nome no catálogo seja outro.
+const APELIDOS = {
+  "Crucifixo na máquina (peck deck)": "voador fly peitoral maquina",
+  "Voador reto (fly na máquina)": "peck deck crucifixo maquina",
+  "Voador inclinado na máquina": "fly inclinado crucifixo inclinado maquina",
+  "Crossover polia média": "cross voador no cabo crucifixo no cabo",
+  "Crossover polia alta (cima para baixo)": "cross voador no cabo",
+  "Crossover polia baixa (baixo para cima)": "cross voador no cabo",
+  "Crossover unilateral na polia": "cross",
+  "Supino reto na máquina (chest press)": "supino maquina",
+  "Puxada frontal pegada aberta": "pulley frente puxador pulldown costas",
+  "Puxada frontal pegada fechada (triângulo)": "pulley triangulo puxador pulldown",
+  "Puxada frontal supinada": "pulley supinado puxador",
+  "Puxada frontal pegada neutra": "pulley neutro puxador",
+  "Remada baixa no cabo (triângulo)": "remada sentada pulley baixo",
+  "Remada cavalinho (T-bar)": "t-bar",
+  "Remada unilateral com halter (serrote)": "serrote remada com halter",
+  "Tríceps pulley com barra reta": "triceps polia triceps no cabo",
+  "Tríceps pulley com corda": "triceps polia triceps no cabo",
+  "Tríceps pulley com barra V": "triceps polia triceps no cabo",
+  "Tríceps cruzado na polia alta": "triceps no cross triceps cross",
+  "Tríceps francês na polia (corda)": "overhead triceps acima da cabeca",
+  "Tríceps testa com barra W": "skull crusher",
+  "Elevação pélvica com barra (hip thrust)": "elevacao de quadril gluteo",
+  "Cadeira abdutora": "abducao gluteo",
+  "Cadeira adutora": "aducao",
+  "Leg press 45°": "legpress",
+  "Mesa flexora": "flexora deitada",
+  "Cadeira extensora": "extensora",
+  "Panturrilha em pé na máquina": "gemeos",
+  "Panturrilha sentada (sóleo)": "gemeos",
+  "Levantamento terra romeno": "rdl stiff",
+  "Elevação lateral com halteres": "abducao de ombro",
+  "Rosca Scott com barra W": "banco scott",
+  "Abdominal supra (crunch)": "abdominal reto",
+  "Flexão de braço tradicional": "apoio",
+};
+const TEXTO_BUSCA = new Map();
+/** O exercício corresponde ao termo buscado (já normalizado)? Considera os apelidos. */
+export function correspondeBusca(nome, termo) {
+  let texto = TEXTO_BUSCA.get(nome);
+  if (texto === undefined) { texto = normalizar(`${nome} ${APELIDOS[nome] ?? ""}`); TEXTO_BUSCA.set(nome, texto); }
+  return texto.includes(termo);
 }

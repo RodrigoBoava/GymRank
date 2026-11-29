@@ -871,4 +871,195 @@ export const DESCRICOES_COSTAS = {
       "Para facilitar, eleve braços e pernas alternadamente (braço e perna opostos).",
     ],
   },
+
+  /* ───────── NOVOS EXERCÍCIOS ───────── */
+  "Remada curvada com halteres": {
+    equipamento: "Halteres",
+    posicao: "Em pé, com um halter em cada mão, flexione levemente os joelhos e incline o tronco à frente, levando o quadril para trás, até ficar entre 30° e 45° do chão. Costas retas, braços estendidos e palmas voltadas uma para a outra.",
+    execucao: [
+      "Puxe os halteres em direção ao quadril, levando os cotovelos para trás e rente ao corpo.",
+      "Aproxime as escápulas no fim do movimento.",
+      "Desça devagar até estender os braços, sem mudar a inclinação do tronco.",
+    ],
+    respiracao: REMADA,
+    principais: ["Latíssimo do dorso", "Romboides", "Trapézio médio"],
+    secundarios: ["Deltoide posterior", "Bíceps braquial", "Eretores da espinha (estabilização)"],
+    erros: [
+      "Arredondar as costas",
+      "Levantar o tronco a cada repetição para ajudar a puxar",
+      "Puxar os halteres em direção ao peito, abrindo os cotovelos sem querer",
+    ],
+    dicas: [
+      "Com halteres cada lado trabalha por conta própria e o movimento pode ir mais longe que com a barra.",
+      "Se a lombar cansar antes das costas, apoie o peito em um banco inclinado.",
+    ],
+  },
+  "Remada unilateral na máquina": {
+    equipamento: "Máquina de remada articulada (braços independentes)",
+    posicao: "Sente na máquina com o peito apoiado no estofado e ajuste a altura para que os pegadores fiquem na linha do meio do peito. Segure um pegador com uma mão, braço estendido.",
+    execucao: [
+      "Puxe o pegador em direção ao corpo, levando o cotovelo para trás.",
+      "Aproxime a escápula da coluna no fim do movimento.",
+      "Volte devagar até estender o braço, deixando a escápula ir à frente.",
+    ],
+    respiracao: REMADA,
+    principais: ["Latíssimo do dorso", "Romboides"],
+    secundarios: ["Trapézio médio", "Deltoide posterior", "Bíceps braquial"],
+    erros: [
+      "Girar o tronco e tirar o peito do apoio",
+      "Puxar com o braço sem mexer a escápula",
+      "Encolher o ombro",
+    ],
+    dicas: [
+      "A outra mão pode segurar o apoio para dar estabilidade.",
+      "Ótimo para equilibrar força e volume entre os dois lados das costas.",
+    ],
+  },
+  "Remada articulada alta (high row)": {
+    equipamento: "Máquina de remada alta (high row) articulada",
+    posicao: "Sente com o peito apoiado (se houver) e as coxas presas sob o rolo. Segure os pegadores acima da cabeça e à frente, com os braços estendidos.",
+    execucao: [
+      "Puxe os pegadores para baixo e para trás, em direção à parte de cima do abdômen, levando os cotovelos rente ao corpo.",
+      "Aproxime as escápulas no final.",
+      "Volte devagar até estender os braços e sentir o alongamento das costas.",
+    ],
+    respiracao: REMADA,
+    principais: ["Latíssimo do dorso", "Redondo maior"],
+    secundarios: ["Romboides", "Trapézio médio e inferior", "Bíceps braquial"],
+    erros: [
+      "Jogar o tronco para trás para puxar",
+      "Puxar só com os braços",
+      "Soltar o peso na volta",
+    ],
+    dicas: [
+      "Fica entre a puxada e a remada: trabalha largura e espessura das costas.",
+      "Pode ser feita com um braço por vez.",
+    ],
+  },
+  "Remada Seal (deitado no banco)": {
+    equipamento: "Banco reto alto (ou banco sobre anilhas/caixotes) e barra ou halteres",
+    posicao: "Deite de barriga para baixo em um banco alto o bastante para os braços estendidos não tocarem o chão com o peso. Segure a barra ou os halteres com os braços estendidos para baixo.",
+    execucao: [
+      "Puxe o peso em direção ao banco, levando os cotovelos para trás e para cima.",
+      "Encoste a barra (ou os halteres) de leve na parte de baixo do banco e aproxime as escápulas.",
+      "Desça devagar até estender os braços.",
+    ],
+    respiracao: REMADA,
+    principais: ["Latíssimo do dorso", "Romboides", "Trapézio médio"],
+    secundarios: ["Deltoide posterior", "Bíceps braquial"],
+    erros: [
+      "Levantar o peito do banco para ajudar",
+      "Banco baixo demais, que encurta o movimento",
+      "Puxar com impulso",
+    ],
+    dicas: [
+      "Como o peito fica apoiado, a lombar descansa e não dá para roubar com o corpo.",
+      "Se o banco for baixo, apoie as pernas em caixotes ou anilhas para elevá-lo.",
+    ],
+  },
+  "Pullover na máquina": {
+    equipamento: "Máquina de pullover",
+    posicao: "Ajuste o assento para que os ombros fiquem alinhados com o eixo de giro da máquina. Sente com as costas apoiadas, coloque os braços nos apoios ou segure a barra acima da cabeça, com os cotovelos levemente flexionados.",
+    execucao: [
+      "Leve os braços para baixo e para a frente em arco, até a barra ou os apoios chegarem perto do abdômen.",
+      "Contraia as costas por um instante no fim.",
+      "Volte devagar até os braços ficarem acima da cabeça, sentindo o alongamento das laterais do tronco.",
+    ],
+    respiracao: PUXADA,
+    principais: ["Latíssimo do dorso"],
+    secundarios: ["Redondo maior", "Peitoral maior", "Tríceps (cabeça longa)"],
+    erros: [
+      "Assento na altura errada, que força o ombro",
+      "Dobrar e esticar os cotovelos durante o movimento",
+      "Tirar as costas do encosto",
+    ],
+    dicas: [
+      "Isola o dorsal sem depender da força do bíceps.",
+      "Bom exercício para começar o treino de costas e 'sentir' o músculo.",
+    ],
+  },
+  "Barra fixa negativa (excêntrica)": {
+    equipamento: "Barra fixa e um banco ou caixote",
+    posicao: "Suba no banco e segure a barra com as palmas para a frente, um pouco mais aberta que os ombros. Use o banco para começar já no alto, com o queixo acima da barra.",
+    execucao: [
+      "Tire os pés do banco e segure-se no alto com as costas contraídas.",
+      "Desça o mais devagar que conseguir, levando de 3 a 5 segundos até estender os braços.",
+      "Volte para o banco e repita.",
+    ],
+    respiracao: "Inspire no alto e solte o ar devagar durante a descida.",
+    principais: ["Latíssimo do dorso"],
+    secundarios: ["Bíceps braquial", "Romboides", "Trapézio inferior", "Antebraços"],
+    erros: [
+      "Despencar no fim da descida e soltar o tranco nos ombros",
+      "Pular do banco para o alto com impulso",
+      "Fazer repetições demais e perder o controle da descida",
+    ],
+    dicas: [
+      "É o caminho mais rápido para conseguir a primeira barra fixa.",
+      "Faça poucas repetições (3 a 6) por série, sempre bem controladas.",
+    ],
+  },
+  "Encolhimento na polia": {
+    equipamento: "Polia baixa e barra reta (ou dois pegadores)",
+    posicao: "Em pé, de frente para a polia baixa, segure a barra com as palmas para baixo, na largura dos ombros, braços estendidos à frente das coxas.",
+    execucao: [
+      "Eleve os ombros em direção às orelhas, mantendo os braços estendidos.",
+      "Segure por 1 segundo no topo.",
+      "Desça devagar até sentir o alongamento do trapézio.",
+    ],
+    respiracao: "Expire ao subir os ombros e inspire ao descer.",
+    principais: ["Trapézio superior"],
+    secundarios: ["Levantador da escápula"],
+    erros: [
+      "Girar os ombros em círculo",
+      "Dobrar os cotovelos para puxar",
+      "Projetar a cabeça para a frente",
+    ],
+    dicas: [
+      "O cabo mantém tensão constante, diferente dos halteres.",
+      "Pense em levar os ombros para cima, não para trás.",
+    ],
+  },
+  "Encolhimento atrás do corpo com barra": {
+    equipamento: "Barra (ou Smith machine)",
+    posicao: "Em pé, segure a barra atrás do corpo, na altura do quadril, com as palmas para trás e as mãos na largura dos ombros. Braços estendidos e tronco reto.",
+    execucao: [
+      "Eleve os ombros para cima, mantendo os braços estendidos.",
+      "Segure 1 segundo no topo.",
+      "Desça devagar até a posição inicial.",
+    ],
+    respiracao: "Expire ao subir os ombros e inspire ao descer.",
+    principais: ["Trapézio superior e médio"],
+    secundarios: ["Romboides", "Levantador da escápula"],
+    erros: [
+      "Inclinar o tronco à frente",
+      "Usar carga alta com amplitude curtinha",
+      "Dobrar os cotovelos",
+    ],
+    dicas: [
+      "No Smith fica bem mais fácil pegar e devolver a barra atrás do corpo.",
+      "A barra atrás do corpo puxa os ombros um pouco para trás, o que ajuda a postura.",
+    ],
+  },
+  "Encolhimento Kelso (apoiado no banco)": {
+    equipamento: "Banco inclinado e barra ou halteres",
+    posicao: "Deite de barriga para baixo no banco inclinado (cerca de 30° a 45°), com o peito apoiado. Segure o peso com os braços estendidos para baixo.",
+    execucao: [
+      "Sem dobrar os cotovelos, aproxime as escápulas uma da outra, puxando os ombros para trás.",
+      "Segure 1 a 2 segundos no fim.",
+      "Solte devagar, deixando as escápulas se afastarem.",
+    ],
+    respiracao: "Expire ao aproximar as escápulas e inspire ao soltar.",
+    principais: ["Trapézio médio", "Romboides"],
+    secundarios: ["Trapézio inferior"],
+    erros: [
+      "Dobrar os cotovelos e virar uma remada",
+      "Encolher os ombros em direção às orelhas",
+      "Tirar o peito do banco",
+    ],
+    dicas: [
+      "O movimento é curto: o objetivo é só mexer as escápulas.",
+      "Ajuda a postura de quem passa muito tempo sentado.",
+    ],
+  },
 };
