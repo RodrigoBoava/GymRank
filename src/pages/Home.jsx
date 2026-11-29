@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { motion } from "framer-motion";
 import {
   ArrowRight, Calculator, Camera, Check, Droplet, Dumbbell, Layers,
@@ -71,8 +71,14 @@ function Selo({ status }) {
 }
 
 export default function Home() {
+  const { state } = useLocation();
   return (
     <>
+      {state?.contaExcluida && (
+        <p role="status" className="mx-auto mt-4 max-w-3xl rounded-xl border border-ok-500/30 bg-ok-500/10 px-4 py-3 text-center text-sm text-zinc-200">
+          Sua conta e todos os seus dados foram excluídos. Obrigado por ter treinado com a gente.
+        </p>
+      )}
       {/* HERO */}
       <section className="relative isolate overflow-hidden">
         <div className="fundo-grade absolute inset-0 -z-10" />

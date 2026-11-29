@@ -120,3 +120,56 @@ test("ficha renovada mantém os principais e troca complementares", () => {
   const trocados = todos(nova).filter((e) => e.papel !== "principal" && !nomes.includes(e.exercicio));
   assert.ok(trocados.length >= 3, `trocou ${trocados.length}`);
 });
+
+// ===== Corpo e LGPD =====
+import { MEDIDAS, caminhoFoto, evolucaoMedidas, fotosPorData, validarMedidas } from "../src/lib/corpo.js";
+import { TABELAS_EXPORTACAO, buscarTudo } from "../src/lib/lgpd.js";
+
+test("medidas: valida faixa, aceita vírgula e exige ao menos uma", () => {
+  assert.deepEqual(validarMedidas({ cintura_cm: "82,55", braco_cm: "" }).linha, { cintura_cm: 82.6 });
+  assert.match(validarMedidas({ braco_cm: "300" }).erro, /Braço/);
+  assert.match(validarMedidas({}).erro, /pelo menos uma/);
+  assert.match(validarMedidas({ cintura_cm: "abc" }).erro, /Cintura/);
+});
+
+test("medidas: evolução desde o primeiro registro de cada medida", () => {
+  const ev = evolucaoMedidas([
+    { data: "2026-11-01", cintura_cm: 85 },
+    { data: "2026-11-29", cintura_cm: 82.5, braco_cm: 36 },
+  ]);
+  const cintura = ev.find((m) => m.id === "cintura_cm");
+  assert.equal(cintura.atual, 82.5);
+  assert.equal(cintura.diferenca, -2.5);
+  assert.equal(ev.find((m) => m.id === "braco_cm").diferenca, null);
+  assert.equal(ev.find((m) => m.id === "coxa_cm").atual, null);
+});
+
+test("medidas do app batem com as colunas do banco", async () => {
+  const { readFileSync } = await import("node:fs");
+  const sql = readFileSync(new URL("../supabase/migracoes/008_corpo_e_lgpd.sql", import.meta.url), "utf8");
+  for (const m of MEDIDAS) assert.match(sql, new RegExp(`${m.id} numeric`), m.id);
+});
+
+test("fotos: caminho na pasta do usuário e agrupamento por data", () => {
+  assert.equal(caminhoFoto("u1", "2026-11-29", "frente", "abc"), "u1/2026-11-29-frente-abc.jpg");
+  const g = fotosPorData([
+    { data: "2026-11-01", angulo: "frente" }, { data: "2026-11-29", angulo: "lado" }, { data: "2026-11-29", angulo: "frente" },
+  ]);
+  assert.deepEqual(g.map((x) => x.data), ["2026-11-29", "2026-11-01"]);
+  assert.deepEqual(Object.keys(g[0].angulos).sort(), ["frente", "lado"]);
+});
+
+test("exportação pagina além de 1000 linhas", async () => {
+  const total = 2345;
+  const falso = { from: () => ({ select: () => ({ range: async (de, ate) => ({ data: Array.from({ length: Math.max(0, Math.min(ate, total - 1) - de + 1) }, (_, i) => ({ i: de + i })), error: null }) }) }) };
+  const linhas = await buscarTudo(falso, "registros_carga");
+  assert.equal(linhas.length, total);
+  assert.equal(linhas.at(-1).i, total - 1);
+});
+
+test("exportação cobre todas as tabelas com dados pessoais", () => {
+  const tabelas = TABELAS_EXPORTACAO.map(([, t]) => t);
+  for (const t of ["perfis", "registros_carga", "recordes", "frequencia", "peso_corporal", "medidas_corporais", "fotos_progresso", "hidratacao_registros", "grupo_membros"]) {
+    assert.ok(tabelas.includes(t), t);
+  }
+});

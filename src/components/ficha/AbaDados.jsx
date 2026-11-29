@@ -8,6 +8,8 @@ import { useToast } from "../Toast";
 import { supabase } from "../../lib/supabase.js";
 import { formatarData, hojeISO } from "../../lib/datas.js";
 import { num } from "../../lib/cargas.js";
+import MedidasCorporais from "../corpo/MedidasCorporais";
+import FotosProgresso from "../corpo/FotosProgresso";
 
 export default function AbaDados() {
   const { user, perfil, recarregarPerfil } = useAuth();
@@ -44,7 +46,7 @@ export default function AbaDados() {
 
   return (
     <div>
-      <h2 className="font-display text-3xl font-extrabold uppercase tracking-wide">Dados e peso</h2>
+      <h2 className="font-display text-3xl font-extrabold uppercase tracking-wide">Corpo e progresso</h2>
 
       <div className="cartao mt-5 flex items-center gap-4 p-4">
         <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-azul-500/15 text-azul-300"><UserRound className="size-6" /></span>
@@ -108,6 +110,9 @@ export default function AbaDados() {
           )}
         </div>
       )}
+
+      <MedidasCorporais />
+      <FotosProgresso />
     </div>
   );
 }

@@ -4,6 +4,7 @@ import { User, CalendarDays, Scale, Ruler, Flame, Activity, Target, Loader2 } fr
 import { supabase } from "../lib/supabase";
 import { useAuth } from "../context/AuthContext";
 import Campo from "../components/Campo";
+import PrivacidadeDados from "../components/PrivacidadeDados";
 import PreferenciasTreino from "../components/PreferenciasTreino";
 import { hojeISO } from "../lib/datas";
 import {
@@ -283,8 +284,9 @@ export default function Perfil() {
       )}
 
       {!carregando && (
-        <div className="mt-10 max-w-2xl">
+        <div className="mt-10 max-w-2xl space-y-10">
           <PreferenciasTreino />
+          <PrivacidadeDados />
         </div>
       )}
     </main>

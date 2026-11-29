@@ -16,7 +16,7 @@ const ABAS = [
   { id: "registrar", nome: "Registrar", icone: PenLine },
   { id: "evolucao", nome: "Evolução", icone: TrendingUp },
   { id: "frequencia", nome: "Frequência", icone: CalendarCheck },
-  { id: "dados", nome: "Dados", icone: UserRound },
+  { id: "dados", nome: "Corpo", icone: UserRound },
 ];
 
 function Conteudo() {
