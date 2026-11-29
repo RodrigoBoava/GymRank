@@ -3,7 +3,12 @@
 // A foto é usada só para a análise: não é salva no GymRank.
 import { createClient } from "npm:@supabase/supabase-js@2";
 
-const MODELOS = [Deno.env.get("GEMINI_MODEL") ?? "gemini-3.8-flash", "gemini-flash-latest"];
+// Principal: Flash-Lite com raciocínio mínimo (respondeu em ~10 s nos testes).
+// Reserva: Flash, se o primeiro demorar ou falhar. Os dois cabem no limite de 150 s da função.
+const MODELOS = [
+  { id: Deno.env.get("GEMINI_MODEL") ?? "gemini-3.5-flash-lite", nivel: "minimal", limiteMs: 30_000 },
+  { id: "gemini-3.8-flash", nivel: "low", limiteMs: 30_000 },
+];
 const LIMITE_DIARIO = Number(Deno.env.get("IA_LIMITE_DIARIO") ?? 15);
 const MAX_IMAGEM = 1_600_000; // ~1,2 MB em base64 (o app já reduz a foto antes)
 
@@ -81,24 +86,50 @@ function limpar(dados: any) {
 
 async function chamarGemini(chave: string, partes: unknown[]) {
   let ultimoErro = "";
-  for (const modelo of MODELOS) {
-    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modelo}:generateContent`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "x-goog-api-key": chave },
-      body: JSON.stringify({
-        systemInstruction: { parts: [{ text: INSTRUCOES }] },
-        contents: [{ role: "user", parts: partes }],
-        generationConfig: { responseMimeType: "application/json", responseSchema: ESQUEMA, temperature: 0.2 },
-      }),
-    });
-    if (r.ok) {
-      const json = await r.json();
-      const texto = json?.candidates?.[0]?.content?.parts?.map((p: any) => p.text ?? "").join("") ?? "";
-      return JSON.parse(texto);
+  let semRaciocinio = false;
+  for (let m = 0; m < MODELOS.length; m++) {
+    const modelo = MODELOS[m];
+    const inicio = Date.now();
+    let repetir = false;
+    const controle = new AbortController();
+    const relogio = setTimeout(() => controle.abort(), modelo.limiteMs);
+    try {
+      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modelo.id}:generateContent`, {
+        method: "POST",
+        signal: controle.signal,
+        headers: { "Content-Type": "application/json", "x-goog-api-key": chave },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: INSTRUCOES }] },
+          contents: [{ role: "user", parts: partes }],
+          generationConfig: {
+            responseMimeType: "application/json",
+            responseSchema: ESQUEMA,
+            temperature: 0.2,
+            ...(semRaciocinio ? {} : { thinkingConfig: { thinkingLevel: modelo.nivel } }),
+          },
+        }),
+      });
+      const texto = await r.text();
+      console.log(`gemini ${modelo.id}: ${r.status} em ${Date.now() - inicio} ms`);
+      if (r.ok) {
+        const json = JSON.parse(texto);
+        const saida = json?.candidates?.[0]?.content?.parts?.filter((p: any) => !p.thought).map((p: any) => p.text ?? "").join("") ?? "";
+        return JSON.parse(saida);
+      }
+      ultimoErro = `${modelo.id} ${r.status}: ${texto.slice(0, 400)}`;
+      console.error(ultimoErro);
+      if (r.status === 429) throw new Error("COTA_GEMINI");
+      if (r.status === 400 && /api key|API_KEY/i.test(texto)) throw new Error("CHAVE_INVALIDA");
+      // Se o modelo não aceitar o ajuste de raciocínio, tenta o mesmo modelo sem ele
+      if (r.status === 400 && /thinking/i.test(texto) && !semRaciocinio) { semRaciocinio = true; repetir = true; }
+    } catch (e) {
+      if (e instanceof Error && (e.message === "COTA_GEMINI" || e.message === "CHAVE_INVALIDA")) throw e;
+      ultimoErro = `${modelo.id}: ${e instanceof Error ? e.name + " " + e.message : e} após ${Date.now() - inicio} ms`;
+      console.error(ultimoErro);
+    } finally {
+      clearTimeout(relogio);
     }
-    ultimoErro = `${r.status}: ${(await r.text()).slice(0, 300)}`;
-    if (r.status === 429) throw new Error("COTA_GEMINI");
-    if (r.status !== 404) break; // só tenta o próximo modelo se este não existir
+    if (repetir) m--;
   }
   throw new Error(`GEMINI ${ultimoErro}`);
 }
@@ -147,8 +178,12 @@ Deno.serve(async (req) => {
     return resposta({ ...resultado, total, restantes });
   } catch (e) {
     console.error("analisar-refeicao", e instanceof Error ? e.message : e);
+    await supabase.rpc("devolver_uso_ia"); // falha da IA não gasta o limite do dia
     if (e instanceof Error && e.message === "COTA_GEMINI") {
       return resposta({ erro: "COTA_GEMINI", mensagem: "A IA está muito requisitada agora. Tente em alguns minutos." }, 503);
+    }
+    if (e instanceof Error && e.message === "CHAVE_INVALIDA") {
+      return resposta({ erro: "SEM_CHAVE", mensagem: "A chave do Gemini não foi aceita." }, 503);
     }
     return resposta({ erro: "FALHA_IA", mensagem: "Não foi possível analisar agora. Tente de novo." }, 502);
   }
