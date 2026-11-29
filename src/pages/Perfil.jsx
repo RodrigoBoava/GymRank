@@ -13,6 +13,7 @@ import {
   calcularIdade, calcularTMB, calcularGastoDiario, calcularMeta, kcalPorMET,
 } from "../lib/calorias";
 import CarregandoTela from "../components/CarregandoTela";
+import LembretesCelular from "../components/LembretesCelular";
 
 const vazio = {
   nome: "", sexo: "", data_nascimento: "", peso_kg: "", altura_cm: "",
@@ -288,6 +289,7 @@ export default function Perfil() {
       {!carregando && (
         <div className="mt-10 max-w-2xl space-y-10">
           <PreferenciasTreino />
+          <LembretesCelular />
           <PrivacidadeDados />
         </div>
       )}

@@ -19,6 +19,8 @@ export const TABELAS_EXPORTACAO = [
   ["fotos_de_progresso", "fotos_progresso"],
   ["grupos_do_ranking", "grupo_membros"],
   ["grupos", "grupos"],
+  ["lembretes_preferencias", "lembretes_config"],
+  ["aparelhos_para_lembretes", "push_inscricoes"],
   ["treino_antigo", "treino_itens"],
 ];
 

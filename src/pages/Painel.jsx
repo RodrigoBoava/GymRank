@@ -9,6 +9,7 @@ import { estatisticasFrequencia } from "../lib/frequencia";
 import { formatarKg } from "../lib/cargas";
 import ResumoSemanal from "../components/painel/ResumoSemanal";
 import CartaoRenovarFicha from "../components/CartaoRenovarFicha";
+import ConviteLembretes from "../components/painel/ConviteLembretes";
 
 const ROTULO_TIPO = { carga: "Maior carga", e1rm: "1RM estimado", repeticoes: "Repetições" };
 
@@ -94,6 +95,7 @@ export default function Painel() {
       </section>
 
       <CartaoRenovarFicha fichas={f.fichas} frequencia={freq} hoje={hoje} />
+      <ConviteLembretes />
 
       <ResumoSemanal
         registros={semana.registros} recordes={semana.recordes} eventos={semana.eventos} frequencia={freq}

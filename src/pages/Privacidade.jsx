@@ -34,6 +34,7 @@ export default function Privacidade() {
           <li><strong>Treinos:</strong> fichas, séries, cargas, recordes, frequência e pontos do ranking.</li>
           <li><strong>Corpo:</strong> histórico de peso, medidas corporais e fotos de progresso (opcionais).</li>
           <li><strong>Alimentação e água:</strong> refeições registradas, calorias, macros e a água que você bebe.</li>
+          <li><strong>Lembretes (opcional):</strong> se você ativar as notificações, guardamos o endereço de entrega do seu navegador, o tipo de aparelho e os horários escolhidos.</li>
           <li><strong>Saúde (opcional):</strong> condições como lesões ou problemas cardíacos, informadas só com o seu consentimento.</li>
         </ul>
       </Secao>
@@ -41,6 +42,7 @@ export default function Privacidade() {
       <Secao titulo="Para que usamos">
         <ul>
           <li>Calcular metas de calorias e de água, sugerir fichas de treino e cargas e mostrar sua evolução.</li>
+          <li>Enviar os lembretes que você ativar (água, treino do dia e sequência). Dá para desligar a qualquer momento em Meus dados.</li>
           <li>Montar o ranking: aparecem apenas o seu nome, liga e pontos. Cargas, medidas, fotos e dados de saúde nunca aparecem para outras pessoas.</li>
           <li>Manter sua conta funcionando, como login, recuperação de senha e segurança.</li>
         </ul>
@@ -72,6 +74,7 @@ export default function Privacidade() {
           <li><strong>Vercel:</strong> hospedagem do site.</li>
           <li><strong>Google (Gemini):</strong> análise de refeições por foto ou texto, só quando você usa esse recurso.</li>
           <li><strong>Brevo:</strong> envio de e-mails da conta, como confirmação e recuperação de senha.</li>
+          <li><strong>Serviço de notificações do seu navegador</strong> (Google, Apple ou Mozilla): entrega os lembretes, só se você ativá-los. A mensagem vai criptografada.</li>
         </ul>
         <p>
           Esses serviços ficam fora do Brasil. A transferência internacional é feita para viabilizar o app, com fornecedores que

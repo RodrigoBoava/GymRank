@@ -53,6 +53,8 @@ export default function AuthProvider({ children }) {
 
   const sair = async () => {
     limparDadosLocais();
+    // Este aparelho para de receber os lembretes da conta que está saindo
+    await import("../lib/notificacoes").then((m) => m.esquecerAparelhoAoSair()).catch(() => {});
     await supabase.auth.signOut();
   };
 
