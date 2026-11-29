@@ -146,7 +146,7 @@ test("medidas: evolução desde o primeiro registro de cada medida", () => {
 
 test("medidas do app batem com as colunas do banco", async () => {
   const { readFileSync } = await import("node:fs");
-  const sql = readFileSync(new URL("../supabase/migracoes/008_corpo_e_lgpd.sql", import.meta.url), "utf8");
+  const sql = ["008_corpo_e_lgpd.sql", "011_avaliacao_corporal.sql"].map((f) => readFileSync(new URL(`../supabase/migracoes/${f}`, import.meta.url), "utf8")).join("\n");
   for (const m of MEDIDAS) assert.match(sql, new RegExp(`${m.id} numeric`), m.id);
 });
 

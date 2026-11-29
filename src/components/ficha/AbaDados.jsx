@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { Loader2, Scale, UserRound } from "lucide-react";
@@ -8,7 +8,7 @@ import { useToast } from "../Toast";
 import { supabase } from "../../lib/supabase.js";
 import { formatarData, hojeISO } from "../../lib/datas.js";
 import { num } from "../../lib/cargas.js";
-import MedidasCorporais from "../corpo/MedidasCorporais";
+import AvaliacaoCorporal from "../corpo/AvaliacaoCorporal";
 import FotosProgresso from "../corpo/FotosProgresso";
 
 export default function AbaDados() {
@@ -39,6 +39,11 @@ export default function AbaDados() {
     avisar("Peso registrado.");
     recarregarPerfil?.();
   }
+
+  // Peso registrado pela avaliação corporal também aparece aqui
+  const aoPesoSalvo = useCallback((d, peso) => {
+    setPesos((a) => [...(a ?? []).filter((p) => p.data !== d), { data: d, peso_kg: peso }].sort((x, y) => x.data.localeCompare(y.data)));
+  }, []);
 
   const ultimo = pesos?.[pesos.length - 1];
   const primeiro = pesos?.[0];
@@ -111,7 +116,7 @@ export default function AbaDados() {
         </div>
       )}
 
-      <MedidasCorporais />
+      <AvaliacaoCorporal pesos={pesos} onPesoSalvo={aoPesoSalvo} />
       <FotosProgresso />
     </div>
   );

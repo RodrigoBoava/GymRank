@@ -1,13 +1,25 @@
 // Medidas corporais e fotos de progresso
 
+// Circunferências (cm). braco_cm, coxa_cm e panturrilha_cm são o lado DIREITO.
 export const MEDIDAS = [
-  { id: "cintura_cm", nome: "Cintura", unidade: "cm", min: 30, max: 250, dica: "Na altura do umbigo, sem apertar" },
-  { id: "quadril_cm", nome: "Quadril", unidade: "cm", min: 30, max: 250, dica: "Na parte mais larga do glúteo" },
-  { id: "peito_cm", nome: "Peito", unidade: "cm", min: 30, max: 250, dica: "Na linha dos mamilos, braços relaxados" },
-  { id: "braco_cm", nome: "Braço", unidade: "cm", min: 10, max: 90, dica: "Bíceps contraído, no ponto mais alto" },
-  { id: "coxa_cm", nome: "Coxa", unidade: "cm", min: 20, max: 130, dica: "Logo abaixo do glúteo" },
-  { id: "panturrilha_cm", nome: "Panturrilha", unidade: "cm", min: 15, max: 80, dica: "Na parte mais grossa" },
-  { id: "gordura_pct", nome: "Gordura corporal", unidade: "%", min: 2, max: 70, dica: "Se tiver de bioimpedância ou avaliação física" },
+  { id: "pescoco_cm", nome: "Pescoço", grupo: "tronco", unidade: "cm", min: 20, max: 70, dica: "Logo abaixo do pomo de Adão, fita levemente inclinada para baixo" },
+  { id: "peito_cm", nome: "Peito", grupo: "tronco", unidade: "cm", min: 30, max: 250, dica: "Na linha dos mamilos, braços relaxados, ao fim de uma expiração normal" },
+  { id: "cintura_cm", nome: "Cintura", grupo: "tronco", unidade: "cm", min: 30, max: 250, dica: "Na parte mais estreita do tronco, entre as costelas e o umbigo" },
+  { id: "abdomen_cm", nome: "Abdômen", grupo: "tronco", unidade: "cm", min: 30, max: 250, dica: "Na altura do umbigo, abdômen relaxado, sem encolher a barriga" },
+  { id: "quadril_cm", nome: "Quadril", grupo: "tronco", unidade: "cm", min: 30, max: 250, dica: "Na parte mais larga do glúteo, pés juntos" },
+  { id: "braco_cm", nome: "Braço direito", curto: "Braço D", grupo: "membros", unidade: "cm", min: 10, max: 90, dica: "Bíceps contraído, no ponto mais alto" },
+  { id: "braco_esq_cm", nome: "Braço esquerdo", curto: "Braço E", grupo: "membros", unidade: "cm", min: 10, max: 90, dica: "Bíceps contraído, no ponto mais alto" },
+  { id: "coxa_cm", nome: "Coxa direita", curto: "Coxa D", grupo: "membros", unidade: "cm", min: 20, max: 130, dica: "Logo abaixo do glúteo, em pé" },
+  { id: "coxa_esq_cm", nome: "Coxa esquerda", curto: "Coxa E", grupo: "membros", unidade: "cm", min: 20, max: 130, dica: "Logo abaixo do glúteo, em pé" },
+  { id: "panturrilha_cm", nome: "Panturrilha direita", curto: "Pantur. D", grupo: "membros", unidade: "cm", min: 15, max: 80, dica: "Na parte mais grossa, em pé" },
+  { id: "panturrilha_esq_cm", nome: "Panturrilha esquerda", curto: "Pantur. E", grupo: "membros", unidade: "cm", min: 15, max: 80, dica: "Na parte mais grossa, em pé" },
+];
+
+// Dados da avaliação (vêm do perfil e podem ser editados)
+export const DADOS_AVALIACAO = [
+  { id: "peso_kg", nome: "Peso", unidade: "kg", min: 20, max: 400 },
+  { id: "altura_cm", nome: "Altura", unidade: "cm", min: 100, max: 250 },
+  { id: "idade", nome: "Idade", unidade: "anos", min: 14, max: 110, inteiro: true },
 ];
 
 export const ANGULOS = [
@@ -22,18 +34,19 @@ const numero = (v) => {
   return Number.isFinite(n) ? n : NaN;
 };
 
-// valores: { cintura_cm: "82,5", ... } -> { linha, erro }
+// valores: { cintura_cm: "82,5", peso_kg: "80", ... } -> { linha, erro }
 export function validarMedidas(valores) {
   const linha = {};
-  for (const m of MEDIDAS) {
+  for (const m of [...MEDIDAS, ...DADOS_AVALIACAO]) {
     const n = numero(valores[m.id]);
     if (n == null) continue;
     if (Number.isNaN(n) || n < m.min || n > m.max) {
       return { erro: `${m.nome}: informe um valor entre ${m.min} e ${m.max} ${m.unidade}.` };
     }
+    if (m.inteiro && !Number.isInteger(n)) return { erro: `${m.nome}: use um número inteiro.` };
     linha[m.id] = Math.round(n * 10) / 10;
   }
-  if (!Object.keys(linha).length) return { erro: "Preencha pelo menos uma medida." };
+  if (!MEDIDAS.some((m) => linha[m.id] != null) && linha.peso_kg == null) return { erro: "Preencha pelo menos uma medida." };
   return { linha };
 }
 
@@ -53,6 +66,8 @@ export function evolucaoMedidas(registros) {
 }
 
 export const formatarMedida = (v, unidade) => `${String(v).replace(".", ",")} ${unidade}`;
+
+export const numeroBR = numero;
 
 // Caminho no bucket: <user_id>/<data>-<angulo>-<aleatório>.jpg (a pasta do usuário garante o isolamento)
 export function caminhoFoto(uid, data, angulo, aleatorio = Math.random().toString(36).slice(2, 10)) {

@@ -75,7 +75,7 @@ export default function PrivacidadeDados() {
         <div className="rounded-xl bg-white/5 p-4">
           <p className="font-semibold">Baixar meus dados</p>
           <p className="mt-1 text-sm text-zinc-400">
-            Um arquivo JSON com perfil, fichas, séries, recordes, frequência, peso, medidas, refeições, água e grupos.
+            Um arquivo JSON com perfil, fichas, séries, recordes, frequência, peso, medidas, avaliações corporais, refeições, água e grupos.
             As fotos vêm como links válidos por 7 dias.
           </p>
           <button onClick={exportar} disabled={progresso != null} className="btn-ghost btn-sm mt-3">
@@ -101,7 +101,7 @@ export default function PrivacidadeDados() {
             <div>
               <p className="font-semibold">Isso não pode ser desfeito.</p>
               <p className="mt-1 text-zinc-300">
-                Serão apagados: perfil, fichas, séries, recordes, frequência, peso, medidas, fotos, refeições, hidratação, seus pontos no ranking
+                Serão apagados: perfil, fichas, séries, recordes, frequência, peso, medidas, avaliações corporais, fotos, refeições, hidratação, seus pontos no ranking
                 e os grupos que você criou (os membros deles também perdem o grupo).
               </p>
               <p className="mt-1 text-zinc-400">Se quiser guardar uma cópia, baixe seus dados antes.</p>
