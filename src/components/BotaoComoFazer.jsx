@@ -1,9 +1,11 @@
-import { useCallback, useState } from "react";
+import { useCallback, useState, lazy, Suspense } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence } from "framer-motion";
 import { Eye } from "lucide-react";
-import DetalheExercicio from "./DetalheExercicio";
 import { infoDoExercicio } from "../lib/catalogo";
+
+// A tela "Como fazer" (com as descrições, 46 KB) só é baixada quando alguém abre um exercício
+const DetalheExercicio = lazy(() => import("./DetalheExercicio"));
 
 // Botão "Como fazer": abre as instruções do exercício (usa o mesmo detalhe do catálogo)
 export default function BotaoComoFazer({ grupoId, nome, className = "" }) {
@@ -20,9 +22,11 @@ export default function BotaoComoFazer({ grupoId, nome, className = "" }) {
         <Eye className="size-4" /> Como fazer
       </button>
       {createPortal(
-        <AnimatePresence>
-          {aberto && <DetalheExercicio exercicio={{ nome, grupo: info.grupo, subgrupo: info.subgrupo }} onFechar={fechar} />}
-        </AnimatePresence>,
+        <Suspense fallback={null}>
+          <AnimatePresence>
+            {aberto && <DetalheExercicio exercicio={{ nome, grupo: info.grupo, subgrupo: info.subgrupo }} onFechar={fechar} />}
+          </AnimatePresence>
+        </Suspense>,
         document.body
       )}
     </>

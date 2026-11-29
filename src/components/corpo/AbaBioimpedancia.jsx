@@ -64,7 +64,7 @@ export default function AbaBioimpedancia({ bios, base, onSalva, onApagada }) {
         <form onSubmit={salvar} className="space-y-3 rounded-xl border border-white/10 p-3">
           <div className="flex items-center justify-between">
             <p className="text-sm font-bold">{bios.some((b) => b.data === data) ? "Editar resultado" : "Novo resultado"}</p>
-            {bios.length > 0 && <button type="button" onClick={() => setAberto(false)} className="text-xs font-semibold text-zinc-400 hover:text-white">Cancelar</button>}
+            {bios.length > 0 && <button type="button" onClick={() => setAberto(false)} className="-my-2 inline-flex min-h-8 items-center rounded-lg px-2 text-xs font-semibold text-zinc-400 hover:bg-white/5 hover:text-white">Cancelar</button>}
           </div>
           <div className="grid grid-cols-2 gap-3">
             <label className="col-span-2 flex flex-col gap-1 text-xs font-medium text-zinc-400 sm:col-span-1">

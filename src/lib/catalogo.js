@@ -1,5 +1,4 @@
 import { GRUPOS } from "../data/exercicios";
-import { DESCRICOES } from "../data/descricoes";
 
 // Índice do catálogo: (grupo + nome) -> grupo e subdivisão anatômica
 const indice = new Map();
@@ -13,6 +12,11 @@ export function infoDoExercicio(grupoId, nome) {
   return indice.get(`${grupoId}|${nome}`) ?? { grupoId, grupo: grupoId, subgrupo: "", nome };
 }
 
-export const equipamentoDoExercicio = (nome) => DESCRICOES[nome]?.equipamento ?? "";
+// As descrições (46 KB) só são baixadas quando precisam: ao adicionar/trocar um exercício
+// ou salvar uma ficha sugerida. Devolve uma função nome -> equipamento.
+export async function carregarEquipamentos() {
+  const { DESCRICOES } = await import("../data/descricoes");
+  return (nome) => DESCRICOES[nome]?.equipamento ?? "";
+}
 
 export const nomeDoGrupo = (grupoId) => GRUPOS.find((g) => g.id === grupoId)?.nome ?? grupoId;

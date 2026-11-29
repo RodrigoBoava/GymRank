@@ -12,6 +12,7 @@ import {
   NIVEIS, OBJETIVOS, MET_FORCA, metDoCardio,
   calcularIdade, calcularTMB, calcularGastoDiario, calcularMeta, kcalPorMET,
 } from "../lib/calorias";
+import CarregandoTela from "../components/CarregandoTela";
 
 const vazio = {
   nome: "", sexo: "", data_nascimento: "", peso_kg: "", altura_cm: "",
@@ -148,7 +149,7 @@ export default function Perfil() {
     setSalvo(true);
   }
 
-  if (autenticando) return <p className="p-10 text-center text-zinc-400">Carregando...</p>;
+  if (autenticando) return <CarregandoTela />;
   if (!user) return <Navigate to="/login" replace />;
 
   const hojeIso = hojeISO();
@@ -159,7 +160,7 @@ export default function Perfil() {
         Meus <span className="text-brand-500">dados</span>
       </h1>
       <p className="mb-8 mt-2 text-zinc-400">
-        Com esses dados o app calcula sua taxa metabólica e quantas calorias você queima. Seus treinos, cargas e recordes ficam em <Link to="/ficha" className="font-semibold text-brand-400 hover:underline">Minha ficha</Link>.
+        Com esses dados o app calcula sua taxa metabólica e quantas calorias você queima. Seus treinos, cargas e recordes ficam em <Link to="/ficha" className="inline-flex min-h-8 items-center font-semibold text-brand-400 hover:underline">Minha ficha</Link>.
       </p>
 
       {carregando ? (

@@ -10,7 +10,7 @@ import { useFichas } from "../hooks/useFichas";
 import BotaoComoFazer from "../components/BotaoComoFazer";
 import { calcularIdade } from "../lib/calorias";
 import { ehUnilateral, tipoCargaDoExercicio } from "../lib/cargas";
-import { equipamentoDoExercicio } from "../lib/catalogo";
+import { carregarEquipamentos } from "../lib/catalogo";
 import {
   DIAS_PERMITIDOS, DIAS_SEMANA, NIVEIS, estiloDoObjetivo, gerarSugestao, nivelAtividadeDosDias, nivelDaExperiencia,
   removerExercicioSugerido, seriesPorSemana, trocarExercicio,
@@ -193,6 +193,7 @@ function Conteudo() {
     setErro("");
     if (sugestao.fichas.some((x) => x.exercicios.length === 0)) return setErro("Cada treino precisa de pelo menos um exercício.");
     setSalvando(true);
+    const equipamentoDoExercicio = await carregarEquipamentos();
     const payload = sugestao.fichas.map((x) => ({
       nome: x.nome, descricao: x.descricao, dias_semana: x.dias_semana, ordem: x.ordem, nivel: x.nivel,
       exercicios: x.exercicios.map((e) => {
@@ -219,7 +220,7 @@ function Conteudo() {
 
   if (renovar && f.carregando) {
     return (
-      <div className="grid min-h-[50vh] place-items-center" role="status">
+      <div className="grid min-h-svh place-items-center" role="status">
         <Loader2 className="size-8 animate-spin text-brand-500" />
         <span className="sr-only">Carregando</span>
       </div>
@@ -366,7 +367,7 @@ export default function SugestaoTreino() {
   const { perfilCarregando } = useAuth();
   if (perfilCarregando) {
     return (
-      <div className="grid min-h-[50vh] place-items-center" role="status">
+      <div className="grid min-h-svh place-items-center" role="status">
         <Loader2 className="size-8 animate-spin text-brand-500" />
         <span className="sr-only">Carregando</span>
       </div>

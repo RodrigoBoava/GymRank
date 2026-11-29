@@ -41,7 +41,7 @@ export default function NovaSenha() {
 
   if (carregando) {
     return (
-      <div className="grid min-h-[50vh] place-items-center text-zinc-400" role="status">
+      <div className="grid min-h-svh place-items-center text-zinc-400" role="status">
         <Loader2 className="size-8 animate-spin text-brand-500" />
         <span className="sr-only">Verificando o link</span>
       </div>

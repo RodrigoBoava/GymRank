@@ -11,6 +11,7 @@ import { hojeISO } from "../lib/datas";
 import { num } from "../lib/cargas.js";
 import { calcularIdade, calcularTMB, calcularGastoDiario, calcularMeta } from "../lib/calorias";
 import { nivelAtividadeDosDias } from "../lib/sugestaoTreino.js";
+import CarregandoTela from "../components/CarregandoTela";
 
 const tituloClasse =
   "font-display text-4xl font-extrabold uppercase leading-[0.95] tracking-wide sm:text-5xl";
@@ -415,7 +416,7 @@ function Questionario({ user, perfil, recarregarPerfil }) {
 export default function Onboarding() {
   const { user, carregando, perfil, perfilCarregando, recarregarPerfil } = useAuth();
 
-  if (carregando || perfilCarregando) return <p className="p-10 text-center text-zinc-400">Carregando...</p>;
+  if (carregando || perfilCarregando) return <CarregandoTela />;
   if (!user) return <Navigate to="/login" replace />;
 
   return <Questionario user={user} perfil={perfil} recarregarPerfil={recarregarPerfil} />;

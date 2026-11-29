@@ -1,8 +1,10 @@
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useMemo, useState, lazy, Suspense } from "react";
 import { AnimatePresence } from "framer-motion";
 import { Eye, Search } from "lucide-react";
 import { GRUPOS, contarExercicios, normalizar } from "../data/exercicios";
-import DetalheExercicio from "./DetalheExercicio";
+
+// A tela "Como fazer" (com as descrições, 46 KB) só é baixada quando alguém abre um exercício
+const DetalheExercicio = lazy(() => import("./DetalheExercicio"));
 
 // nivelTitulo: na página Exercícios os subgrupos vêm logo abaixo do h1 (h2); dentro da ficha, abaixo de um h2 (h3)
 export default function SeletorExercicios({ renderAcao, grupoInicial, nivelTitulo = 2 }) {
@@ -98,9 +100,11 @@ export default function SeletorExercicios({ renderAcao, grupoInicial, nivelTitul
         ))}
       </div>
 
-      <AnimatePresence>
-        {aberto && <DetalheExercicio exercicio={aberto} onFechar={fechar} />}
-      </AnimatePresence>
+      <Suspense fallback={null}>
+        <AnimatePresence>
+          {aberto && <DetalheExercicio exercicio={aberto} onFechar={fechar} />}
+        </AnimatePresence>
+      </Suspense>
     </div>
   );
 }

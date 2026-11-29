@@ -71,7 +71,7 @@
   --color-zinc-800: #1a2030;
   --color-zinc-700: #2a3246;
   --color-zinc-600: #3b455c;
-  --color-zinc-500: #7a859e;
+  --color-zinc-500: #8590a8; /* clareado: contraste ≥ 4,5 nos fundos escuros */
   --color-zinc-400: #98a2b8;
   --color-zinc-300: #c3cada;
 }

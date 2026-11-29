@@ -302,8 +302,8 @@ export default function SecaoHidratacao() {
             />
             <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-sm text-zinc-500">ml</span>
           </div>
-          <button type="submit" disabled={enviando != null || !personalizado} className="btn-primary px-4!">
-            <Plus className="size-5" /> <span className="hidden sm:inline">Adicionar</span>
+          <button type="submit" disabled={enviando != null || !personalizado} className="btn-primary px-4!" aria-label="Adicionar água">
+            <Plus className="size-5" aria-hidden="true" /> <span className="hidden sm:inline">Adicionar</span>
           </button>
         </form>
       </div>

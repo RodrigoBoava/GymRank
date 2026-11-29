@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { supabase } from "../lib/supabase.js";
 import { useAuth } from "../context/AuthContext";
 import { ehUnilateral, tipoCargaDoExercicio } from "../lib/cargas.js";
-import { equipamentoDoExercicio } from "../lib/catalogo";
+import { carregarEquipamentos } from "../lib/catalogo";
 
 const ordenar = (a, b) => a.ordem - b.ordem || String(a.criado_em).localeCompare(String(b.criado_em));
 
@@ -78,6 +78,7 @@ export function useFichas() {
   // ----- Exercícios da ficha -----
   const adicionarExercicio = async (fichaId, grupoId, nome) => {
     const doGrupo = itens.filter((i) => i.ficha_id === fichaId);
+    const equipamentoDoExercicio = await carregarEquipamentos();
     const tipo = tipoCargaDoExercicio(nome, equipamentoDoExercicio(nome), grupoId);
     const linha = {
       user_id: user.id, ficha_id: fichaId, grupo: grupoId, exercicio: nome, tipo_carga: tipo,
@@ -121,6 +122,7 @@ export function useFichas() {
     if (itens.some((x) => x.ficha_id === atual.ficha_id && x.id !== id && x.exercicio === nome)) {
       throw new Error("Este exercício já está na ficha");
     }
+    const equipamentoDoExercicio = await carregarEquipamentos();
     const tipo = tipoCargaDoExercicio(nome, equipamentoDoExercicio(nome), grupoId);
     const campos = {
       grupo: grupoId, exercicio: nome, tipo_carga: tipo,

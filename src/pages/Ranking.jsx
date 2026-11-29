@@ -196,10 +196,11 @@ function Conquistas({ lista }) {
       <ul className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
         {lista.map((c) => {
           const Icone = ICONES[c.icone] ?? Trophy;
+          // Bloqueada: só o ícone fica apagado; o texto continua legível (contraste mínimo 4,5)
           return (
-            <li key={c.id} className={`cartao p-3 ${c.data ? "border-ok-500/40" : "opacity-80"}`}>
+            <li key={c.id} className={`cartao p-3 ${c.data ? "border-ok-500/40" : ""}`}>
               <div className="flex items-start justify-between">
-                <span className={`grid size-10 place-items-center rounded-xl ${c.data ? "bg-ok-500/15 text-ok-400" : "bg-white/5 text-zinc-500"}`}>
+                <span className={`grid size-10 place-items-center rounded-xl ${c.data ? "bg-ok-500/15 text-ok-400" : "bg-white/5 text-zinc-500 opacity-70"}`}>
                   <Icone className="size-5" />
                 </span>
                 <span className={`text-xs font-bold ${c.data ? "text-ok-400" : "text-zinc-500"}`}>+{c.pontos}</span>
@@ -390,7 +391,7 @@ function Conteudo() {
       )}
 
       <p className="mt-8 text-xs text-zinc-500">
-        Todos os atletas participam do ranking. Aparecem só o seu nome (pode ser alterado em <Link to="/perfil" className="text-brand-400 hover:underline">Meus dados</Link>) e seus pontos.
+        Todos os atletas participam do ranking. Aparecem só o seu nome (pode ser alterado em <Link to="/perfil" className="inline-flex min-h-8 items-center text-brand-400 hover:underline">Meus dados</Link>) e seus pontos.
         Cargas, medidas e dados de saúde nunca são mostrados.
       </p>
 
@@ -433,7 +434,7 @@ function ParaVisitantes() {
 
 export default function Ranking() {
   const { user, carregando } = useAuth();
-  if (carregando) return <div className="grid min-h-[50vh] place-items-center"><Loader2 className="size-8 animate-spin text-brand-500" /></div>;
+  if (carregando) return <div className="grid min-h-svh place-items-center"><Loader2 className="size-8 animate-spin text-brand-500" /></div>;
   if (!user) return <ParaVisitantes />;
   return (
     <ToastProvider>

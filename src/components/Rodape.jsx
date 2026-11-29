@@ -14,9 +14,9 @@ export default function Rodape() {
             <p className="text-sm text-zinc-400">Treine, compare e suba no ranking.</p>
           </div>
         </div>
-        <nav aria-label="Rodapé" className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-zinc-400">
+        <nav aria-label="Rodapé" className="flex flex-wrap gap-x-4 text-sm text-zinc-400">
           {LINKS.map(({ to, nome }) => (
-            <Link key={to} to={to} className="transition hover:text-white">
+            <Link key={to} to={to} className="inline-flex min-h-10 items-center px-1 transition hover:text-white">
               {nome}
             </Link>
           ))}
@@ -24,7 +24,7 @@ export default function Rodape() {
       </div>
       <p className="border-t border-white/5 py-4 text-center text-xs text-zinc-500">
         © 2026 {NOME_APP}. Todos os direitos reservados. ·{" "}
-        <Link to="/privacidade" className="underline-offset-2 hover:text-white hover:underline">Política de privacidade</Link>
+        <Link to="/privacidade" className="inline-flex min-h-8 items-center underline-offset-2 hover:text-white hover:underline">Política de privacidade</Link>
       </p>
     </footer>
   );

@@ -83,7 +83,7 @@ export default function AbaMedidas({ medidas, base, onSalva, onApagada, onCalcul
         <form onSubmit={salvar} className="space-y-4 rounded-xl border border-white/10 p-3">
           <div className="flex items-center justify-between gap-2">
             <p className="text-sm font-bold">{medidas.some((m) => m.data === data) ? "Editar avaliação" : "Nova avaliação"}</p>
-            <button type="button" onClick={() => setAberto(false)} className="text-xs font-semibold text-zinc-400 hover:text-white">Cancelar</button>
+            <button type="button" onClick={() => setAberto(false)} className="-my-2 inline-flex min-h-8 items-center rounded-lg px-2 text-xs font-semibold text-zinc-400 hover:bg-white/5 hover:text-white">Cancelar</button>
           </div>
 
           <fieldset className="grid grid-cols-2 gap-3 sm:grid-cols-4">
