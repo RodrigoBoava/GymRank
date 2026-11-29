@@ -76,7 +76,7 @@ export default function AbaCalcularBF({ medidas, avaliacoes, bios, base, dataIni
         </select>
       </label>
       {entrada.doPerfil.length > 0 && (
-        <p className="text-xs text-zinc-500">Usando {entrada.doPerfil.join(", ")} do perfil: {fmt(entrada.peso_kg)} kg · {fmt(entrada.altura_cm, 0)} cm · {entrada.idade ?? "–"} anos.</p>
+        <p className="text-xs text-zinc-500">Usando {entrada.doPerfil.join(", ")} do perfil: {fmt(entrada.peso_kg, 2)} kg · {fmt(entrada.altura_cm, 0)} cm · {entrada.idade ?? "–"} anos.</p>
       )}
 
       {["navy", "deurenberg"].map((metodo) => {

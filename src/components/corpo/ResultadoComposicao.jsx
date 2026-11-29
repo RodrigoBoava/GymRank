@@ -88,7 +88,7 @@ export default function ResultadoComposicao({ gordura_pct, peso_kg, sexo, metodo
         ].map(([rotulo, v, fundo, cor]) => (
           <div key={rotulo} className={`min-w-0 rounded-xl px-1.5 py-2.5 ${fundo}`}>
             <p className="truncate text-[11px] text-zinc-400">{rotulo}</p>
-            <p className={`whitespace-nowrap font-display text-xl font-extrabold leading-tight ${cor}`}>{fmt(v)}<span className="ml-0.5 text-[10px] font-normal text-zinc-500">kg</span></p>
+            <p className={`whitespace-nowrap font-display text-xl font-extrabold leading-tight ${cor}`}>{fmt(v, rotulo === "Peso" ? 2 : 1)}<span className="ml-0.5 text-[10px] font-normal text-zinc-500">kg</span></p>
           </div>
         ))}
       </div>

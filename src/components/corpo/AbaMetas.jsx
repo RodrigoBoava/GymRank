@@ -73,14 +73,14 @@ export default function AbaMetas({ avaliacoes, bios, sexo, irPara }) {
           className="min-h-11 rounded-xl border border-white/10 bg-ink-900 px-3 text-base text-white outline-none focus:border-brand-500">
           {fontes.map((f) => (
             <option key={`${f.fonte}-${f.data}`} value={`${f.fonte}-${f.data}`}>
-              {METODOS[f.fonte].nome} · {formatarData(f.data)} · {fmt(f.gordura_pct)}% · {fmt(f.peso_kg)} kg
+              {METODOS[f.fonte].nome} · {formatarData(f.data)} · {fmt(f.gordura_pct)}% · {fmt(f.peso_kg, 2)} kg
             </option>
           ))}
         </select>
       </label>
 
       <div className="grid grid-cols-3 gap-2 text-center">
-        <div className="rounded-xl bg-white/5 p-2.5"><p className="text-[11px] text-zinc-400">Peso atual</p><p className="font-display text-xl font-extrabold">{fmt(fonte.peso_kg)} kg</p></div>
+        <div className="rounded-xl bg-white/5 p-2.5"><p className="text-[11px] text-zinc-400">Peso atual</p><p className="font-display text-xl font-extrabold">{fmt(fonte.peso_kg, 2)} kg</p></div>
         <div className="rounded-xl bg-white/5 p-2.5"><p className="text-[11px] text-zinc-400">Gordura atual</p><p className="font-display text-xl font-extrabold text-brand-400">{fmt(fonte.gordura_pct)}%</p></div>
         <div className="rounded-xl bg-white/5 p-2.5"><p className="text-[11px] text-zinc-400">Massa magra</p><p className="font-display text-xl font-extrabold text-azul-300">{fmt(fonte.peso_kg * (1 - fonte.gordura_pct / 100))} kg</p></div>
       </div>

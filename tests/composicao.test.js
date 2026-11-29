@@ -116,3 +116,17 @@ test("Comparação entre avaliações só usa medidas presentes nas duas", () =>
   const c = compararRegistros({ cintura_cm: 85, braco_cm: 35 }, { cintura_cm: 82.5, peito_cm: 100 }, MEDIDAS);
   assert.deepEqual(c.map((x) => [x.id, x.diferenca]), [["cintura_cm", -2.5]]);
 });
+import { fmt } from "../src/lib/composicaoCorporal.js";
+import { num } from "../src/lib/cargas.js";
+test("peso com 2 casas decimais (81,25 kg) em todo o fluxo", () => {
+  assert.equal(num("81,25"), 81.25);
+  assert.equal(validarMedidas({ peso_kg: "81,25", pescoco_cm: "38,46" }).linha.peso_kg, 81.25);
+  assert.equal(validarMedidas({ pescoco_cm: "38,46" }).linha.pescoco_cm, 38.5); // medidas continuam com 1 casa
+  assert.equal(validarBio({ peso_kg: "81,25" }).linha.peso_kg, 81.25);
+  assert.equal(composicao(81.25, 20).peso, 81.25);
+  assert.equal(fmt(81.25, 2), "81,25");
+  assert.equal(fmt(80.5, 2), "80,5");
+  assert.equal(fmt(80, 2), "80");
+  assert.equal(fmt(16.4), "16,4");
+  assert.equal(fmt(20), "20");
+});

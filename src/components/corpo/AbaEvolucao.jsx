@@ -35,7 +35,7 @@ function Diferenca({ v, unidade }) {
   const Icone = v > 0 ? ArrowUp : v < 0 ? ArrowDown : Minus;
   return (
     <span className={`inline-flex items-center gap-0.5 font-semibold ${v === 0 ? "text-zinc-400" : "text-azul-300"}`}>
-      <Icone className="size-3" />{v > 0 ? "+" : ""}{fmt(v)} {unidade}
+      <Icone className="size-3" />{v > 0 ? "+" : ""}{fmt(v, 2)} {unidade}
     </span>
   );
 }
@@ -145,9 +145,9 @@ export default function AbaEvolucao({ medidas, avaliacoes, bios, pesos, onAvalia
                 {comparacao.map((c) => (
                   <tr key={c.id}>
                     <td className="py-1.5 text-zinc-300">{c.nome}</td>
-                    <td className="py-1.5 text-right text-zinc-400">{fmt(c.antes)}</td>
-                    <td className="py-1.5 text-right font-semibold">{fmt(c.depois)}</td>
-                    <td className="py-1.5 text-right text-xs"><Diferenca v={c.diferenca} unidade={c.unidade} /></td>
+                    <td className="py-1.5 text-right text-zinc-400">{fmt(c.antes, c.id === "peso_kg" ? 2 : 1)}</td>
+                    <td className="py-1.5 text-right font-semibold">{fmt(c.depois, c.id === "peso_kg" ? 2 : 1)}</td>
+                    <td className="py-1.5 text-right text-xs"><Diferenca v={c.id === "peso_kg" ? Math.round((c.depois - c.antes) * 100) / 100 : c.diferenca} unidade={c.unidade} /></td>
                   </tr>
                 ))}
               </tbody>
@@ -165,7 +165,7 @@ export default function AbaEvolucao({ medidas, avaliacoes, bios, pesos, onAvalia
                 <span className="w-12 shrink-0 font-bold text-zinc-200">{formatarData(a.data)}</span>
                 <span className="min-w-0 flex-1 truncate text-zinc-400">{METODOS[a.metodo].nome}</span>
                 <span className="shrink-0 font-bold" style={{ color: CORES[a.metodo] }}>{fmt(a.gordura_pct)}%</span>
-                <span className="w-14 shrink-0 text-right text-zinc-500">{fmt(a.peso_kg)} kg</span>
+                <span className="w-14 shrink-0 text-right text-zinc-500">{fmt(a.peso_kg, 2)} kg</span>
                 <button onClick={() => apagarAvaliacao(a)} aria-label={`Apagar cálculo de ${formatarData(a.data)}`} className="grid size-8 shrink-0 place-items-center rounded-lg text-zinc-500 hover:bg-red-500/10 hover:text-red-400"><Trash2 className="size-4" /></button>
               </li>
             ))}

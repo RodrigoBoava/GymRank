@@ -7,6 +7,7 @@ import Campo from "../components/Campo";
 import PrivacidadeDados from "../components/PrivacidadeDados";
 import PreferenciasTreino from "../components/PreferenciasTreino";
 import { hojeISO } from "../lib/datas";
+import { num } from "../lib/cargas.js";
 import {
   NIVEIS, OBJETIVOS, MET_FORCA, metDoCardio,
   calcularIdade, calcularTMB, calcularGastoDiario, calcularMeta, kcalPorMET,
@@ -82,8 +83,8 @@ export default function Perfil() {
             nome: data.nome ?? "",
             sexo: data.sexo ?? "",
             data_nascimento: data.data_nascimento ?? "",
-            peso_kg: data.peso_kg ?? "",
-            altura_cm: data.altura_cm ?? "",
+            peso_kg: data.peso_kg == null ? "" : String(Number(data.peso_kg)).replace(".", ","),
+            altura_cm: data.altura_cm == null ? "" : String(Number(data.altura_cm)).replace(".", ","),
             nivel_atividade: data.nivel_atividade ?? "moderado",
             objetivo: data.objetivo ?? "manter",
           });
@@ -96,8 +97,8 @@ export default function Perfil() {
 
   const resultado = useMemo(() => {
     const idade = calcularIdade(form.data_nascimento);
-    const peso = Number(form.peso_kg);
-    const altura = Number(form.altura_cm);
+    const peso = num(form.peso_kg) ?? NaN;
+    const altura = num(form.altura_cm) ?? NaN;
     const valido =
       form.sexo && idade !== null && idade >= 14 && idade <= 100 &&
       peso >= 20 && peso <= 400 && altura >= 80 && altura <= 250;
@@ -126,8 +127,8 @@ export default function Perfil() {
       nome: form.nome.trim() || null,
       sexo: form.sexo,
       data_nascimento: form.data_nascimento,
-      peso_kg: Number(form.peso_kg),
-      altura_cm: Number(form.altura_cm),
+      peso_kg: Math.round(num(form.peso_kg) * 100) / 100,
+      altura_cm: Math.round(num(form.altura_cm) * 10) / 10,
       nivel_atividade: form.nivel_atividade,
       objetivo: form.objetivo,
       atualizado_em: new Date().toISOString(),
@@ -140,7 +141,7 @@ export default function Perfil() {
     // Guarda o peso no histórico de peso corporal (aba Dados da ficha), sem erro fatal se falhar
     await supabase
       .from("peso_corporal")
-      .upsert({ user_id: user.id, data: hojeISO(), peso_kg: Number(form.peso_kg) }, { onConflict: "user_id,data" });
+      .upsert({ user_id: user.id, data: hojeISO(), peso_kg: Math.round(num(form.peso_kg) * 100) / 100 }, { onConflict: "user_id,data" });
 
     await recarregarPerfil?.();
     setSalvando(false);
@@ -187,12 +188,12 @@ export default function Perfil() {
 
             <div className="grid gap-4 sm:grid-cols-2">
               <Campo
-                id="peso" label="Peso" icone={Scale} type="number" step="0.1" min="20" max="400"
-                placeholder="Ex.: 75.5" value={form.peso_kg} onChange={aoDigitar("peso_kg")}
+                id="peso" label="Peso" icone={Scale} type="text" inputMode="decimal" autoComplete="off"
+                placeholder="Ex.: 81,25" value={form.peso_kg} onChange={aoDigitar("peso_kg")}
                 direita={<span className="text-sm text-zinc-500">kg</span>}
               />
               <Campo
-                id="altura" label="Altura" icone={Ruler} type="number" step="0.5" min="80" max="250"
+                id="altura" label="Altura" icone={Ruler} type="text" inputMode="decimal" autoComplete="off"
                 placeholder="Ex.: 175" value={form.altura_cm} onChange={aoDigitar("altura_cm")}
                 direita={<span className="text-sm text-zinc-500">cm</span>}
               />

@@ -17,7 +17,7 @@ export const MEDIDAS = [
 
 // Dados da avaliação (vêm do perfil e podem ser editados)
 export const DADOS_AVALIACAO = [
-  { id: "peso_kg", nome: "Peso", unidade: "kg", min: 20, max: 400 },
+  { id: "peso_kg", nome: "Peso", unidade: "kg", min: 20, max: 400, casas: 2 },
   { id: "altura_cm", nome: "Altura", unidade: "cm", min: 100, max: 250 },
   { id: "idade", nome: "Idade", unidade: "anos", min: 14, max: 110, inteiro: true },
 ];
@@ -44,7 +44,8 @@ export function validarMedidas(valores) {
       return { erro: `${m.nome}: informe um valor entre ${m.min} e ${m.max} ${m.unidade}.` };
     }
     if (m.inteiro && !Number.isInteger(n)) return { erro: `${m.nome}: use um número inteiro.` };
-    linha[m.id] = Math.round(n * 10) / 10;
+    const fator = 10 ** (m.casas ?? 1); // peso aceita 2 casas (81,25); o resto, 1
+    linha[m.id] = Math.round(n * fator) / fator;
   }
   if (!MEDIDAS.some((m) => linha[m.id] != null) && linha.peso_kg == null) return { erro: "Preencha pelo menos uma medida." };
   return { linha };

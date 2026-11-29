@@ -8,6 +8,7 @@ import Campo from "../components/Campo";
 import { PASSOS, CONDICOES } from "../data/questionario";
 import { marcarPulou, objetivoDaMeta } from "../lib/onboarding";
 import { hojeISO } from "../lib/datas";
+import { num } from "../lib/cargas.js";
 import { calcularIdade, calcularTMB, calcularGastoDiario, calcularMeta } from "../lib/calorias";
 import { nivelAtividadeDosDias } from "../lib/sugestaoTreino.js";
 
@@ -34,8 +35,8 @@ function Erro({ children }) {
 
 function validarCorpo(r) {
   const idade = calcularIdade(r.nascimento);
-  const peso = Number(r.peso);
-  const altura = Number(r.altura);
+  const peso = num(r.peso) ?? NaN;
+  const altura = num(r.altura) ?? NaN;
   if (!r.sexo) return "Escolha o sexo biológico (usado no cálculo de calorias).";
   if (idade === null || idade < 14 || idade > 100) return "Informe uma data de nascimento válida (idade entre 14 e 100 anos).";
   if (!(peso >= 20 && peso <= 400)) return "Informe um peso entre 20 e 400 kg.";
@@ -109,8 +110,8 @@ function Questionario({ user, perfil, recarregarPerfil }) {
 
     setErro("");
     setSalvando(true);
-    const peso = Number(r.peso);
-    const altura = Number(r.altura);
+    const peso = Math.round(num(r.peso) * 100) / 100;
+    const altura = Math.round(num(r.altura) * 10) / 10;
     const idade = calcularIdade(r.nascimento);
     const dias = Number(r.frequencia) || null;
     const nivel = dias ? nivelAtividadeDosDias(dias) : "moderado";
@@ -304,14 +305,14 @@ function Questionario({ user, perfil, recarregarPerfil }) {
 
                   <div className="grid grid-cols-2 gap-3">
                     <Campo
-                      id="peso" label="Peso" icone={Scale} type="number" inputMode="decimal"
-                      step="0.1" min="20" max="400" placeholder="75.5"
+                      id="peso" label="Peso" icone={Scale} type="text" inputMode="decimal" autoComplete="off"
+                      placeholder="81,25"
                       value={r.peso} onChange={(e) => definir("peso", e.target.value)}
                       direita={<span className="text-sm text-zinc-500">kg</span>}
                     />
                     <Campo
-                      id="altura" label="Altura" icone={Ruler} type="number" inputMode="decimal"
-                      step="0.5" min="80" max="250" placeholder="175"
+                      id="altura" label="Altura" icone={Ruler} type="text" inputMode="decimal" autoComplete="off"
+                      placeholder="175"
                       value={r.altura} onChange={(e) => definir("altura", e.target.value)}
                       direita={<span className="text-sm text-zinc-500">cm</span>}
                     />

@@ -4,7 +4,12 @@
 const umDec = (v) => Math.round(v * 10) / 10;
 
 // Número no formato brasileiro (vírgula), sem ",0" no final
-export const fmt = (v, casas = 1) => (v == null || Number.isNaN(Number(v)) ? "–" : Number(v).toFixed(casas).replace(".", ",").replace(/,0$/, ""));
+export const fmt = (v, casas = 1) => {
+  if (v == null || Number.isNaN(Number(v))) return "–";
+  const s = Number(v).toFixed(casas);
+  return (s.includes(".") ? s.replace(/\.?0+$/, "") : s).replace(".", ","); // 81,25 · 80,5 · 80
+};
+const duasCasas = (v) => Math.round(v * 100) / 100;
 const log10 = Math.log10;
 
 export const METODOS = {
@@ -91,7 +96,7 @@ export function composicao(peso_kg, gordura_pct) {
   const bf = Number(gordura_pct);
   if (!(peso > 0) || !(bf > 0 && bf < 100)) return null;
   const gordura = (peso * bf) / 100;
-  return { peso: umDec(peso), gordura_pct: umDec(bf), massa_gordura: umDec(gordura), massa_magra: umDec(peso - gordura) };
+  return { peso: duasCasas(peso), gordura_pct: umDec(bf), massa_gordura: umDec(gordura), massa_magra: umDec(peso - gordura) };
 }
 
 // Faixas do American Council on Exercise (ACE)
@@ -171,7 +176,7 @@ export function resultadosDisponiveis(avaliacoes = [], bios = []) {
 // ===== Bioimpedância =====
 export const CAMPOS_BIO = [
   { id: "gordura_pct", nome: "Gordura corporal", unidade: "%", min: 2, max: 70 },
-  { id: "peso_kg", nome: "Peso", unidade: "kg", min: 20, max: 400 },
+  { id: "peso_kg", nome: "Peso", unidade: "kg", min: 20, max: 400, casas: 2 },
   { id: "massa_gordura_kg", nome: "Massa de gordura", unidade: "kg", min: 0.5, max: 300 },
   { id: "massa_muscular_kg", nome: "Massa muscular", unidade: "kg", min: 5, max: 200 },
   { id: "massa_magra_kg", nome: "Massa magra", unidade: "kg", min: 10, max: 300 },
@@ -193,7 +198,7 @@ export function validarBio(valores) {
     if (n == null) continue;
     if (Number.isNaN(n) || n < c.min || n > c.max) return { erro: `${c.nome}: informe um valor entre ${c.min} e ${c.max}${c.unidade === "%" ? "%" : ` ${c.unidade}`}.` };
     if (c.inteiro && !Number.isInteger(n)) return { erro: `${c.nome}: use um número inteiro.` };
-    linha[c.id] = umDec(n);
+    linha[c.id] = c.casas === 2 ? duasCasas(n) : umDec(n);
   }
   if (!Object.keys(linha).length) return { erro: "Preencha pelo menos um resultado." };
   const { peso_kg: p, massa_gordura_kg: mg, massa_magra_kg: mm, massa_muscular_kg: mus, gordura_pct: bf } = linha;

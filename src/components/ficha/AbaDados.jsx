@@ -47,7 +47,7 @@ export default function AbaDados() {
 
   const ultimo = pesos?.[pesos.length - 1];
   const primeiro = pesos?.[0];
-  const variacao = pesos && pesos.length > 1 ? Math.round((ultimo.peso_kg - primeiro.peso_kg) * 10) / 10 : null;
+  const variacao = pesos && pesos.length > 1 ? Math.round((ultimo.peso_kg - primeiro.peso_kg) * 100) / 100 : null;
 
   return (
     <div>
