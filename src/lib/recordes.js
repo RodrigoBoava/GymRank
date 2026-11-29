@@ -96,3 +96,15 @@ export function melhoresMarcas(registros) {
   const repsPorCarga = Object.values(porCarga).sort((a, b) => b.carga - a.carga).slice(0, 6);
   return { cargaMax, e1rm: melhorE1rm, maisReps, repsPorCarga };
 }
+
+// Série mais pesada (desempate: mais repetições) da sessão, para a "primeira marca"
+export function melhorSerie(series) {
+  let melhor = null;
+  for (const s of series) {
+    const carga = Number(s.carga_total_kg) || 0;
+    const reps = Number(s.repeticoes) || 0;
+    if (reps < 1) continue;
+    if (!melhor || carga > melhor.carga || (carga === melhor.carga && reps > melhor.reps)) melhor = { carga, reps, lado: s.lado };
+  }
+  return melhor;
+}

@@ -1,11 +1,22 @@
 import { motion } from "framer-motion";
-import { Trophy } from "lucide-react";
+import { Flag, Trophy } from "lucide-react";
 import Folha from "./Folha";
 import { formatarKg } from "../lib/cargas.js";
 
 const ROTULO_LADO = { esquerdo: " (lado esquerdo)", direito: " (lado direito)", ambos: "" };
 
 function Linha({ ev }) {
+  if (ev.tipo === "primeira") {
+    return (
+      <>
+        <p className="text-sm text-zinc-400">Sua marca inicial</p>
+        <p className="font-display text-4xl font-extrabold text-brand-500">
+          {ev.valor > 0 ? `${formatarKg(ev.valor)} × ${ev.reps}` : `${ev.reps} reps`}
+        </p>
+        <p className="mt-1 text-xs text-zinc-500">A partir do próximo treino, cada carga ou repetição a mais vira recorde.</p>
+      </>
+    );
+  }
   if (ev.tipo === "carga") {
     return (
       <>
@@ -34,17 +45,20 @@ function Linha({ ev }) {
 }
 
 export default function CelebracaoRecorde({ exercicio, eventos, onFechar }) {
+  const primeira = eventos.every((e) => e.tipo === "primeira");
+  const Icone = primeira ? Flag : Trophy;
   return (
-    <Folha aberta onFechar={onFechar} titulo="Novo recorde!" largura="max-w-md">
+    <Folha aberta onFechar={onFechar} titulo={primeira ? "Primeira marca registrada!" : "Novo recorde!"} largura="max-w-md">
       <div className="text-center">
         <motion.div
           initial={{ scale: 0, rotate: -20 }} animate={{ scale: 1, rotate: 0 }}
           transition={{ type: "spring", stiffness: 260, damping: 12 }}
           className="mx-auto grid size-20 place-items-center rounded-full bg-brand-500/15 text-brand-400 ring-2 ring-brand-500/40"
         >
-          <Trophy className="size-10" />
+          <Icone className="size-10" />
         </motion.div>
         <p className="mt-4 font-semibold">{exercicio}</p>
+        {primeira && <p className="mt-1 font-display text-2xl font-extrabold uppercase tracking-wide text-ok-400">Agora é superar!</p>}
         <div className="mt-4 space-y-4">
           {eventos.map((ev, i) => (
             <motion.div
@@ -56,7 +70,7 @@ export default function CelebracaoRecorde({ exercicio, eventos, onFechar }) {
             </motion.div>
           ))}
         </div>
-        <button onClick={onFechar} className="btn-primary mt-6 w-full">Continuar</button>
+        <button onClick={onFechar} className="btn-primary mt-6 w-full">{primeira ? "Bora!" : "Continuar"}</button>
       </div>
     </Folha>
   );

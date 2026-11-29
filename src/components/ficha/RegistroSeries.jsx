@@ -202,10 +202,10 @@ export default function RegistroSeries({ item, data, onSalvo }) {
     setSalvando(true);
     descanso?.parar();
     try {
-      const { eventos } = await salvarSessao({
+      const { eventos, primeiraMarca } = await salvarSessao({
         userId: user.id, exercicio: item.exercicio, grupo: item.grupo, fichaId: item.ficha_id, data, tipo, series: linhas,
       });
-      onSalvo(eventos);
+      onSalvo(eventos, primeiraMarca);
     } catch {
       setErro("Não foi possível salvar. Verifique sua conexão e tente de novo.");
       setSalvando(false);

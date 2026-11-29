@@ -4,6 +4,7 @@ import { User, CalendarDays, Scale, Ruler, Flame, Activity, Target, Loader2 } fr
 import { supabase } from "../lib/supabase";
 import { useAuth } from "../context/AuthContext";
 import Campo from "../components/Campo";
+import PreferenciasTreino from "../components/PreferenciasTreino";
 import { hojeISO } from "../lib/datas";
 import {
   NIVEIS, OBJETIVOS, MET_FORCA, metDoCardio,
@@ -278,6 +279,12 @@ export default function Perfil() {
               a avaliação de um médico ou nutricionista.
             </p>
           </section>
+        </div>
+      )}
+
+      {!carregando && (
+        <div className="mt-10 max-w-2xl">
+          <PreferenciasTreino />
         </div>
       )}
     </main>

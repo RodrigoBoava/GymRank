@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useState } from "react";
 import { supabase } from "../lib/supabase";
+import { limparDadosLocais } from "../lib/dadosLocais";
 
 const AuthContext = createContext(null);
 
@@ -20,7 +21,9 @@ export function AuthProvider({ children }) {
       setCarregando(false);
     });
 
-    const { data: listener } = supabase.auth.onAuthStateChange((_evento, session) => {
+    const { data: listener } = supabase.auth.onAuthStateChange((evento, session) => {
+      // Saiu (por botão, em outra aba ou porque a sessão expirou): apaga o cache pessoal do aparelho
+      if (evento === "SIGNED_OUT") limparDadosLocais();
       setUser(session?.user ?? null);
     });
 
@@ -49,7 +52,10 @@ export function AuthProvider({ children }) {
   }, [uid]);
 
   const recarregarPerfil = useCallback(async () => setPerfil(await buscarPerfil()), []);
-  const sair = () => supabase.auth.signOut();
+  const sair = async () => {
+    limparDadosLocais();
+    await supabase.auth.signOut();
+  };
 
   return (
     <AuthContext.Provider value={{ user, carregando, sair, perfil, perfilCarregando, recarregarPerfil }}>

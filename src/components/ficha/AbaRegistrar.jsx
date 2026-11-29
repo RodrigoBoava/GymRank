@@ -81,12 +81,13 @@ export default function AbaRegistrar({ f, fichaInicialId, irParaTreinos, titulo 
   const fecharFolha = useCallback(() => setAberto(null), []);
   const fecharCelebracao = useCallback(() => setCelebrar(null), []);
 
-  function aoSalvar(eventos) {
+  function aoSalvar(eventos, primeiraMarca) {
     const exercicio = aberto.exercicio;
     setAberto(null);
     setVersao((v) => v + 1);
     avisar("Exercício registrado! Dia marcado como treinado.");
     if (eventos.length) setCelebrar({ exercicio, eventos });
+    else if (primeiraMarca) setCelebrar({ exercicio, eventos: [{ tipo: "primeira", valor: primeiraMarca.carga, reps: primeiraMarca.reps, lado: "ambos" }] });
   }
 
   if (f.fichas.length === 0) {

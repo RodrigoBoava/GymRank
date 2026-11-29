@@ -70,3 +70,22 @@ test("formato do cronômetro", () => {
   assert.equal(formatarTempo(5.2), "0:06");
   assert.equal(formatarTempo(-3), "0:00");
 });
+test("primeira marca: série mais pesada, desempate por repetições", async () => {
+  const { melhorSerie } = await import("../src/lib/recordes.js");
+  assert.deepEqual(melhorSerie([
+    { carga_total_kg: 40, repeticoes: 10, lado: "ambos" },
+    { carga_total_kg: 50, repeticoes: 6, lado: "ambos" },
+    { carga_total_kg: 50, repeticoes: 8, lado: "ambos" },
+  ]), { carga: 50, reps: 8, lado: "ambos" });
+  assert.deepEqual(melhorSerie([{ carga_total_kg: 0, repeticoes: 15, lado: "ambos" }]), { carga: 0, reps: 15, lado: "ambos" });
+  assert.equal(melhorSerie([]), null);
+});
+
+test("sair apaga só o cache pessoal do aparelho", async () => {
+  const { limparDadosLocais } = await import("../src/lib/dadosLocais.js");
+  const dados = new Map([["gymrank:agua:v1:u1", "x"], ["gymrank:agua:v1:u2", "y"], ["gymrank:onboarding:pulou:u1", "1"], ["outra", "z"]]);
+  const fake = { get length() { return dados.size; }, key: (i) => [...dados.keys()][i] ?? null, removeItem: (k) => dados.delete(k) };
+  assert.equal(limparDadosLocais(fake), 2);
+  assert.deepEqual([...dados.keys()], ["gymrank:onboarding:pulou:u1", "outra"]);
+  assert.equal(limparDadosLocais(null), 0);
+});

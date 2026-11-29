@@ -1,5 +1,5 @@
 import { supabase } from "./supabase.js";
-import { detectarRecordes } from "./recordes.js";
+import { detectarRecordes, melhorSerie } from "./recordes.js";
 
 export async function buscarHistorico(exercicio) {
   const { data, error } = await supabase
@@ -17,7 +17,8 @@ export async function buscarHistorico(exercicio) {
 // series: [{ serie_num, lado, repeticoes, carga_total_kg, carga_por_halter_kg?, carga_por_lado_kg?, peso_barra_kg?, duracao_min? }]
 export async function salvarSessao({ userId, exercicio, grupo, fichaId = null, data, tipo, series }) {
   // Recorde = superar o que existia ANTES desta data
-  const anteriores = tipo === "cardio" ? [] : (await buscarHistorico(exercicio)).filter((r) => r.data < data);
+  const historico = tipo === "cardio" ? [] : await buscarHistorico(exercicio);
+  const anteriores = historico.filter((r) => r.data < data);
 
   const linhas = series.map((s) => ({
     user_id: userId, exercicio, grupo, ficha_id: fichaId, data, tipo_carga: tipo, ...s,
@@ -63,5 +64,9 @@ export async function salvarSessao({ userId, exercicio, grupo, fichaId = null, d
     .upsert({ user_id: userId, data, status: "treinou", ficha_id: fichaId }, { onConflict: "user_id,data" });
   if (eFreq) throw eFreq;
 
-  return { eventos };
+  // Primeira vez com este exercício: não há recorde (não existe base), mas vale comemorar a marca inicial
+  // (só na primeira gravação: editar a mesma sessão depois não repete a mensagem)
+  const primeiraMarca = tipo !== "cardio" && historico.length === 0 ? melhorSerie(series) : null;
+
+  return { eventos, primeiraMarca };
 }
