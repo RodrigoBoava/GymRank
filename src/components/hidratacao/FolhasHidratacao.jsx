@@ -122,7 +122,7 @@ export function FolhaRegistro({ registro, onFechar, onSalvar, onExcluir }) {
             <label htmlFor="registro-hora" className="text-xs font-medium text-zinc-400">Horário</label>
             <input
               id="registro-hora" type="time" value={hora} onChange={(e) => setHora(e.target.value)}
-              className="min-h-12 rounded-xl border border-white/10 bg-ink-900 px-4 text-lg font-bold text-white outline-none focus:border-brand-500 [color-scheme:dark]"
+              className="min-h-12 rounded-xl border border-white/10 bg-ink-900 px-4 text-lg font-bold text-white outline-none focus:border-brand-500 scheme-dark"
             />
           </div>
           {erro && <p role="alert" className="text-sm text-red-300">{erro}</p>}

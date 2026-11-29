@@ -144,7 +144,7 @@ export default function FotosProgresso() {
                       className="mb-1.5 w-full rounded-lg border border-white/10 bg-ink-900 px-2 py-1.5 text-xs text-white">
                       {datasDoAngulo.map((x) => <option key={x} value={x}>{formatarData(x)}</option>)}
                     </select>
-                    <button onClick={() => setAberta(fotoDe(d))} className="block aspect-[3/4] w-full overflow-hidden rounded-lg">
+                    <button onClick={() => setAberta(fotoDe(d))} className="block aspect-3/4 w-full overflow-hidden rounded-lg">
                       <Foto url={links[fotoDe(d)?.caminho]} alt={`Foto de ${formatarData(d)}`} />
                     </button>
                   </div>
@@ -161,12 +161,12 @@ export default function FotosProgresso() {
                 <div className="grid grid-cols-3 gap-2">
                   {ANGULOS.map((a) => (
                     angulos[a.id] ? (
-                      <button key={a.id} onClick={() => setAberta(angulos[a.id])} className="relative block aspect-[3/4] overflow-hidden rounded-lg">
+                      <button key={a.id} onClick={() => setAberta(angulos[a.id])} className="relative block aspect-3/4 overflow-hidden rounded-lg">
                         <Foto url={links[angulos[a.id].caminho]} alt={`${a.nome}, ${formatarData(d)}`} />
                         <span className="absolute bottom-1 left-1 rounded bg-black/60 px-1.5 py-0.5 text-[10px] font-bold">{a.nome}</span>
                       </button>
                     ) : (
-                      <div key={a.id} className="grid aspect-[3/4] place-items-center rounded-lg border border-dashed border-white/10 text-[10px] text-zinc-600">{a.nome}</div>
+                      <div key={a.id} className="grid aspect-3/4 place-items-center rounded-lg border border-dashed border-white/10 text-[10px] text-zinc-600">{a.nome}</div>
                     )
                   ))}
                 </div>

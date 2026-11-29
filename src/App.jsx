@@ -28,7 +28,7 @@ const NaoEncontrada = lazy(() => import("./pages/NaoEncontrada"));
 function CarregandoPagina() {
   return (
     // Ocupa a altura da tela: o rodapé não aparece no meio e depois "pula" para baixo
-    <div className="grid min-h-[100svh] place-items-center" role="status">
+    <div className="grid min-h-svh place-items-center" role="status">
       <Loader2 className="size-8 animate-spin text-brand-500" />
       <span className="sr-only">Carregando</span>
     </div>

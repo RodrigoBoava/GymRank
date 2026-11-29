@@ -314,7 +314,7 @@ export default function SecaoHidratacao() {
         {registrosRecentes.length === 0 ? (
           <p className="mt-2 text-sm text-zinc-500">Nenhum registro ainda. Use os botões acima a cada copo.</p>
         ) : (
-          <ul className="mt-2 divide-y divide-white/5 rounded-xl bg-white/[0.03]">
+          <ul className="mt-2 divide-y divide-white/5 rounded-xl bg-white/3">
             <AnimatePresence initial={false}>
               {registrosRecentes.map((r) => (
                 <motion.li

@@ -372,7 +372,7 @@ function Conteudo() {
       {eventos && resumo.recentes.length > 0 && (
         <section className="mt-8">
           <h2 className="font-display text-2xl font-extrabold uppercase tracking-wide">Últimos pontos</h2>
-          <ul className="mt-3 divide-y divide-white/5 rounded-xl bg-white/[0.03]">
+          <ul className="mt-3 divide-y divide-white/5 rounded-xl bg-white/3">
             {resumo.recentes.map((e, i) => {
               const conquista = e.tipo.startsWith("conquista:") ? resumo.conquistas.find((c) => c.id === e.tipo.slice(10)) : null;
               return (
