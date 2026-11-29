@@ -6,6 +6,7 @@ import {
 import { useHidratacao } from "../../hooks/useHidratacao";
 import { useToast } from "../Toast";
 import CopoOndas from "./CopoOndas";
+import AoAparecer from "../AoAparecer";
 import MetaAlcancada from "./MetaAlcancada";
 import { FolhaMeta, FolhaRegistro } from "./FolhasHidratacao";
 import {
@@ -360,9 +361,12 @@ export default function SecaoHidratacao() {
           </div>
         </div>
         <div className="mt-4">
-          <Suspense fallback={<div className="h-52 w-full animate-pulse rounded-xl bg-white/5" />}>
-            <GraficoSemanal dias={semana.dias} hoje={h.hoje} />
-          </Suspense>
+          {/* O gráfico fica abaixo da dobra: só é baixado e montado quando a pessoa rola até ele */}
+          <AoAparecer altura="h-52">
+            <Suspense fallback={<div className="h-52 w-full animate-pulse rounded-xl bg-white/5" />}>
+              <GraficoSemanal dias={semana.dias} hoje={h.hoje} />
+            </Suspense>
+          </AoAparecer>
           <p className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-zinc-500">
             <span className="flex items-center gap-1.5"><span className="size-2.5 rounded-sm bg-azul-500" /> Consumo</span>
             <span className="flex items-center gap-1.5"><span className="size-2.5 rounded-sm bg-ok-400" /> Meta atingida</span>

@@ -278,7 +278,7 @@ export default function Perfil() {
               </div>
             )}
 
-            <p className="text-xs text-zinc-600">
+            <p className="text-xs text-zinc-500">
               São estimativas baseadas em fórmulas padrão (Mifflin-St Jeor e tabela MET) e não substituem
               a avaliação de um médico ou nutricionista.
             </p>

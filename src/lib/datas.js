@@ -33,11 +33,11 @@ export function diasDoIntervalo(ini, fim) {
 
 export const ultimoDiaDoMes = (ano, mes0) => toISO(new Date(ano, mes0 + 1, 0));
 
-export const nomeDoMes = (ano, mes0) =>
-  new Date(ano, mes0, 1).toLocaleDateString("pt-BR", { month: "long", year: "numeric" });
+// Formatadores criados uma vez só (são usados em listas e gráficos com muitos itens)
+const FMT_MES = new Intl.DateTimeFormat("pt-BR", { month: "long", year: "numeric" });
+const FMT_DATA = new Intl.DateTimeFormat("pt-BR", { day: "2-digit", month: "2-digit" });
+const FMT_DATA_LONGA = new Intl.DateTimeFormat("pt-BR", { weekday: "long", day: "2-digit", month: "long" });
 
-export const formatarData = (iso) =>
-  fromISO(iso).toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" });
-
-export const formatarDataLonga = (iso) =>
-  fromISO(iso).toLocaleDateString("pt-BR", { weekday: "long", day: "2-digit", month: "long" });
+export const nomeDoMes = (ano, mes0) => FMT_MES.format(new Date(ano, mes0, 1));
+export const formatarData = (iso) => FMT_DATA.format(fromISO(iso));
+export const formatarDataLonga = (iso) => FMT_DATA_LONGA.format(fromISO(iso));

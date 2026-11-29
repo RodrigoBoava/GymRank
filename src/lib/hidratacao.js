@@ -177,12 +177,14 @@ export function validarMeta(valor) {
   return { ok: true, valor: n };
 }
 
-export const formatarMl = (ml) => `${Math.round(ml).toLocaleString("pt-BR")} ml`;
-export const formatarLitros = (ml) =>
-  `${(ml / 1000).toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 2 })} L`;
+// Formatadores criados uma vez só (criar um a cada número deixa listas e gráficos lentos)
+const FMT_ML = new Intl.NumberFormat("pt-BR");
+const FMT_LITROS = new Intl.NumberFormat("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 2 });
+const FMT_HORA = new Intl.DateTimeFormat("pt-BR", { hour: "2-digit", minute: "2-digit" });
 
-export const formatarHora = (iso) =>
-  new Date(iso).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+export const formatarMl = (ml) => `${FMT_ML.format(Math.round(ml))} ml`;
+export const formatarLitros = (ml) => `${FMT_LITROS.format(ml / 1000)} L`;
+export const formatarHora = (iso) => FMT_HORA.format(new Date(iso));
 
 // Junta a data local do registro com um horário "HH:MM" digitado, no fuso do usuário
 export function dataHoraLocal(dia, hhmm) {

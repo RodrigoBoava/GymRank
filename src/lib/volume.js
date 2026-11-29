@@ -1,4 +1,5 @@
 import { addDias, formatarData, inicioDaSemana } from "./datas.js";
+const FMT_T = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 1 });
 
 // Faixa usada com frequência para hipertrofia (Schoenfeld e cols.): ~10 a 20 séries
 // por grupo muscular na semana. Serve como referência, não como regra.
@@ -57,4 +58,4 @@ export function faixaSeries(series) {
 }
 
 export const formatarVolume = (kg) =>
-  kg >= 1000 ? `${(kg / 1000).toLocaleString("pt-BR", { maximumFractionDigits: 1 })} t` : `${Math.round(kg)} kg`;
+  kg >= 1000 ? `${FMT_T.format(kg / 1000)} t` : `${Math.round(kg)} kg`;

@@ -9,11 +9,14 @@ const lerFechado = () => { try { return localStorage.getItem(CHAVE) === "1"; } c
 // Convite para ativar os lembretes. Se já estiverem ativos, só mantém a inscrição do aparelho em dia.
 export default function ConviteLembretes() {
   const [fechado, setFechado] = useState(lerFechado);
-  const [inscrito, setInscrito] = useState(null);
   const s = situacaoDoAparelho();
   const relevante = s.suporta || s.motivo === "ios-instalar";
+  // Sem permissão concedida, já se sabe na hora que não está inscrito: o convite aparece
+  // no primeiro quadro, sem empurrar o resto da página. Só com permissão é preciso checar.
+  const [inscrito, setInscrito] = useState(() => (s.permissao === "granted" ? null : false));
 
   useEffect(() => {
+    if (situacaoDoAparelho().permissao !== "granted") return;
     let vivo = true;
     aparelhoInscrito().then((v) => { if (vivo) setInscrito(v); }).catch(() => { if (vivo) setInscrito(false); });
     return () => { vivo = false; };

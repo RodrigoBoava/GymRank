@@ -2,7 +2,8 @@ import { Bar, CartesianGrid, Cell, ComposedChart, Line, ResponsiveContainer, Too
 import { fromISO } from "../../lib/datas.js";
 import { formatarMl } from "../../lib/hidratacao.js";
 
-const diaCurto = (iso) => fromISO(iso).toLocaleDateString("pt-BR", { weekday: "short" }).replace(".", "");
+const FMT_DIA = new Intl.DateTimeFormat("pt-BR", { weekday: "short" });
+const diaCurto = (iso) => FMT_DIA.format(fromISO(iso)).replace(".", "");
 
 function Dica({ active, payload }) {
   if (!active || !payload?.length) return null;
@@ -35,12 +36,12 @@ export default function GraficoSemanal({ dias, hoje }) {
           <XAxis dataKey="rotulo" stroke="#7a859e" fontSize={11} tickLine={false} axisLine={false} />
           <YAxis stroke="#7a859e" fontSize={11} tickLine={false} axisLine={false} unit=" L" allowDecimals />
           <Tooltip content={<Dica />} cursor={{ fill: "rgba(255,255,255,0.04)" }} />
-          <Bar dataKey="litros" radius={[8, 8, 3, 3]} maxBarSize={34} animationDuration={700}>
+          <Bar dataKey="litros" radius={[8, 8, 3, 3]} maxBarSize={34} isAnimationActive={false}>
             {dados.map((d) => (
               <Cell key={d.data} fill={d.atingiu ? "#34d399" : d.data === hoje ? "#4aa3ff" : "#1d84f5"} fillOpacity={d.data === hoje || d.atingiu ? 1 : 0.7} />
             ))}
           </Bar>
-          <Line dataKey="metaL" type="stepAfter" stroke="#ff8a3d" strokeWidth={2} strokeDasharray="5 5" dot={false} activeDot={false} />
+          <Line dataKey="metaL" type="stepAfter" stroke="#ff8a3d" strokeWidth={2} strokeDasharray="5 5" dot={false} activeDot={false} isAnimationActive={false} />
         </ComposedChart>
       </ResponsiveContainer>
     </div>

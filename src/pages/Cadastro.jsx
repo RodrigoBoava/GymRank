@@ -101,7 +101,7 @@ export default function Cadastro() {
               <button
                 type="button" onClick={() => setMostrar(!mostrar)}
                 aria-label={mostrar ? "Ocultar senha" : "Mostrar senha"}
-                className="text-zinc-500 hover:text-white"
+                className="-mr-2.5 grid size-10 place-items-center rounded-lg text-zinc-500 hover:bg-white/5 hover:text-white"
               >
                 {mostrar ? <EyeOff className="size-5" /> : <Eye className="size-5" />}
               </button>

@@ -154,7 +154,7 @@ export default function AbaRegistrar({ f, fichaInicialId, irParaTreinos, titulo 
               <span>{feitos} de {itens.length} exercícios registrados</span>
               <span>{Math.round((feitos / itens.length) * 100)}%</span>
             </div>
-            <div className="h-2 overflow-hidden rounded-full bg-white/10" role="progressbar" aria-valuenow={feitos} aria-valuemax={itens.length}>
+            <div className="h-2 overflow-hidden rounded-full bg-white/10" role="progressbar" aria-label="Exercícios registrados hoje" aria-valuenow={feitos} aria-valuemin={0} aria-valuemax={itens.length}>
               <motion.div className="h-full rounded-full bg-ok-500" animate={{ width: `${(feitos / itens.length) * 100}%` }} />
             </div>
           </div>

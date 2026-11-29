@@ -4,7 +4,7 @@ export default function CampoNumero({ id, rotulo, unidade, valor, onChange, plac
     <label htmlFor={id} className="flex min-w-0 flex-col gap-1 text-xs font-medium text-zinc-400" title={dica}>
       <span className="flex items-baseline justify-between gap-1">
         <span className="truncate">{rotulo}</span>
-        {origem && <span className="shrink-0 text-[10px] font-normal text-zinc-600">{origem}</span>}
+        {origem && <span className="shrink-0 text-[10px] font-normal text-zinc-500">{origem}</span>}
       </span>
       <span className="relative">
         <input

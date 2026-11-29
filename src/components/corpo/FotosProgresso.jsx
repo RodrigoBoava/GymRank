@@ -166,7 +166,7 @@ export default function FotosProgresso() {
                         <span className="absolute bottom-1 left-1 rounded bg-black/60 px-1.5 py-0.5 text-[10px] font-bold">{a.nome}</span>
                       </button>
                     ) : (
-                      <div key={a.id} className="grid aspect-3/4 place-items-center rounded-lg border border-dashed border-white/10 text-[10px] text-zinc-600">{a.nome}</div>
+                      <div key={a.id} className="grid aspect-3/4 place-items-center rounded-lg border border-dashed border-white/10 text-[10px] text-zinc-500">{a.nome}</div>
                     )
                   ))}
                 </div>

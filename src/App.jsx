@@ -85,7 +85,9 @@ export default function App() {
         <GuardaOnboarding />
         <Navbar />
 
-        <div className="flex-1">
+        {/* min-h-svh: o conteúdo ocupa ao menos uma tela, então o rodapé nunca aparece no meio
+            enquanto os dados carregam (e não "pula" para baixo depois) */}
+        <div className="min-h-svh flex-1">
           {/* initial={false}: a primeira página aparece direto, sem esperar animação (carrega mais rápido) */}
           <AnimatePresence mode="wait" initial={false}>
             <motion.div

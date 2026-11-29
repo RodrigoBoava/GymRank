@@ -288,7 +288,7 @@ function Conteudo() {
           {sugestao.semana.map(({ dia, ficha }) => (
             <li key={dia} className={`flex flex-col items-center rounded-xl py-2 ${ficha ? CORES[ficha].suave : "bg-white/3"}`}>
               <span className="text-[11px] font-semibold text-zinc-400">{NOME_DIA[dia]}</span>
-              <span className={`font-display text-2xl font-extrabold ${ficha ? CORES[ficha].texto : "text-zinc-600"}`}>{ficha ?? "–"}</span>
+              <span className={`font-display text-2xl font-extrabold ${ficha ? CORES[ficha].texto : "text-zinc-500"}`}>{ficha ?? "–"}</span>
             </li>
           ))}
         </ol>
