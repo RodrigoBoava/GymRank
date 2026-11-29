@@ -173,3 +173,38 @@ test("exportação cobre todas as tabelas com dados pessoais", () => {
     assert.ok(tabelas.includes(t), t);
   }
 });
+// ===== Refeições e IA =====
+import { ajustarGramas, linhaDaRefeicao, metaMacros, momentoPelaHora, resumoDoDia, somarItens } from "../src/lib/refeicoes.js";
+
+test("refeições: soma, ajuste proporcional de gramas e momento pela hora", () => {
+  const arroz = { nome: "Arroz", porcao: "4 colheres", gramas: 100, kcal: 128, proteina_g: 2.5, carbo_g: 28, gordura_g: 0.2 };
+  const dobro = ajustarGramas(arroz, 200);
+  assert.equal(dobro.kcal, 256);
+  assert.equal(dobro.carbo_g, 56);
+  assert.equal(dobro.porcao, "200 g");
+  assert.deepEqual(somarItens([arroz, dobro]), { kcal: 384, proteina_g: 7.5, carbo_g: 84, gordura_g: 0.6 });
+  assert.equal(momentoPelaHora(7), "cafe");
+  assert.equal(momentoPelaHora(12), "almoco");
+  assert.equal(momentoPelaHora(16), "lanche");
+  assert.equal(momentoPelaHora(20), "jantar");
+});
+
+test("refeições: macros da meta e resumo do dia", () => {
+  const m = metaMacros(2400, 80);
+  assert.deepEqual(m, { proteina_g: 144, carbo_g: 305, gordura_g: 67 });
+  const r = resumoDoDia([{ momento: "almoco", kcal: 700, proteina_g: 40, carbo_g: 80, gordura_g: 20 }, { momento: "cafe", kcal: 300 }], 2400, 80);
+  assert.equal(r.kcal, 1000);
+  assert.equal(r.restante, 1400);
+  assert.deepEqual(r.porMomento.map((x) => x.id), ["cafe", "almoco"]);
+  assert.equal(resumoDoDia([], null, null).restante, null);
+});
+
+test("refeições: linha para salvar ignora itens vazios e valida total", () => {
+  const ok = linhaDaRefeicao({ userId: "u", data: "2026-11-29", momento: "almoco", descricao: "", origem: "ia",
+    itens: [{ nome: "Frango", gramas: 120, kcal: 198, proteina_g: 37, carbo_g: 0, gordura_g: 4.3 }, { nome: "  ", kcal: 50 }] });
+  assert.equal(ok.linha.itens.length, 1);
+  assert.equal(ok.linha.descricao, "Frango");
+  assert.equal(ok.linha.kcal, 198);
+  assert.match(linhaDaRefeicao({ itens: [] }).erro, /pelo menos um/);
+  assert.match(linhaDaRefeicao({ itens: [{ nome: "x", kcal: 20000 }] }).erro, /10.000/);
+});

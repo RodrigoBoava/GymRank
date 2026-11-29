@@ -3,6 +3,7 @@ import { Camera, Droplet, Flame, Target } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import { ToastProvider } from "../components/Toast";
 import SecaoHidratacao from "../components/hidratacao/SecaoHidratacao";
+import DiarioCalorias from "../components/calorias/DiarioCalorias";
 import { calcularIdade, calcularTMB, calcularGastoDiario, calcularMeta } from "../lib/calorias";
 
 function metaDoPerfil(perfil) {
@@ -14,10 +15,11 @@ function metaDoPerfil(perfil) {
   return { tmb, gasto, meta: calcularMeta(gasto, perfil.objetivo, tmb) };
 }
 
-// Só montado com usuário logado (a hidratação depende do login)
-function HidratacaoDoUsuario() {
+// Só montado com usuário logado (diário e hidratação dependem do login)
+function ConteudoDoUsuario({ meta, peso }) {
   return (
     <ToastProvider>
+      <DiarioCalorias meta={meta} peso={peso} />
       <SecaoHidratacao />
     </ToastProvider>
   );
@@ -38,6 +40,21 @@ function ConviteHidratacao() {
   );
 }
 
+function ConviteFoto() {
+  return (
+    <section className="cartao mt-4 flex flex-col items-start gap-3 p-5 sm:flex-row sm:items-center">
+      <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-brand-500/10 text-brand-400">
+        <Camera className="size-5" />
+      </span>
+      <div className="flex-1">
+        <h2 className="font-display text-2xl font-extrabold uppercase tracking-wide">Calorias por foto</h2>
+        <p className="text-sm text-zinc-400">Fotografe o prato e a IA estima calorias e macros, comparando com a sua meta do dia.</p>
+      </div>
+      <Link to="/cadastro" className="btn-primary btn-sm">Criar conta</Link>
+    </section>
+  );
+}
+
 export default function Calorias() {
   const { user, carregando, perfil } = useAuth();
   const m = metaDoPerfil(perfil);
@@ -48,7 +65,7 @@ export default function Calorias() {
         Calorias e <span className="text-azul-400">hidratação</span>
       </h1>
       <p className="mt-2 text-zinc-400">
-        Sua meta de calorias, seu gasto estimado e o controle da água que você bebe no dia.
+        Fotografe o prato e a IA estima calorias e macros. Acompanhe sua meta do dia e a água que você bebe.
       </p>
 
       {m && (
@@ -71,21 +88,9 @@ export default function Calorias() {
       )}
 
       <div className="mt-2">
-        {carregando ? null : user ? <HidratacaoDoUsuario /> : <ConviteHidratacao />}
+        {carregando ? null : user ? <ConteudoDoUsuario meta={m?.meta} peso={Number(perfil?.peso_kg) || null} /> : <><ConviteFoto /><ConviteHidratacao /></>}
       </div>
 
-      <section className="cartao mt-4 border-dashed p-5" aria-labelledby="titulo-foto">
-        <div className="flex items-center justify-between gap-3">
-          <h2 id="titulo-foto" className="flex items-center gap-2 font-display text-2xl font-extrabold uppercase tracking-wide">
-            <Camera className="size-5 shrink-0 text-brand-400" />
-            <span>Calorias por <span className="text-brand-500">foto</span></span>
-          </h2>
-          <span className="shrink-0 rounded-full bg-azul-500/15 px-2.5 py-0.5 text-xs font-bold text-azul-300">Em breve</span>
-        </div>
-        <p className="mt-2 text-sm text-zinc-400">
-          Você vai fotografar o prato (ou descrever em texto) e a IA vai estimar calorias e macros, comparando com a sua meta do dia.
-        </p>
-      </section>
     </main>
   );
 }

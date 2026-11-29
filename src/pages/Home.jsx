@@ -34,12 +34,10 @@ const recursos = [
   { icone: Layers, titulo: "Evolução e volume", texto: "Gráficos por exercício e séries por grupo muscular na semana, comparando com a anterior." },
   { icone: Droplet, titulo: "Hidratação", texto: "Meta de água calculada pelo seu peso e frequência de treino, com registro em um toque." },
   { icone: Trophy, titulo: "Ranking e ligas", texto: "Treinos, metas de água e recordes viram pontos. Suba de liga, mantenha sequências e dispute com amigos em grupos." },
+  { icone: Camera, titulo: "Calorias por foto", texto: "Fotografe o prato e a IA estima calorias e macros, ligados à sua meta do dia. Também dá para descrever em texto." },
   { icone: Dumbbell, titulo: "Catálogo anatômico", texto: `${totalExercicios} exercícios por grupo e região do músculo, cada um com explicação de como fazer.` },
 ];
 
-const emBreve = [
-  { icone: Camera, titulo: "Calorias por foto", texto: "Fotografe o prato e veja calorias e macros ligados à sua meta do dia." },
-];
 
 const passos = [
   { icone: UserPlus, titulo: "Crie sua conta", texto: "Cadastro rápido com e-mail e senha. Seus dados ficam salvos só para você." },
@@ -170,23 +168,6 @@ export default function Home() {
           ))}
         </div>
 
-        {/* Próximas novidades (ainda não disponíveis) */}
-        <motion.div {...aparecer} className="mt-8 rounded-2xl border border-dashed border-white/15 p-5">
-          <p className="text-sm font-bold uppercase tracking-wider text-azul-300">Próximas novidades</p>
-          <div className="mt-3 grid gap-4">
-            {emBreve.map(({ icone: Icone, titulo, texto }) => (
-              <div key={titulo} className="flex gap-3">
-                <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-azul-500/10 text-azul-300">
-                  <Icone className="size-5" />
-                </span>
-                <div>
-                  <p className="flex items-center gap-2 font-bold">{titulo} <Selo status="Em breve" /></p>
-                  <p className="mt-1 text-sm text-zinc-400">{texto}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </motion.div>
       </section>
 
       {/* CADA REPETIÇÃO CONTA */}
@@ -266,16 +247,16 @@ export default function Home() {
         </div>
       </section>
 
-      {/* IA DE CALORIAS (EM BREVE) */}
+      {/* IA DE CALORIAS */}
       <section className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 lg:grid-cols-2">
         <motion.div {...aparecer}>
-          <Selo status="Em breve" />
+          <Selo status="Disponível" />
           <Titulo className="mt-4">
             Foto do prato. <span className="text-brand-500">Calorias na hora.</span>
           </Titulo>
           <p className="mt-5 text-lg text-zinc-300">
-            Estamos construindo a leitura de refeições por foto ou texto, ligada à meta de calorias da sua
-            ficha, para você alinhar a alimentação ao treino.
+            Fotografe o prato ou descreva o que comeu: a IA separa os alimentos, estima calorias e macros e
+            compara com a meta do seu dia. Você revisa as quantidades antes de salvar.
           </p>
         </motion.div>
 

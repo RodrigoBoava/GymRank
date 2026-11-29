@@ -15,6 +15,7 @@ const Login = lazy(() => import("./pages/Login"));
 const Cadastro = lazy(() => import("./pages/Cadastro"));
 const EsqueciSenha = lazy(() => import("./pages/EsqueciSenha"));
 const NovaSenha = lazy(() => import("./pages/NovaSenha"));
+const Privacidade = lazy(() => import("./pages/Privacidade"));
 const SugestaoTreino = lazy(() => import("./pages/SugestaoTreino"));
 const Painel = lazy(() => import("./pages/Painel"));
 const Exercicios = lazy(() => import("./pages/Exercicios"));
@@ -101,6 +102,7 @@ export default function App() {
                 <Route path="/cadastro" element={<Cadastro />} />
                 <Route path="/esqueci-senha" element={<EsqueciSenha />} />
                 <Route path="/nova-senha" element={<NovaSenha />} />
+                <Route path="/privacidade" element={<Privacidade />} />
 
                 <Route path="/painel" element={privada(<Painel />)} />
                 <Route path="/treino" element={privada(<Treino />)} />

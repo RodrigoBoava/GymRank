@@ -23,7 +23,8 @@ export default function Rodape() {
         </nav>
       </div>
       <p className="border-t border-white/5 py-4 text-center text-xs text-zinc-500">
-        © 2026 {NOME_APP}. Todos os direitos reservados.
+        © 2026 {NOME_APP}. Todos os direitos reservados. ·{" "}
+        <Link to="/privacidade" className="underline-offset-2 hover:text-white hover:underline">Política de privacidade</Link>
       </p>
     </footer>
   );

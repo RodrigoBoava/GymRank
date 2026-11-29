@@ -10,6 +10,8 @@ export const TABELAS_EXPORTACAO = [
   ["frequencia", "frequencia"],
   ["peso_corporal", "peso_corporal"],
   ["medidas_corporais", "medidas_corporais"],
+  ["refeicoes", "refeicoes"],
+  ["uso_da_ia", "ia_uso"],
   ["hidratacao_registros", "hidratacao_registros"],
   ["hidratacao_metas", "hidratacao_metas"],
   ["fotos_de_progresso", "fotos_progresso"],

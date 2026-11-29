@@ -138,6 +138,10 @@ export default function Cadastro() {
           {enviando && <Loader2 className="size-5 animate-spin" />}
           {enviando ? "Criando conta..." : "Criar conta"}
         </button>
+        <p className="text-center text-xs text-zinc-500">
+          Ao criar a conta, você concorda com a{" "}
+          <Link to="/privacidade" className="font-semibold text-zinc-300 underline-offset-2 hover:underline">Política de privacidade</Link>.
+        </p>
       </form>
     </AuthLayout>
   );

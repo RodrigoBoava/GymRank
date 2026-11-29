@@ -1,5 +1,5 @@
 import { useCallback, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { AlertTriangle, Download, Loader2, ShieldCheck, Trash2 } from "lucide-react";
 import Folha from "./Folha";
 import { useAuth } from "../context/AuthContext";
@@ -67,14 +67,15 @@ export default function PrivacidadeDados() {
     <section className="rounded-2xl border border-white/10 bg-ink-900/60 p-6" aria-label="Privacidade e dados">
       <h2 className="flex items-center gap-2 text-lg font-bold"><ShieldCheck className="size-5 text-ok-400" /> Privacidade e seus dados</h2>
       <p className="mt-1 text-sm text-zinc-400">
-        Pela LGPD, você pode baixar tudo o que guardamos sobre você e excluir sua conta quando quiser.
+        Pela LGPD, você pode baixar tudo o que guardamos sobre você e excluir sua conta quando quiser.{" "}
+        <Link to="/privacidade" className="font-semibold text-brand-400 hover:underline">Ler a política de privacidade</Link>.
       </p>
 
       <div className="mt-5 space-y-3">
         <div className="rounded-xl bg-white/5 p-4">
           <p className="font-semibold">Baixar meus dados</p>
           <p className="mt-1 text-sm text-zinc-400">
-            Um arquivo JSON com perfil, fichas, séries, recordes, frequência, peso, medidas, água e grupos.
+            Um arquivo JSON com perfil, fichas, séries, recordes, frequência, peso, medidas, refeições, água e grupos.
             As fotos vêm como links válidos por 7 dias.
           </p>
           <button onClick={exportar} disabled={progresso != null} className="btn-ghost btn-sm mt-3">
@@ -100,7 +101,7 @@ export default function PrivacidadeDados() {
             <div>
               <p className="font-semibold">Isso não pode ser desfeito.</p>
               <p className="mt-1 text-zinc-300">
-                Serão apagados: perfil, fichas, séries, recordes, frequência, peso, medidas, fotos, hidratação, seus pontos no ranking
+                Serão apagados: perfil, fichas, séries, recordes, frequência, peso, medidas, fotos, refeições, hidratação, seus pontos no ranking
                 e os grupos que você criou (os membros deles também perdem o grupo).
               </p>
               <p className="mt-1 text-zinc-400">Se quiser guardar uma cópia, baixe seus dados antes.</p>
