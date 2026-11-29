@@ -1,8 +1,8 @@
 import { useMemo, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import {
-  AlertTriangle, CalendarDays, Clock, Dumbbell, HeartPulse, Info, Loader2, Repeat, Sparkles, Target, X,
+  AlertTriangle, CalendarDays, Clock, Dumbbell, HeartPulse, Info, Loader2, RefreshCw, Repeat, Sparkles, Target, X,
 } from "lucide-react";
 import { supabase } from "../lib/supabase";
 import { useAuth } from "../context/AuthContext";
@@ -71,7 +71,7 @@ function Chips({ titulo, opcoes, valor, onChange }) {
   );
 }
 
-function CartaoTreino({ ficha, onTrocar, onRemover }) {
+function CartaoTreino({ ficha, onTrocar, onRemover, novos }) {
   const cor = CORES[ficha.letra];
   const totalSeries = ficha.exercicios.reduce((t, e) => t + (e.grupo === "cardio" ? 0 : e.series), 0);
   return (
@@ -99,7 +99,12 @@ function CartaoTreino({ ficha, onTrocar, onRemover }) {
             >
               <span className={`mt-0.5 grid size-7 shrink-0 place-items-center rounded-full text-xs font-bold ${cor.suave} ${cor.texto}`}>{i + 1}</span>
               <div className="min-w-0 flex-1">
-                <p className="font-semibold leading-tight">{e.exercicio}</p>
+                <p className="font-semibold leading-tight">
+                  {e.exercicio}
+                  {novos && !novos.has(e.exercicio) && e.grupo !== "cardio" && (
+                    <span className="ml-2 rounded-full bg-ok-500/15 px-2 py-0.5 align-middle text-[10px] font-bold uppercase text-ok-400">novo</span>
+                  )}
+                </p>
                 <p className="mt-0.5 text-xs text-zinc-500">{e.rotulo}</p>
                 <p className="mt-1.5 text-sm">
                   {e.grupo === "cardio" ? (
@@ -135,8 +140,17 @@ function CartaoTreino({ ficha, onTrocar, onRemover }) {
 
 function Conteudo() {
   const navigate = useNavigate();
+  const [params] = useSearchParams();
   const { user, perfil, recarregarPerfil } = useAuth();
   const f = useFichas();
+
+  // Renovação (a cada 6-8 semanas): varia os exercícios complementares da ficha sugerida atual
+  const renovar = params.get("renovar") === "1";
+  const nivelPedido = params.get("nivel");
+  const sugeridas = f.fichas.filter((x) => x.origem === "sugerida");
+  const manuais = f.fichas.length - sugeridas.length;
+  const chaveAtuais = renovar ? sugeridas.flatMap((x) => f.itensDaFicha(x.id).map((i) => i.exercicio)).sort().join("|") : "";
+  const atuais = useMemo(() => new Set(chaveAtuais ? chaveAtuais.split("|") : []), [chaveAtuais]);
 
   const condicoes = perfil?.condicoes;
   const restricoes = useMemo(() => (condicoes ?? []).filter((c) => c in RESTRICOES_NOMES), [condicoes]);
@@ -145,7 +159,7 @@ function Conteudo() {
   const semExperiencia = !perfil?.experiencia;
 
   const [config, setConfig] = useState(() => ({
-    nivel: nivelDaExperiencia(perfil?.experiencia),
+    nivel: renovar && NIVEIS[nivelPedido] ? nivelPedido : nivelDaExperiencia(perfil?.experiencia),
     estilo: estiloDoObjetivo(perfil?.meta_principal),
     dias: diasIniciais(perfil),
     academia: perfil?.tipo_academia === "basica" ? "basica" : "equipada",
@@ -153,14 +167,16 @@ function Conteudo() {
     cardio: perfil?.cardio === "incluir",
   }));
   const [edicoes, setEdicoes] = useState([]); // trocas/remoções aplicadas sobre a sugestão
-  const [modo, setModo] = useState("adicionar");
+  const [modoEscolhido, setModo] = useState(null);
+  // Padrão: na renovação, troca só as fichas sugeridas; senão, adiciona
+  const modo = modoEscolhido ?? (renovar && sugeridas.length ? "renovar" : "adicionar");
   const [salvando, setSalvando] = useState(false);
   const [erro, setErro] = useState("");
 
   const objetivo = perfil?.meta_principal;
   const base = useMemo(
-    () => gerarSugestao({ ...config, restricoes, idade, objetivo }),
-    [config, restricoes, idade, objetivo]
+    () => gerarSugestao({ ...config, restricoes, idade, objetivo, evitar: [...atuais] }),
+    [config, restricoes, idade, objetivo, atuais]
   );
   const sugestao = useMemo(
     () => edicoes.reduce((s, ed) => (ed.tipo === "trocar" ? trocarExercicio(s, ed.letra, ed.i) : removerExercicioSugerido(s, ed.letra, ed.i)), base),
@@ -188,7 +204,9 @@ function Conteudo() {
         };
       }),
     }));
-    const { error } = await supabase.rpc("salvar_fichas_sugeridas", { p_fichas: payload, p_substituir: modo === "substituir" && f.fichas.length > 0 });
+    const { error } = await supabase.rpc("salvar_fichas_sugeridas", {
+      p_fichas: payload, p_substituir: modo === "substituir" && f.fichas.length > 0, p_so_sugeridas: modo === "renovar",
+    });
     if (error) {
       setSalvando(false);
       return setErro("Não foi possível salvar sua ficha. Verifique a conexão e tente de novo.");
@@ -199,12 +217,29 @@ function Conteudo() {
     navigate("/ficha?aba=treinos", { replace: true, state: { sugestaoSalva: true } });
   }
 
+  if (renovar && f.carregando) {
+    return (
+      <div className="grid min-h-[50vh] place-items-center" role="status">
+        <Loader2 className="size-8 animate-spin text-brand-500" />
+        <span className="sr-only">Carregando</span>
+      </div>
+    );
+  }
+
   return (
     <main className="mx-auto max-w-3xl px-4 pb-36 pt-8">
-      <p className="flex items-center gap-2 text-sm font-semibold text-ok-400"><Sparkles className="size-4" /> Sugestão do GymRank</p>
+      <p className="flex items-center gap-2 text-sm font-semibold text-ok-400">
+        {renovar ? <><RefreshCw className="size-4" /> Renovação da ficha</> : <><Sparkles className="size-4" /> Sugestão do GymRank</>}
+      </p>
       <h1 className="mt-1 font-display text-4xl font-extrabold uppercase leading-[0.95] tracking-wide sm:text-5xl">
-        Sua ficha <span className="text-brand-500">A/B/C</span>
+        {renovar ? <>Ficha <span className="text-brand-500">renovada</span></> : <>Sua ficha <span className="text-brand-500">A/B/C</span></>}
       </h1>
+      {renovar && atuais.size > 0 && (
+        <p className="mt-2 rounded-xl border border-ok-500/25 bg-ok-500/5 p-3 text-sm text-zinc-300">
+          Os exercícios principais continuam, para você seguir subindo a carga e comparar com seus recordes.
+          Os complementares mudaram (marcados como <span className="font-bold text-ok-400">novo</span>). Seu histórico de cargas não é apagado.
+        </p>
+      )}
       <p className="mt-2 text-zinc-400">
         Montada para o nível <strong className="text-white">{NIVEIS[sugestao.nivel].nome.toLowerCase()}</strong>, com {sugestao.dias} treinos por semana.
         Ajuste o que quiser antes de salvar; depois, tudo continua editável na sua ficha.
@@ -266,7 +301,7 @@ function Conteudo() {
       <ul className="mt-6 space-y-5">
         {sugestao.fichas.map((x) => (
           <CartaoTreino
-            key={x.letra} ficha={x}
+            key={x.letra} ficha={x} novos={renovar && atuais.size ? atuais : null}
             onTrocar={(i) => setEdicoes((e) => [...e, { tipo: "trocar", letra: x.letra, i }])}
             onRemover={(i) => setEdicoes((e) => [...e, { tipo: "remover", letra: x.letra, i }])}
           />
@@ -291,6 +326,9 @@ function Conteudo() {
           <legend className="sr-only">O que fazer com as fichas atuais</legend>
           <p className="text-sm font-semibold">Você já tem {f.fichas.length} ficha{f.fichas.length === 1 ? "" : "s"}</p>
           {[
+            ...(sugeridas.length ? [["renovar", "Renovar as fichas sugeridas", manuais
+              ? `Troca só as ${sugeridas.length} fichas sugeridas pelo GymRank. ${manuais === 1 ? "A ficha que você criou continua" : `As ${manuais} fichas que você criou continuam`}.`
+              : "Troca as fichas sugeridas pelo GymRank pelas novas."]] : []),
             ["adicionar", "Adicionar as novas fichas", "Suas fichas atuais continuam como estão."],
             ["substituir", "Substituir minhas fichas atuais", "Apaga as fichas atuais. Seu histórico de cargas, recordes e frequência é mantido."],
           ].map(([id, titulo, desc]) => (
@@ -313,7 +351,7 @@ function Conteudo() {
         <div className="mx-auto flex max-w-3xl flex-col gap-2 sm:flex-row-reverse">
           <button onClick={salvar} disabled={salvando || f.carregando} className="btn-primary flex-1">
             {salvando ? <Loader2 className="size-5 animate-spin" /> : <Sparkles className="size-5" />}
-            {salvando ? "Salvando..." : modo === "substituir" && f.fichas.length ? "Substituir e salvar" : "Salvar minha ficha"}
+            {salvando ? "Salvando..." : modo === "renovar" ? "Renovar minha ficha" : modo === "substituir" && f.fichas.length ? "Substituir e salvar" : "Salvar minha ficha"}
           </button>
           <Link to="/ficha?aba=treinos" className="btn-ghost sm:flex-none">Prefiro montar o meu</Link>
         </div>

@@ -1,6 +1,6 @@
 // Dados pessoais guardados no aparelho (cache para abrir mais rápido).
 // Apagados ao sair da conta, para não ficarem num celular ou computador compartilhado.
-const PREFIXOS_PESSOAIS = ["gymrank:agua:"];
+const PREFIXOS_PESSOAIS = ["gymrank:agua:", "gymrank:renovacao:"];
 
 export function limparDadosLocais(armazenamento = globalThis.localStorage) {
   try {

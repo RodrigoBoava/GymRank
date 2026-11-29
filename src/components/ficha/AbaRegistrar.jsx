@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { Check, ChevronRight, ClipboardList } from "lucide-react";
+import { Check, ChevronRight, ClipboardList, Flag } from "lucide-react";
 import { motion } from "framer-motion";
 import Folha from "../Folha";
 import RegistroSeries from "./RegistroSeries";
 import CelebracaoRecorde from "../CelebracaoRecorde";
+import ResumoTreino from "./ResumoTreino";
 import { useToast } from "../Toast";
 import { supabase } from "../../lib/supabase.js";
 import { diaDaSemanaId, formatarData, hojeISO } from "../../lib/datas.js";
@@ -42,6 +43,9 @@ export default function AbaRegistrar({ f, fichaInicialId, irParaTreinos, titulo 
   const [versao, setVersao] = useState(0);
   const [aberto, setAberto] = useState(null);
   const [celebrar, setCelebrar] = useState(null);
+  // Resumo do treino: abre sozinho ao registrar o último exercício (depois da comemoração de recorde)
+  const [resumoAberto, setResumoAberto] = useState(false);
+  const [resumoPendente, setResumoPendente] = useState(false);
 
   // Ficha sugerida: a do dia da semana de hoje; senão, a primeira
   const padrao = useMemo(
@@ -80,12 +84,23 @@ export default function AbaRegistrar({ f, fichaInicialId, irParaTreinos, titulo 
   const feitos = itens.filter((i) => resumo[i.exercicio]?.feito).length;
   const fecharFolha = useCallback(() => setAberto(null), []);
   const fecharCelebracao = useCallback(() => setCelebrar(null), []);
+  const fecharResumo = useCallback(() => setResumoAberto(false), []);
+
+  useEffect(() => {
+    if (resumoPendente && !celebrar) {
+      setResumoPendente(false);
+      setResumoAberto(true);
+    }
+  }, [resumoPendente, celebrar]);
 
   function aoSalvar(eventos, primeiraMarca) {
     const exercicio = aberto.exercicio;
+    const todosFeitos = itens.length > 0 && itens.every((i) => i.exercicio === exercicio || resumo[i.exercicio]?.feito);
+    const jaEstavaFeito = resumo[exercicio]?.feito; // editar um exercício já registrado não reabre o resumo
     setAberto(null);
     setVersao((v) => v + 1);
-    avisar("Exercício registrado! Dia marcado como treinado.");
+    if (todosFeitos && !jaEstavaFeito) setResumoPendente(true);
+    else avisar("Exercício registrado! Dia marcado como treinado.");
     if (eventos.length) setCelebrar({ exercicio, eventos });
     else if (primeiraMarca) setCelebrar({ exercicio, eventos: [{ tipo: "primeira", valor: primeiraMarca.carga, reps: primeiraMarca.reps, lado: "ambos" }] });
   }
@@ -164,12 +179,20 @@ export default function AbaRegistrar({ f, fichaInicialId, irParaTreinos, titulo 
               );
             })}
           </ul>
+
+          {feitos > 0 && (
+            <button onClick={() => setResumoAberto(true)} className={`mt-4 w-full ${feitos === itens.length ? "btn-primary" : "btn-ghost"}`}>
+              <Flag className="size-5" /> {feitos === itens.length ? "Ver resumo do treino" : "Finalizar treino"}
+            </button>
+          )}
         </>
       )}
 
       <Folha aberta={!!aberto} onFechar={fecharFolha} titulo={aberto?.exercicio ?? "Exercício"}>
         {aberto && <RegistroSeries key={`${aberto.id}-${data}`} item={aberto} data={data} onSalvo={aoSalvar} />}
       </Folha>
+
+      <ResumoTreino aberto={resumoAberto} onFechar={fecharResumo} ficha={f.fichas.find((x) => x.id === fichaId)} itens={itens} data={data} />
 
       {celebrar && <CelebracaoRecorde exercicio={celebrar.exercicio} eventos={celebrar.eventos} onFechar={fecharCelebracao} />}
     </div>

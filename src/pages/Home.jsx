@@ -33,11 +33,11 @@ const recursos = [
   { icone: TrendingUp, titulo: "Sugestão de carga", texto: "Bateu as repetições? O app indica a próxima carga. Cada recorde pessoal vira comemoração." },
   { icone: Layers, titulo: "Evolução e volume", texto: "Gráficos por exercício e séries por grupo muscular na semana, comparando com a anterior." },
   { icone: Droplet, titulo: "Hidratação", texto: "Meta de água calculada pelo seu peso e frequência de treino, com registro em um toque." },
+  { icone: Trophy, titulo: "Ranking e ligas", texto: "Treinos, metas de água e recordes viram pontos. Suba de liga, mantenha sequências e dispute com amigos em grupos." },
   { icone: Dumbbell, titulo: "Catálogo anatômico", texto: `${totalExercicios} exercícios por grupo e região do músculo, cada um com explicação de como fazer.` },
 ];
 
 const emBreve = [
-  { icone: Trophy, titulo: "Ranking", texto: "Suas cargas e sua frequência viram pontos para comparar com amigos e com a sua academia." },
   { icone: Camera, titulo: "Calorias por foto", texto: "Fotografe o prato e veja calorias e macros ligados à sua meta do dia." },
 ];
 
@@ -167,7 +167,7 @@ export default function Home() {
         {/* Próximas novidades (ainda não disponíveis) */}
         <motion.div {...aparecer} className="mt-8 rounded-2xl border border-dashed border-white/15 p-5">
           <p className="text-sm font-bold uppercase tracking-wider text-azul-300">Próximas novidades</p>
-          <div className="mt-3 grid gap-4 sm:grid-cols-2">
+          <div className="mt-3 grid gap-4">
             {emBreve.map(({ icone: Icone, titulo, texto }) => (
               <div key={titulo} className="flex gap-3">
                 <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-azul-500/10 text-azul-300">

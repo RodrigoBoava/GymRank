@@ -400,7 +400,7 @@ export const temDadosMinimos = (p) => Boolean(p?.experiencia || p?.nivel);
 
 /**
  * Gera a sugestão A/B/C.
- * entrada: { nivel, estilo, dias, academia, restricoes[], prioridade, idade, cardio, objetivo }
+ * entrada: { nivel, estilo, dias, academia, restricoes[], prioridade, idade, cardio, objetivo, evitar[] }
  */
 export function gerarSugestao(entrada) {
   const nivel = NIVEIS[entrada.nivel] ? entrada.nivel : "iniciante";
@@ -413,6 +413,9 @@ export function gerarSugestao(entrada) {
   const protegido = idade != null && (idade < 18 || idade >= 60);
   const prioridade = entrada.prioridade ?? "equilibrado";
   const ctx = { n, academia, restricoes, maquinasPrimeiro: idade != null && idade >= 60 && academia === "equipada" };
+  // Renovação: exercícios da ficha atual. Os complementares trocam por outra opção do mesmo slot;
+  // os principais continuam, para a pessoa seguir progredindo a carga neles.
+  const evitar = new Set(entrada.evitar ?? []);
   const { porFicha, semana } = distribuirSemana(dias, prioridade);
 
 
@@ -428,7 +431,10 @@ export function gerarSugestao(entrada) {
     const usados = new Set();
     const exercicios = slots.map((slotId, posicao) => {
       const slot = SLOTS[slotId];
-      const permitidas = opcoesPermitidas(slotId, ctx, usados);
+      let permitidas = opcoesPermitidas(slotId, ctx, usados);
+      if (evitar.size && slot.papel !== "principal") {
+        permitidas = [...permitidas.filter((o) => !evitar.has(o.nome)), ...permitidas.filter((o) => evitar.has(o.nome))];
+      }
       const escolhida = permitidas[0];
       if (!escolhida) return null;
       usados.add(escolhida.nome);

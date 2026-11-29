@@ -4,9 +4,11 @@ import { CalendarCheck, ClipboardList, Flame, Trophy } from "lucide-react";
 import { supabase } from "../lib/supabase";
 import { useAuth } from "../context/AuthContext";
 import { useFichas } from "../hooks/useFichas";
-import { diaDaSemanaId, hojeISO, addDias, mesDe, formatarData } from "../lib/datas";
+import { diaDaSemanaId, hojeISO, addDias, mesDe, formatarData, inicioDaSemana } from "../lib/datas";
 import { estatisticasFrequencia } from "../lib/frequencia";
 import { formatarKg } from "../lib/cargas";
+import ResumoSemanal from "../components/painel/ResumoSemanal";
+import CartaoRenovarFicha from "../components/CartaoRenovarFicha";
 
 const ROTULO_TIPO = { carga: "Maior carga", e1rm: "1RM estimado", repeticoes: "Repetições" };
 
@@ -20,10 +22,11 @@ function Numero({ icone: Icone, rotulo, valor, cor = "text-brand-500" }) {
 }
 
 export default function Painel() {
-  const { user } = useAuth();
+  const { user, perfil } = useAuth();
   const f = useFichas();
   const [freq, setFreq] = useState([]);
   const [recordes, setRecordes] = useState([]);
+  const [semana, setSemana] = useState({ registros: [], recordes: [], eventos: [] });
   const hoje = hojeISO();
 
   useEffect(() => {
@@ -32,6 +35,15 @@ export default function Painel() {
       .then(({ data }) => setFreq(data ?? []));
     supabase.from("recordes").select("exercicio,tipo,valor,carga_ref_kg,data").order("data", { ascending: false }).order("criado_em", { ascending: false }).limit(4)
       .then(({ data }) => setRecordes(data ?? []));
+    // Resumo semanal: esta semana, a passada e a anterior (para comparar)
+    const desde = addDias(inicioDaSemana(hoje), -14);
+    Promise.all([
+      supabase.from("registros_carga").select("data,grupo,repeticoes,carga_total_kg,duracao_min,tipo_carga").gte("data", desde).limit(5000),
+      supabase.from("recordes").select("data").gte("data", desde),
+      supabase.rpc("meus_eventos", { p_hoje: hoje }),
+    ]).then(([regs, recs, evs]) =>
+      setSemana({ registros: regs.data ?? [], recordes: recs.data ?? [], eventos: evs.data ?? [] })
+    );
   }, [user, hoje]);
 
   const est = useMemo(
@@ -41,6 +53,9 @@ export default function Painel() {
 
   const nome = (user?.user_metadata?.nome ?? "atleta").split(" ")[0];
   const fichasDeHoje = f.fichas.filter((x) => (x.dias_semana ?? []).includes(diaDaSemanaId(hoje)));
+  // Mesma meta usada na pontuação do ranking (dias do perfil, entre 2 e 6)
+  const metaTreinos = Math.min(6, Math.max(2, Number(perfil?.dias_treino_semana) || 3));
+  const pontosTotal = semana.eventos.reduce((t, e) => t + e.pontos, 0);
   const treinouHoje = freq.some((r) => r.data === hoje && r.status === "treinou");
 
   return (
@@ -77,6 +92,13 @@ export default function Painel() {
           </ul>
         )}
       </section>
+
+      <CartaoRenovarFicha fichas={f.fichas} frequencia={freq} hoje={hoje} />
+
+      <ResumoSemanal
+        registros={semana.registros} recordes={semana.recordes} eventos={semana.eventos} frequencia={freq}
+        hoje={hoje} metaTreinos={metaTreinos} pontosTotal={pontosTotal}
+      />
 
       <section className="cartao mt-4 p-5">
         <h2 className="flex items-center gap-2 font-display text-2xl font-extrabold uppercase tracking-wide">
