@@ -64,7 +64,7 @@ export default function PrivacidadeDados() {
   }
 
   return (
-    <section className="rounded-2xl border border-white/10 bg-ink-900/60 p-6" aria-label="Privacidade e dados">
+    <section id="privacidade" className="scroll-mt-24 rounded-2xl border border-white/10 bg-ink-900/60 p-6" aria-label="Privacidade e dados">
       <h2 className="flex items-center gap-2 text-lg font-bold"><ShieldCheck className="size-5 text-ok-400" /> Privacidade e seus dados</h2>
       <p className="mt-1 text-sm text-zinc-400">
         Pela LGPD, você pode baixar tudo o que guardamos sobre você e excluir sua conta quando quiser.{" "}
@@ -85,7 +85,7 @@ export default function PrivacidadeDados() {
           {erroExport && <p role="alert" className="mt-2 text-sm text-red-300">{erroExport}</p>}
         </div>
 
-        <div className="rounded-xl border border-red-500/25 p-4">
+        <div id="excluir" className="scroll-mt-28 rounded-xl border border-red-500/25 p-4">
           <p className="font-semibold text-red-300">Excluir minha conta</p>
           <p className="mt-1 text-sm text-zinc-400">Apaga a conta e todos os dados de forma permanente.</p>
           <button onClick={() => { setErro(""); setSenha(""); setConfirmacao(""); setExcluindo(true); }} className="btn-ghost btn-sm mt-3 border-red-500/40! text-red-300!">

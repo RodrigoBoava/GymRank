@@ -4,6 +4,7 @@ import { LogOut } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import icone from "../assets/gymrank-icone.webp";
 import { NOME_APP } from "../lib/marca";
+import MenuConta from "./MenuConta";
 import { LINKS_TOPO } from "../lib/navegacao";
 
 export default function Navbar() {
@@ -66,6 +67,7 @@ export default function Navbar() {
                 <LogOut className="size-5" />
                 <span className="hidden sm:inline">Sair</span>
               </button>
+              <MenuConta />
             </>
           ) : (
             <>

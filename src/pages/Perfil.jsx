@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link, Navigate } from "react-router-dom";
+import { Link, Navigate, useLocation } from "react-router-dom";
 import { User, CalendarDays, Scale, Ruler, Flame, Activity, Target, Loader2 } from "lucide-react";
 import { supabase } from "../lib/supabase";
 import { useAuth } from "../context/AuthContext";
@@ -14,6 +14,7 @@ import {
 } from "../lib/calorias";
 import CarregandoTela from "../components/CarregandoTela";
 import LembretesCelular from "../components/LembretesCelular";
+import SegurancaConta from "../components/SegurancaConta";
 
 const vazio = {
   nome: "", sexo: "", data_nascimento: "", peso_kg: "", altura_cm: "",
@@ -60,6 +61,15 @@ export default function Perfil() {
   const { user, carregando: autenticando, recarregarPerfil } = useAuth();
   const [form, setForm] = useState(vazio);
   const [carregando, setCarregando] = useState(true);
+  const { hash } = useLocation();
+
+  // Atalhos do menu (/perfil#lembretes, #seguranca, #privacidade...): rola até a seção.
+  // O quadro seguinte garante que isso aconteça depois do "volta ao topo" da troca de página.
+  useEffect(() => {
+    if (carregando || !hash) return;
+    const id = requestAnimationFrame(() => document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: "smooth", block: "start" }));
+    return () => cancelAnimationFrame(id);
+  }, [hash, carregando]);
   const [salvando, setSalvando] = useState(false);
   const [salvo, setSalvo] = useState(false);
   const [erro, setErro] = useState("");
@@ -290,6 +300,7 @@ export default function Perfil() {
         <div className="mt-10 max-w-2xl space-y-10">
           <PreferenciasTreino />
           <LembretesCelular />
+          <SegurancaConta />
           <PrivacidadeDados />
         </div>
       )}

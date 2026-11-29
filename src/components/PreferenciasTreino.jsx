@@ -92,7 +92,7 @@ export default function PreferenciasTreino() {
   }
 
   return (
-    <form onSubmit={salvar} className="space-y-5 rounded-2xl border border-white/10 bg-ink-900/60 p-6" aria-labelledby="titulo-preferencias">
+    <form id="preferencias" onSubmit={salvar} className="scroll-mt-24 space-y-5 rounded-2xl border border-white/10 bg-ink-900/60 p-6" aria-labelledby="titulo-preferencias">
       <div>
         <h2 id="titulo-preferencias" className="flex items-center gap-2 font-display text-2xl font-extrabold uppercase tracking-wide">
           <Dumbbell className="size-5 text-brand-400" /> Meu treino
