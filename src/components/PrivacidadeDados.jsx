@@ -88,7 +88,7 @@ export default function PrivacidadeDados() {
         <div className="rounded-xl border border-red-500/25 p-4">
           <p className="font-semibold text-red-300">Excluir minha conta</p>
           <p className="mt-1 text-sm text-zinc-400">Apaga a conta e todos os dados de forma permanente.</p>
-          <button onClick={() => { setErro(""); setSenha(""); setConfirmacao(""); setExcluindo(true); }} className="btn-ghost btn-sm mt-3 !border-red-500/40 !text-red-300">
+          <button onClick={() => { setErro(""); setSenha(""); setConfirmacao(""); setExcluindo(true); }} className="btn-ghost btn-sm mt-3 border-red-500/40! text-red-300!">
             <Trash2 className="size-4" /> Excluir conta
           </button>
         </div>
@@ -118,7 +118,7 @@ export default function PrivacidadeDados() {
               className="min-h-11 rounded-xl border border-white/10 bg-ink-900 px-3 text-base uppercase text-white outline-none focus:border-red-400" />
           </label>
           {erro && <p role="alert" className="rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-sm text-red-300">{erro}</p>}
-          <button type="submit" disabled={!!etapa} className="btn-primary w-full !bg-red-600 !text-white hover:!bg-red-500">
+          <button type="submit" disabled={!!etapa} className="btn-primary w-full bg-red-600! text-white! hover:bg-red-500!">
             {etapa ? <><Loader2 className="size-5 animate-spin" /> {etapa}</> : <><Trash2 className="size-5" /> Excluir definitivamente</>}
           </button>
         </form>

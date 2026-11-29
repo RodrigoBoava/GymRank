@@ -177,7 +177,7 @@ export default function SecaoHidratacao() {
         <h2 id="titulo-hidratacao" className="flex items-center gap-2 font-display text-2xl font-extrabold uppercase tracking-wide">
           <Droplet className="size-5 text-azul-400" fill="currentColor" /> Hidratação
         </h2>
-        <button onClick={() => setEditarMeta(true)} className="btn-ghost btn-sm !px-3" aria-label="Ajustar meta diária">
+        <button onClick={() => setEditarMeta(true)} className="btn-ghost btn-sm px-3!" aria-label="Ajustar meta diária">
           <Pencil className="size-4" /> <span className="hidden sm:inline">Ajustar meta</span>
         </button>
       </header>
@@ -302,7 +302,7 @@ export default function SecaoHidratacao() {
             />
             <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-sm text-zinc-500">ml</span>
           </div>
-          <button type="submit" disabled={enviando != null || !personalizado} className="btn-primary !px-4">
+          <button type="submit" disabled={enviando != null || !personalizado} className="btn-primary px-4!">
             <Plus className="size-5" /> <span className="hidden sm:inline">Adicionar</span>
           </button>
         </form>

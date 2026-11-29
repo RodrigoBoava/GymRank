@@ -179,8 +179,8 @@ export default function FotosProgresso() {
       <Folha aberta={!!aberta} onFechar={fecharFoto} titulo={aberta ? `${ANGULOS.find((a) => a.id === aberta.angulo)?.nome} · ${formatarData(aberta.data)}` : "Foto"}>
         {aberta && (
           <div className="space-y-3">
-            <div className="overflow-hidden rounded-xl"><Foto url={links[aberta.caminho]} alt="Foto de progresso" className="!h-auto max-h-[65vh] object-contain" /></div>
-            <button onClick={() => apagar(aberta)} className="btn-ghost w-full !text-red-300"><Trash2 className="size-4" /> Apagar foto</button>
+            <div className="overflow-hidden rounded-xl"><Foto url={links[aberta.caminho]} alt="Foto de progresso" className="h-auto! max-h-[65vh] object-contain" /></div>
+            <button onClick={() => apagar(aberta)} className="btn-ghost w-full text-red-300!"><Trash2 className="size-4" /> Apagar foto</button>
           </div>
         )}
       </Folha>

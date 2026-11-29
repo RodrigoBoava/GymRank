@@ -79,7 +79,7 @@ export default function AvaliacaoCorporal({ pesos, onPesoSalvo }) {
         <p className="mt-0.5 text-xs text-zinc-500">Medidas, percentual de gordura, bioimpedância, metas e evolução.</p>
       </div>
 
-      <div role="tablist" aria-label="Seções da avaliação corporal" className="mt-3 flex gap-1.5 overflow-x-auto px-4 pb-1 [scrollbar-width:none]">
+      <div role="tablist" aria-label="Seções da avaliação corporal" className="mt-3 flex gap-1.5 overflow-x-auto px-4 pb-1 scrollbar-none">
         {ABAS.map(({ id, nome, icone: Icone }) => (
           <button key={id} role="tab" aria-selected={aba === id} onClick={() => setAba(id)}
             className={`flex min-h-10 shrink-0 items-center gap-1.5 rounded-full border px-3.5 text-xs font-bold transition ${aba === id ? "border-brand-500 bg-brand-500 text-ink-950" : "border-white/10 text-zinc-300 hover:bg-white/5"}`}>

@@ -129,7 +129,7 @@ export function FolhaRegistro({ registro, onFechar, onSalvar, onExcluir }) {
           <div className="grid grid-cols-[auto_1fr] gap-2">
             <button
               type="button" disabled={ocupado} onClick={() => executar(() => onExcluir(registro.id))}
-              className="btn-ghost !border-red-500/30 !text-red-300 hover:!bg-red-500/10" aria-label="Excluir registro"
+              className="btn-ghost border-red-500/30! text-red-300! hover:bg-red-500/10!" aria-label="Excluir registro"
             >
               <Trash2 className="size-5" /> Excluir
             </button>

@@ -23,7 +23,7 @@ export default function ToastProvider({ children }) {
   return (
     <ToastContexto.Provider value={valor}>
       {children}
-      <div aria-live="polite" className="pointer-events-none fixed inset-x-0 bottom-24 z-[100] flex flex-col items-center gap-2 px-4 md:bottom-6">
+      <div aria-live="polite" className="pointer-events-none fixed inset-x-0 bottom-24 z-100 flex flex-col items-center gap-2 px-4 md:bottom-6">
         <AnimatePresence>
           {lista.map((t) => {
             const [cor, Icone] = ESTILOS[t.tipo] ?? ESTILOS.ok;

@@ -300,7 +300,7 @@ function Conteudo() {
       <section className="mt-6 space-y-3" aria-label="Filtros do ranking">
         <div className="flex items-center gap-2">
           <div className="min-w-0 flex-1"><Chips rotulo="Ranking" opcoes={escopos} valor={grupoId} onChange={setGrupoId} /></div>
-          <button onClick={() => setFolhaGrupos(true)} className="btn-ghost btn-sm shrink-0 !px-3" aria-label="Criar ou entrar em um grupo">
+          <button onClick={() => setFolhaGrupos(true)} className="btn-ghost btn-sm shrink-0 px-3!" aria-label="Criar ou entrar em um grupo">
             <UserPlus className="size-4" /><span className="hidden sm:inline">Grupos</span>
           </button>
         </div>
@@ -321,8 +321,8 @@ function Conteudo() {
               </div>
               <div className="mt-3 flex gap-2">
                 <button onClick={compartilhar} className="btn-primary btn-sm flex-1"><Share2 className="size-4" /> Convidar</button>
-                <button onClick={() => navigator.clipboard?.writeText(grupo.codigo).then(() => avisar("Código copiado!"))} className="btn-ghost btn-sm !px-3" aria-label="Copiar código"><Copy className="size-4" /></button>
-                <button onClick={sairDoGrupo} className="btn-ghost btn-sm !px-3" aria-label="Sair do grupo"><LogOut className="size-4" /></button>
+                <button onClick={() => navigator.clipboard?.writeText(grupo.codigo).then(() => avisar("Código copiado!"))} className="btn-ghost btn-sm px-3!" aria-label="Copiar código"><Copy className="size-4" /></button>
+                <button onClick={sairDoGrupo} className="btn-ghost btn-sm px-3!" aria-label="Sair do grupo"><LogOut className="size-4" /></button>
               </div>
             </div>
           </motion.div>

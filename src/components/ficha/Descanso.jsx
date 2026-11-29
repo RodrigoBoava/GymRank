@@ -124,7 +124,7 @@ function BarraDescanso({ timer, restante, terminou, onAjustar, onParar }) {
   const final = timer && restante <= 5;
 
   return createPortal(
-    <div className="pointer-events-none fixed inset-x-0 top-[calc(env(safe-area-inset-top)+0.75rem)] z-[85] flex justify-center px-4">
+    <div className="pointer-events-none fixed inset-x-0 top-[calc(env(safe-area-inset-top)+0.75rem)] z-85 flex justify-center px-4">
       <AnimatePresence>
         {timer && (
           <motion.div

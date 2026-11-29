@@ -28,7 +28,7 @@ export default function MetaAlcancada({ aberta, meta_ml, onFechar }) {
     <AnimatePresence>
       {aberta && (
         <motion.div
-          className="fixed inset-0 z-[95] grid place-items-center overflow-hidden bg-black/75 p-6 backdrop-blur-sm"
+          className="fixed inset-0 z-95 grid place-items-center overflow-hidden bg-black/75 p-6 backdrop-blur-sm"
           initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
           onClick={onFechar}
         >

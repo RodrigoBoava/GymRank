@@ -22,7 +22,7 @@ const variantes = {
 };
 
 function Tela({ children }) {
-  return <div className="fixed inset-0 z-[60] overflow-y-auto overscroll-contain bg-ink-950">{children}</div>;
+  return <div className="fixed inset-0 z-60 overflow-y-auto overscroll-contain bg-ink-950">{children}</div>;
 }
 
 function Erro({ children }) {

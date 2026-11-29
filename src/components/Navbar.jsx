@@ -62,7 +62,7 @@ export default function Navbar() {
               >
                 {inicial}
               </Link>
-              <button onClick={sair} aria-label="Sair" className="btn-ghost btn-sm !px-3">
+              <button onClick={sair} aria-label="Sair" className="btn-ghost btn-sm px-3!">
                 <LogOut className="size-5" />
                 <span className="hidden sm:inline">Sair</span>
               </button>
@@ -72,7 +72,7 @@ export default function Navbar() {
               <Link to="/login" className="whitespace-nowrap px-2 text-sm font-semibold text-zinc-300 transition hover:text-white">
                 Entrar
               </Link>
-              <Link to="/cadastro" className="btn-primary btn-sm whitespace-nowrap !px-3 sm:!px-4">
+              <Link to="/cadastro" className="btn-primary btn-sm whitespace-nowrap px-3! sm:px-4!">
                 Criar conta
               </Link>
             </>

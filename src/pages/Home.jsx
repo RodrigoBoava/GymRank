@@ -120,7 +120,7 @@ export default function Home() {
               height={507}
               fetchPriority="high"
               alt={`Logo ${NOME_APP}: coroa sobre um halter`}
-              className="mx-auto w-64 drop-shadow-[0_20px_60px_rgba(255,106,19,0.35)] sm:w-80 lg:w-[26rem]"
+              className="mx-auto w-64 drop-shadow-[0_20px_60px_rgba(255,106,19,0.35)] sm:w-80 lg:w-104"
               animate={{ y: [0, -10, 0] }}
               transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
             />

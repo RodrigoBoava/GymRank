@@ -223,7 +223,7 @@ export default function RegistroSeries({ item, data, onSalvo }) {
         )}
         <div className="flex items-center gap-2">
           {temDescanso && (
-            <button onClick={() => descanso?.iniciar(item.descanso_seg)} className="btn-ghost btn-sm !px-3" aria-label={`Iniciar descanso de ${item.descanso_seg} segundos`}>
+            <button onClick={() => descanso?.iniciar(item.descanso_seg)} className="btn-ghost btn-sm px-3!" aria-label={`Iniciar descanso de ${item.descanso_seg} segundos`}>
               <Timer className="size-4" /> Descanso
             </button>
           )}
