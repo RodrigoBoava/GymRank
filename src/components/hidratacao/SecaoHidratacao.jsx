@@ -83,9 +83,23 @@ export default function SecaoHidratacao() {
   async function adicionar(ml) {
     setEnviando(ml);
     try {
-      const { antes, depois } = await h.adicionar(ml);
+      const { id, antes, depois } = await h.adicionar(ml);
       if (cruzouAMeta(antes, depois, meta_ml)) setComemorar(true);
-      else avisar(`+${formatarMl(ml)} registrados`);
+      // Tocou sem querer? "Desfazer" apaga o registro que acabou de ser criado
+      avisar(`+${formatarMl(ml)} registrados`, "ok", {
+        acao: {
+          rotulo: "Desfazer",
+          onClick: async () => {
+            try {
+              await h.excluir(id);
+              setComemorar(false);
+              avisar("Registro desfeito.", "info");
+            } catch {
+              avisar("Não foi possível desfazer. Exclua pelo histórico de hoje.", "erro");
+            }
+          },
+        },
+      });
       return true;
     } catch {
       avisar("Não foi possível registrar. Verifique sua conexão.", "erro");

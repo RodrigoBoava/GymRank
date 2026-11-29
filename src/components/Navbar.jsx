@@ -4,7 +4,7 @@ import { LogOut } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import icone from "../assets/gymrank-icone.png";
 import { NOME_APP } from "../lib/marca";
-import { LINKS } from "../lib/navegacao";
+import { LINKS_TOPO } from "../lib/navegacao";
 
 export default function Navbar() {
   const { user, sair } = useAuth();
@@ -14,17 +14,17 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-white/10 bg-ink-950/80 pt-[env(safe-area-inset-top)] backdrop-blur-xl">
-      <nav aria-label="Principal" className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4">
-        <Link to="/" className="flex items-center gap-2.5" aria-label={`${NOME_APP}: página inicial`}>
-          <img src={icone} alt="" className="size-10 object-contain" />
-          <span className="font-display text-2xl font-extrabold uppercase tracking-wide">
+      <nav aria-label="Principal" className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-4 sm:gap-4">
+        <Link to="/" className="flex min-w-0 shrink-0 items-center gap-2 sm:gap-2.5" aria-label={`${NOME_APP}: página inicial`}>
+          <img src={icone} alt="" className="size-8 object-contain sm:size-10" />
+          <span className="font-display text-xl font-extrabold uppercase tracking-wide sm:text-2xl">
             {inicio}
             <span className="text-brand-500">{fim}</span>
           </span>
         </Link>
 
         <div className="hidden items-center gap-8 md:flex">
-          {LINKS.slice(0, 4).map(({ to, nome }) => (
+          {LINKS_TOPO.map(({ to, nome }) => (
             <NavLink
               key={to}
               to={to}
@@ -49,7 +49,7 @@ export default function Navbar() {
           ))}
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           {user ? (
             <>
               <Link to="/ficha" className="btn-ghost btn-sm hidden md:inline-flex">
@@ -69,10 +69,10 @@ export default function Navbar() {
             </>
           ) : (
             <>
-              <Link to="/login" className="px-2 text-sm font-semibold text-zinc-300 transition hover:text-white">
+              <Link to="/login" className="whitespace-nowrap px-2 text-sm font-semibold text-zinc-300 transition hover:text-white">
                 Entrar
               </Link>
-              <Link to="/cadastro" className="btn-primary btn-sm">
+              <Link to="/cadastro" className="btn-primary btn-sm whitespace-nowrap !px-3 sm:!px-4">
                 Criar conta
               </Link>
             </>

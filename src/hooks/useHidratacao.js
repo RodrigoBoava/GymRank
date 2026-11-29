@@ -157,7 +157,7 @@ export function useHidratacao() {
     if (error) throw error;
     setRegistros((a) => [...a, data].sort(ordenarRegistros));
     setPrimeiroDia((p) => (!p || data.data < p ? data.data : p));
-    return { antes, depois: antes + ml };
+    return { id: data.id, antes, depois: antes + ml };
   };
 
   const editar = async (id, campos) => {

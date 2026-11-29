@@ -1,8 +1,8 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import {
-  ArrowRight, CalendarDays, Calculator, Camera, Check, Dumbbell,
-  ClipboardList, ShieldCheck, Smartphone, Trophy, UserPlus,
+  ArrowRight, Calculator, Camera, Check, Droplet, Dumbbell, Layers,
+  ShieldCheck, Smartphone, Sparkles, Timer, TrendingUp, Trophy, UserPlus,
 } from "lucide-react";
 import DumbbellAnimation from "../components/DumbbellAnimation";
 import Contador from "../components/Contador";
@@ -28,16 +28,23 @@ const numeros = [
 ];
 
 const recursos = [
-  { icone: CalendarDays, titulo: "Treino semanal", texto: "Monte cada dia da semana com os exercícios certos e defina séries, repetições e carga.", status: "Disponível" },
-  { icone: Dumbbell, titulo: "Catálogo anatômico", texto: "Exercícios divididos por grupo e por região do músculo, do quadríceps ao core.", status: "Disponível" },
-  { icone: ClipboardList, titulo: "Minha ficha", texto: "Fichas A/B/C, carga de cada série, recordes pessoais, evolução e frequência na academia.", status: "Disponível" },
-  { icone: Trophy, titulo: "Ranking", texto: "Carga e tempo viram pontos para você comparar seu desempenho com outros atletas.", status: "Em breve" },
+  { icone: Sparkles, titulo: "Ficha sugerida", texto: "Responda algumas perguntas e receba uma ficha A/B/C montada para o seu nível, objetivo e dias de treino. Edite o que quiser." },
+  { icone: Timer, titulo: "Treino de hoje", texto: "Abre direto a ficha do dia, com cronômetro de descanso entre as séries e aviso quando acabar." },
+  { icone: TrendingUp, titulo: "Sugestão de carga", texto: "Bateu as repetições? O app indica a próxima carga. Cada recorde pessoal vira comemoração." },
+  { icone: Layers, titulo: "Evolução e volume", texto: "Gráficos por exercício e séries por grupo muscular na semana, comparando com a anterior." },
+  { icone: Droplet, titulo: "Hidratação", texto: "Meta de água calculada pelo seu peso e frequência de treino, com registro em um toque." },
+  { icone: Dumbbell, titulo: "Catálogo anatômico", texto: `${totalExercicios} exercícios por grupo e região do músculo, cada um com explicação de como fazer.` },
+];
+
+const emBreve = [
+  { icone: Trophy, titulo: "Ranking", texto: "Suas cargas e sua frequência viram pontos para comparar com amigos e com a sua academia." },
+  { icone: Camera, titulo: "Calorias por foto", texto: "Fotografe o prato e veja calorias e macros ligados à sua meta do dia." },
 ];
 
 const passos = [
-  { icone: UserPlus, titulo: "Crie sua conta", texto: "Cadastro rápido com e-mail e senha. Seu treino fica salvo só para você." },
-  { icone: CalendarDays, titulo: "Monte sua semana", texto: "Escolha o grupo muscular de cada dia e adicione os exercícios com séries e carga." },
-  { icone: Trophy, titulo: "Evolua e suba", texto: "Acompanhe suas cargas, recordes e frequência e prepare-se para disputar o ranking." },
+  { icone: UserPlus, titulo: "Crie sua conta", texto: "Cadastro rápido com e-mail e senha. Seus dados ficam salvos só para você." },
+  { icone: Sparkles, titulo: "Receba sua ficha", texto: "Conte seu nível, objetivo e dias livres. O app sugere uma ficha A/B/C, ou você monta a sua." },
+  { icone: TrendingUp, titulo: "Treine e evolua", texto: "Registre as séries com o cronômetro, siga a sugestão de carga e acompanhe seus recordes." },
 ];
 
 const diferenciais = [
@@ -82,8 +89,8 @@ export default function Home() {
               Seu <span className="text-brand-500">ranking.</span>
             </h1>
             <p className="mt-5 max-w-xl text-lg text-zinc-300">
-              O {NOME_APP} organiza a sua semana, calcula quanto o seu corpo gasta e transforma cada carga
-              levantada em evolução. Menos achismo. Mais resultado.
+              O {NOME_APP} monta sua ficha, cronometra seu descanso, sugere a próxima carga e transforma
+              cada série em evolução. Menos achismo. Mais resultado.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Link to="/cadastro" className="btn-primary">
@@ -137,8 +144,8 @@ export default function Home() {
           </p>
         </motion.div>
 
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {recursos.map(({ icone: Icone, titulo, texto, status }, i) => (
+        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {recursos.map(({ icone: Icone, titulo, texto }, i) => (
             <motion.div
               key={titulo}
               {...aparecer}
@@ -149,13 +156,31 @@ export default function Home() {
                 <span className="flex size-12 items-center justify-center rounded-xl bg-brand-500/10 text-brand-400 transition group-hover:bg-brand-500 group-hover:text-white">
                   <Icone className="size-6" />
                 </span>
-                <Selo status={status} />
+                <Selo status="Disponível" />
               </div>
               <h3 className="mt-5 text-lg font-bold">{titulo}</h3>
               <p className="mt-2 text-sm text-zinc-400">{texto}</p>
             </motion.div>
           ))}
         </div>
+
+        {/* Próximas novidades (ainda não disponíveis) */}
+        <motion.div {...aparecer} className="mt-8 rounded-2xl border border-dashed border-white/15 p-5">
+          <p className="text-sm font-bold uppercase tracking-wider text-azul-300">Próximas novidades</p>
+          <div className="mt-3 grid gap-4 sm:grid-cols-2">
+            {emBreve.map(({ icone: Icone, titulo, texto }) => (
+              <div key={titulo} className="flex gap-3">
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-azul-500/10 text-azul-300">
+                  <Icone className="size-5" />
+                </span>
+                <div>
+                  <p className="flex items-center gap-2 font-bold">{titulo} <Selo status="Em breve" /></p>
+                  <p className="mt-1 text-sm text-zinc-400">{texto}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </motion.div>
       </section>
 
       {/* CADA REPETIÇÃO CONTA */}
@@ -170,9 +195,10 @@ export default function Home() {
             </Titulo>
             <ul className="mt-6 space-y-3">
               {[
-                "Monte o treino de segunda a domingo",
-                "Registre a carga de cada série e acompanhe seus recordes",
-                "Veja a queima calórica estimada do seu dia",
+                "Receba uma ficha A/B/C pronta para o seu nível",
+                "Cronômetro de descanso e sugestão de carga em cada treino",
+                "Registre as séries, bata recordes e veja sua evolução",
+                "Metas de água e calorias calculadas para você",
               ].map((t) => (
                 <li key={t} className="flex items-start gap-3 text-zinc-300">
                   <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-ok-500/15 text-ok-400">
@@ -277,7 +303,7 @@ export default function Home() {
             Faça parte da <span className="text-brand-500">evolução</span>
           </Titulo>
           <p className="mx-auto mt-4 max-w-md text-zinc-300">
-            Crie sua conta, monte sua semana e comece a registrar o que importa.
+            Crie sua conta, receba sua ficha e comece a registrar o que importa.
           </p>
           <Link to="/cadastro" className="btn-primary mt-8">
             Criar minha conta <ArrowRight className="size-5" />
