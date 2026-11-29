@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { Camera, Droplet, Flame, Target } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
-import { ToastProvider } from "../components/Toast";
+import ToastProvider from "../components/ToastProvider";
 import SecaoHidratacao from "../components/hidratacao/SecaoHidratacao";
 import DiarioCalorias from "../components/calorias/DiarioCalorias";
 import { calcularIdade, calcularTMB, calcularGastoDiario, calcularMeta } from "../lib/calorias";

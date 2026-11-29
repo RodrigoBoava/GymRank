@@ -13,12 +13,16 @@ export function useFichas() {
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState("");
 
-  const carregar = useCallback(async () => {
-    if (!user) return;
-    const [f, e] = await Promise.all([
+  // Busca separada da aplicação: o efeito só mexe no estado quando a resposta chega
+  const buscar = useCallback(
+    () => Promise.all([
       supabase.from("fichas").select("*").order("ordem").order("criado_em"),
       supabase.from("ficha_exercicios").select("*").order("ordem").order("criado_em"),
-    ]);
+    ]),
+    []
+  );
+
+  const aplicar = useCallback(([f, e]) => {
     if (f.error || e.error) {
       setErro("Não foi possível carregar suas fichas. Confira se o SQL da Fase 1 foi executado no Supabase.");
     } else {
@@ -27,11 +31,18 @@ export function useFichas() {
       setErro("");
     }
     setCarregando(false);
-  }, [user]);
+  }, []);
+
+  const carregar = useCallback(async () => {
+    if (user) aplicar(await buscar());
+  }, [user, buscar, aplicar]);
 
   useEffect(() => {
-    carregar();
-  }, [carregar]);
+    if (!user) return;
+    let ativo = true;
+    buscar().then((r) => ativo && aplicar(r));
+    return () => { ativo = false; };
+  }, [user, buscar, aplicar]);
 
   const itensDaFicha = useCallback(
     (fichaId) => itens.filter((i) => i.ficha_id === fichaId).sort(ordenar),

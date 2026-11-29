@@ -59,17 +59,20 @@ export function useHidratacao() {
   const [primeiraVez, setPrimeiraVez] = useState(false);
   const criandoMeta = useRef(false);
 
-  const carregar = useCallback(async () => {
-    if (!uid) return;
-    // Tudo em paralelo, buscando só as colunas necessárias
-    const [r, m, p, inicio, f] = await Promise.all([
+  // Tudo em paralelo, buscando só as colunas necessárias
+  const buscar = useCallback(
+    () => Promise.all([
       supabase.from("hidratacao_registros").select("id,data,quantidade_ml,registrado_em")
         .gte("data", addDias(hoje, -6)).order("registrado_em"),
       supabase.from("hidratacao_metas").select("vigente_desde,meta_ml,origem,estimativa_ml").order("vigente_desde"),
       supabase.from("perfis").select("peso_kg,nivel_atividade").eq("user_id", uid).maybeSingle(),
       supabase.from("hidratacao_registros").select("data").order("data").limit(1).maybeSingle(),
       supabase.from("fichas").select("dias_semana"),
-    ]);
+    ]),
+    [uid, hoje]
+  );
+
+  const aplicar = useCallback(([r, m, p, inicio, f]) => {
     if (r.error || m.error) {
       // Se já há dados do cache na tela, mantém e não mostra erro
       if (!cache) setErro("Não foi possível carregar sua hidratação. Tente atualizar a página.");
@@ -83,11 +86,18 @@ export function useHidratacao() {
     setDadosCorpo(p.data ?? {});
     if (!f.error) setDiasPlanejados([...new Set((f.data ?? []).flatMap((x) => x.dias_semana ?? []))]);
     setCarregando(false);
-  }, [uid, hoje, cache]);
+  }, [cache]);
+
+  const carregar = useCallback(async () => {
+    if (uid) aplicar(await buscar());
+  }, [uid, buscar, aplicar]);
 
   useEffect(() => {
-    carregar();
-  }, [carregar]);
+    if (!uid) return;
+    let ativo = true;
+    buscar().then((r) => ativo && aplicar(r));
+    return () => { ativo = false; };
+  }, [uid, buscar, aplicar]);
 
   // Outro aparelho pode ter registrado água: recarrega ao voltar para a aba
   useEffect(() => {

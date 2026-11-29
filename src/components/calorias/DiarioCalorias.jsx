@@ -39,24 +39,17 @@ function Campo({ rotulo, ...props }) {
 // Folha para adicionar uma refeição: foto, descrição ou manual. A IA só sugere; a pessoa revisa antes de salvar.
 function NovaRefeicao({ aberta, modoInicial, data, onFechar, onSalva }) {
   const { user } = useAuth();
-  const [modo, setModo] = useState(modoInicial);
+  const modo = modoInicial; // fixo durante a abertura (cada abertura recria o formulário)
   const [foto, setFoto] = useState(null); // { blob, url }
   const [descricao, setDescricao] = useState("");
   const [analisando, setAnalisando] = useState(false);
   const [resultado, setResultado] = useState(null); // { confianca, observacao, restantes }
-  const [itens, setItens] = useState(null);
-  const [momento, setMomento] = useState(momentoPelaHora(new Date().getHours()));
+  const [itens, setItens] = useState(() => (modoInicial === "manual" ? [itemVazio()] : null));
+  // Momento provável pela hora em que a folha foi aberta (calculado uma vez, ao criar o formulário)
+  const [momento, setMomento] = useState(() => momentoPelaHora(new Date().getHours()));
   const [erro, setErro] = useState("");
   const [salvando, setSalvando] = useState(false);
   const entrada = useRef(null);
-
-  useEffect(() => {
-    if (!aberta) return;
-    setModo(modoInicial);
-    setFoto(null); setDescricao(""); setResultado(null); setErro("");
-    setItens(modoInicial === "manual" ? [itemVazio()] : null);
-    setMomento(momentoPelaHora(new Date().getHours()));
-  }, [aberta, modoInicial]);
 
   async function escolherFoto(e) {
     const arquivo = e.target.files?.[0];
@@ -239,17 +232,25 @@ function NovaRefeicao({ aberta, modoInicial, data, onFechar, onSalva }) {
 export default function DiarioCalorias({ meta, peso }) {
   const { avisar } = useToast();
   const [data, setData] = useState(hojeISO());
-  const [refeicoes, setRefeicoes] = useState(null);
+  // Refeições guardadas junto com a data a que pertencem: ao trocar de dia, a lista some na hora
+  // (mostra "Carregando…") sem precisar zerar o estado dentro de um efeito
+  const [carregadas, setCarregadas] = useState({ data: null, linhas: null });
+  const refeicoes = carregadas.data === data ? carregadas.linhas : null;
+  const setRefeicoes = useCallback(
+    (f) => setCarregadas((c) => ({ ...c, linhas: typeof f === "function" ? f(c.linhas) : f })),
+    []
+  );
   const [nova, setNova] = useState(null); // "foto" | "texto" | "manual"
+  const [abertura, setAbertura] = useState(0); // cada abertura cria um formulário novo (limpo)
+  const abrir = (modo) => { setAbertura((n) => n + 1); setNova(modo); };
   const hoje = hojeISO();
 
   useEffect(() => {
     let ativo = true;
-    setRefeicoes(null);
     supabase.from("refeicoes").select("*").eq("data", data).order("criado_em").then(({ data: linhas, error }) => {
       if (!ativo) return;
       if (error) avisar("Não foi possível carregar suas refeições.", "erro");
-      setRefeicoes(error ? [] : linhas ?? []);
+      setCarregadas({ data, linhas: error ? [] : linhas ?? [] });
     });
     return () => { ativo = false; };
   }, [data, avisar]);
@@ -315,9 +316,9 @@ export default function DiarioCalorias({ meta, peso }) {
 
       {/* Adicionar */}
       <div className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-3">
-        <button onClick={() => setNova("foto")} className="btn-primary col-span-2 sm:col-span-1"><Camera className="size-5" /> Foto do prato</button>
-        <button onClick={() => setNova("texto")} className="btn-ghost"><Sparkles className="size-4" /> Descrever</button>
-        <button onClick={() => setNova("manual")} className="btn-ghost"><PenLine className="size-4" /> Manual</button>
+        <button onClick={() => abrir("foto")} className="btn-primary col-span-2 sm:col-span-1"><Camera className="size-5" /> Foto do prato</button>
+        <button onClick={() => abrir("texto")} className="btn-ghost"><Sparkles className="size-4" /> Descrever</button>
+        <button onClick={() => abrir("manual")} className="btn-ghost"><PenLine className="size-4" /> Manual</button>
       </div>
 
       {/* Refeições */}
@@ -354,7 +355,7 @@ export default function DiarioCalorias({ meta, peso }) {
         Valores estimados, que podem variar de 10% a 30%. Não substituem a orientação de um nutricionista.
       </p>
 
-      <NovaRefeicao aberta={!!nova} modoInicial={nova ?? "foto"} data={data} onFechar={fechar}
+      <NovaRefeicao key={abertura} aberta={!!nova} modoInicial={nova ?? "foto"} data={data} onFechar={fechar}
         onSalva={(salva) => { setRefeicoes((l) => [...(l ?? []), salva]); setNova(null); avisar(`${salva.kcal} kcal adicionadas.`); }} />
     </section>
   );

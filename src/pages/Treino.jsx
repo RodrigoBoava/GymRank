@@ -2,7 +2,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { CalendarDays, ClipboardList, Dumbbell, Flame, Moon, TrendingUp } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import { useFichas } from "../hooks/useFichas";
-import { ToastProvider } from "../components/Toast";
+import ToastProvider from "../components/ToastProvider";
 import { DescansoProvider } from "../components/ficha/Descanso";
 import AbaRegistrar from "../components/ficha/AbaRegistrar";
 import { DIAS } from "../data/exercicios";

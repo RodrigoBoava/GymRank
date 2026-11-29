@@ -14,7 +14,7 @@ export default function BotaoComoFazer({ grupoId, nome, className = "" }) {
   return (
     <>
       <button
-        type="button" onClick={() => setAberto(true)} aria-label={`Ver como executar: ${nome}`}
+        type="button" onClick={() => setAberto(true)} aria-label={`Como fazer: ${nome}`}
         className={`inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-azul-400/40 bg-azul-500/10 px-3 py-1.5 text-xs font-bold text-azul-300 transition hover:bg-azul-500/20 ${className}`}
       >
         <Eye className="size-4" /> Como fazer

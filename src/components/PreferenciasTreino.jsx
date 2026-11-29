@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Check, Dumbbell, HeartPulse, Loader2, Sparkles } from "lucide-react";
 import { supabase } from "../lib/supabase";
@@ -30,32 +30,31 @@ function Grupo({ titulo, opcoes, valor, onChange, colunas = "grid-cols-2" }) {
   );
 }
 
+const doPerfil = (perfil) => ({
+  meta_principal: perfil.meta_principal ?? null,
+  experiencia: perfil.experiencia ?? null,
+  tipo_academia: perfil.tipo_academia ?? null,
+  dias_treino_semana: perfil.dias_treino_semana ?? null,
+  musculo_prioritario: perfil.musculo_prioritario ?? "equilibrado",
+  cardio: perfil.cardio ?? null,
+  condicoes: perfil.condicoes ?? [],
+  condicoes_obs: perfil.condicoes_obs ?? "",
+  consentimento: Boolean(perfil.consentimento_saude_em),
+});
+
 export default function PreferenciasTreino() {
   const { user, perfil, recarregarPerfil } = useAuth();
-  const [form, setForm] = useState(null);
+  // Edições do usuário; enquanto não edita, o formulário mostra o que está no perfil
+  const [editado, setEditado] = useState(null);
   const [salvando, setSalvando] = useState(false);
   const [salvo, setSalvo] = useState(false);
   const [erro, setErro] = useState("");
-
-  useEffect(() => {
-    if (!perfil || form) return;
-    setForm({
-      meta_principal: perfil.meta_principal ?? null,
-      experiencia: perfil.experiencia ?? null,
-      tipo_academia: perfil.tipo_academia ?? null,
-      dias_treino_semana: perfil.dias_treino_semana ?? null,
-      musculo_prioritario: perfil.musculo_prioritario ?? "equilibrado",
-      cardio: perfil.cardio ?? null,
-      condicoes: perfil.condicoes ?? [],
-      condicoes_obs: perfil.condicoes_obs ?? "",
-      consentimento: Boolean(perfil.consentimento_saude_em),
-    });
-  }, [perfil, form]);
+  const form = editado ?? (perfil ? doPerfil(perfil) : null);
 
   if (!form) return null;
 
   const alterar = (campo) => (valor) => {
-    setForm((f) => ({ ...f, [campo]: valor }));
+    setEditado((f) => ({ ...(f ?? form), [campo]: valor }));
     setSalvo(false);
   };
   const alternarCondicao = (id) =>

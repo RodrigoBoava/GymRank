@@ -6,7 +6,8 @@ import {
 } from "lucide-react";
 import { supabase } from "../lib/supabase";
 import { useAuth } from "../context/AuthContext";
-import { ToastProvider, useToast } from "../components/Toast";
+import { useToast } from "../components/Toast";
+import ToastProvider from "../components/ToastProvider";
 import Folha from "../components/Folha";
 import { formatarData, hojeISO } from "../lib/datas";
 import {
@@ -228,9 +229,11 @@ function Conteudo() {
   const [periodo, setPeriodo] = useState("semana");
   const [sexo, setSexo] = useState(null);
   const [grupoId, setGrupoId] = useState(null);
-  const [linhas, setLinhas] = useState([]);
-  const [carregando, setCarregando] = useState(true);
-  const [erro, setErro] = useState("");
+  // Resultado guardado junto com a consulta que o gerou: ao trocar filtro, mostra "carregando" na hora
+  const consulta = `${hoje}|${periodo}|${sexo}|${grupoId}`;
+  const [resultado, setResultado] = useState({ consulta: null, linhas: [], erro: "" });
+  const { linhas, erro } = resultado;
+  const carregando = resultado.consulta !== consulta;
   const [eventos, setEventos] = useState(null);
   const [grupos, setGrupos] = useState([]);
   const [folhaGrupos, setFolhaGrupos] = useState(false);
@@ -241,25 +244,24 @@ function Conteudo() {
   }, []);
 
   useEffect(() => {
-    supabase.rpc("meus_eventos", { p_hoje: hoje }).then(({ data }) => setEventos(data ?? []));
-    carregarGrupos();
-  }, [hoje, carregarGrupos]);
+    let ativo = true;
+    supabase.rpc("meus_eventos", { p_hoje: hoje }).then(({ data }) => ativo && setEventos(data ?? []));
+    supabase.rpc("meus_grupos").then(({ data }) => ativo && setGrupos(data ?? []));
+    return () => { ativo = false; };
+  }, [hoje]);
 
   useEffect(() => {
     let ativo = true;
-    setCarregando(true);
     supabase
       .rpc("ranking", { p_hoje: hoje, p_periodo: periodo, p_sexo: sexo, p_grupo: grupoId })
       .then(({ data, error }) => {
         if (!ativo) return;
-        setErro(error ? "Não foi possível carregar o ranking. Tente de novo." : "");
-        setLinhas(data ?? []);
-        setCarregando(false);
+        setResultado({ consulta, linhas: data ?? [], erro: error ? "Não foi possível carregar o ranking. Tente de novo." : "" });
       });
     return () => {
       ativo = false;
     };
-  }, [hoje, periodo, sexo, grupoId]);
+  }, [consulta, hoje, periodo, sexo, grupoId]);
 
   const resumo = useMemo(() => resumoEventos(eventos, hoje), [eventos, hoje]);
   const grupo = grupos.find((g) => g.id === grupoId);

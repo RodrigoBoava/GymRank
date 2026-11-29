@@ -12,14 +12,28 @@ const MODELOS = [
 const LIMITE_DIARIO = Number(Deno.env.get("IA_LIMITE_DIARIO") ?? 15);
 const MAX_IMAGEM = 1_600_000; // ~1,2 MB em base64 (o app já reduz a foto antes)
 
-const CORS = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
-  "Access-Control-Allow-Methods": "POST, OPTIONS",
-};
+// Só o site do GymRank pode chamar esta função pelo navegador.
+// Para um domínio próprio no futuro, adicione-o no secret ORIGENS_PERMITIDAS (separados por vírgula).
+const ORIGENS = new Set([
+  "https://gym-rank-one.vercel.app",
+  "http://localhost:5173",
+  "http://localhost:4173",
+  ...(Deno.env.get("ORIGENS_PERMITIDAS") ?? "").split(",").map((o) => o.trim()).filter(Boolean),
+]);
+// Pré-visualizações de deploy do Vercel deste projeto, só da conta rodrigoboava
+// (ex.: gym-rank-git-minha-branch-rodrigoboavas-projects.vercel.app)
+const PREVIA_VERCEL = /^https:\/\/gym-rank-[a-z0-9-]*rodrigoboava[a-z0-9-]*\.vercel\.app$/;
+const origemPermitida = (origem: string | null) => !!origem && (ORIGENS.has(origem) || PREVIA_VERCEL.test(origem));
 
-const resposta = (corpo: unknown, status = 200) =>
-  new Response(JSON.stringify(corpo), { status, headers: { ...CORS, "Content-Type": "application/json" } });
+function cabecalhosCors(origem: string | null): Record<string, string> {
+  return {
+    ...(origemPermitida(origem) ? { "Access-Control-Allow-Origin": origem! } : {}),
+    "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+    "Access-Control-Allow-Methods": "POST, OPTIONS",
+    Vary: "Origin",
+  };
+}
+
 
 const ESQUEMA = {
   type: "OBJECT",
@@ -135,7 +149,14 @@ async function chamarGemini(chave: string, partes: unknown[]) {
 }
 
 Deno.serve(async (req) => {
-  if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
+  const origem = req.headers.get("Origin");
+  // Cabeçalhos próprios de cada pedido (nada compartilhado entre pedidos simultâneos)
+  const cors = cabecalhosCors(origem);
+  const resposta = (corpo: unknown, status = 200) =>
+    new Response(JSON.stringify(corpo), { status, headers: { ...cors, "Content-Type": "application/json" } });
+  if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
+  // Navegador em outro site: recusa (sem Origin = chamada de servidor, que ainda precisa de login)
+  if (origem && !origemPermitida(origem)) return resposta({ erro: "ORIGEM_NAO_PERMITIDA" }, 403);
   if (req.method !== "POST") return resposta({ erro: "Método não permitido" }, 405);
 
   const chave = Deno.env.get("GEMINI_API_KEY");

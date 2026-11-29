@@ -28,7 +28,9 @@ function Cartao({ titulo, valor, detalhe, cor }) {
 export default function AbaEvolucao() {
   const [lista, setLista] = useState(null);
   const [escolhido, setEscolhido] = useState(null);
-  const [registros, setRegistros] = useState(null);
+  // Séries guardadas junto com o exercício: ao trocar de exercício, mostra "carregando" na hora
+  const [carregados, setCarregados] = useState({ exercicio: null, linhas: null });
+  const registros = carregados.exercicio === escolhido ? carregados.linhas : null;
   const [recordes, setRecordes] = useState([]);
   const [lado, setLado] = useState("ambos");
   const [metrica, setMetrica] = useState("cargaMax");
@@ -45,13 +47,12 @@ export default function AbaEvolucao() {
   useEffect(() => {
     if (!escolhido) return;
     let ativo = true;
-    setRegistros(null);
     Promise.all([
       supabase.from("registros_carga").select("*").eq("exercicio", escolhido).order("data").limit(2000),
       supabase.from("recordes").select("*").eq("exercicio", escolhido).order("data", { ascending: false }).limit(20),
     ]).then(([r, rec]) => {
       if (!ativo) return;
-      setRegistros(r.data ?? []);
+      setCarregados({ exercicio: escolhido, linhas: r.data ?? [] });
       setRecordes(rec.data ?? []);
       const lados = new Set((r.data ?? []).map((x) => x.lado));
       setLado(lados.has("ambos") ? "ambos" : [...lados][0] ?? "ambos");

@@ -12,6 +12,8 @@ import { pontuaNaData } from "../../lib/ranking.js";
 import { formatarKg } from "../../lib/cargas.js";
 import { sugerirCarga } from "../../lib/progressao.js";
 
+const SEM_RESUMO = {};
+
 function textoUltima(linhas) {
   const ordenadas = [...linhas].sort((a, b) => a.serie_num - b.serie_num);
   if (ordenadas[0].duracao_min) return `${ordenadas[0].duracao_min} min`;
@@ -40,7 +42,7 @@ export default function AbaRegistrar({ f, fichaInicialId, irParaTreinos, titulo 
   const { avisar } = useToast();
   const [data, setData] = useState(hojeISO());
   const [escolhida, setEscolhida] = useState(fichaInicialId ?? null);
-  const [resumo, setResumo] = useState({});
+  const [resumoCarregado, setResumo] = useState({});
   const [versao, setVersao] = useState(0);
   const [aberto, setAberto] = useState(null);
   const [celebrar, setCelebrar] = useState(null);
@@ -56,9 +58,10 @@ export default function AbaRegistrar({ f, fichaInicialId, irParaTreinos, titulo 
   const fichaId = f.fichas.some((x) => x.id === escolhida) ? escolhida : padrao;
   const itens = fichaId ? f.itensDaFicha(fichaId) : [];
   const chaveNomes = itens.map((i) => i.exercicio).join("|");
+  const resumo = chaveNomes ? resumoCarregado : SEM_RESUMO; // ficha sem exercícios: nada a mostrar
 
   useEffect(() => {
-    if (!chaveNomes) { setResumo({}); return; }
+    if (!chaveNomes) return;
     let ativo = true;
     supabase
       .from("registros_carga")
@@ -85,14 +88,9 @@ export default function AbaRegistrar({ f, fichaInicialId, irParaTreinos, titulo 
   const feitos = itens.filter((i) => resumo[i.exercicio]?.feito).length;
   const fecharFolha = useCallback(() => setAberto(null), []);
   const fecharCelebracao = useCallback(() => setCelebrar(null), []);
-  const fecharResumo = useCallback(() => setResumoAberto(false), []);
-
-  useEffect(() => {
-    if (resumoPendente && !celebrar) {
-      setResumoPendente(false);
-      setResumoAberto(true);
-    }
-  }, [resumoPendente, celebrar]);
+  const fecharResumo = useCallback(() => { setResumoAberto(false); setResumoPendente(false); }, []);
+  // Abre sozinho ao terminar o último exercício, mas só depois de fechar a comemoração de recorde
+  const mostrarResumo = resumoAberto || (resumoPendente && !celebrar);
 
   function aoSalvar(eventos, primeiraMarca) {
     const exercicio = aberto.exercicio;
@@ -198,7 +196,7 @@ export default function AbaRegistrar({ f, fichaInicialId, irParaTreinos, titulo 
         {aberto && <RegistroSeries key={`${aberto.id}-${data}`} item={aberto} data={data} onSalvo={aoSalvar} />}
       </Folha>
 
-      <ResumoTreino aberto={resumoAberto} onFechar={fecharResumo} ficha={f.fichas.find((x) => x.id === fichaId)} itens={itens} data={data} />
+      <ResumoTreino aberto={mostrarResumo} onFechar={fecharResumo} ficha={f.fichas.find((x) => x.id === fichaId)} itens={itens} data={data} />
 
       {celebrar && <CelebracaoRecorde exercicio={celebrar.exercicio} eventos={celebrar.eventos} onFechar={fecharCelebracao} />}
     </div>

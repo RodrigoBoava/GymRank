@@ -3,7 +3,7 @@ import { m as motion } from "framer-motion";
 import { CalendarCheck, ClipboardList, PenLine, TrendingUp, UserRound } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import { useFichas } from "../hooks/useFichas";
-import { ToastProvider } from "../components/Toast";
+import ToastProvider from "../components/ToastProvider";
 import { DescansoProvider } from "../components/ficha/Descanso";
 import AbaTreinos from "../components/ficha/AbaTreinos";
 import AbaRegistrar from "../components/ficha/AbaRegistrar";

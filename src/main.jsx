@@ -4,7 +4,7 @@ import { BrowserRouter } from "react-router-dom";
 import { LazyMotion } from "framer-motion";
 import "./index.css";
 import App from "./App.jsx";
-import { AuthProvider } from "./context/AuthContext";
+import AuthProvider from "./context/AuthProvider";
 import LimiteDeErro from "./components/LimiteDeErro";
 import { recarregarUmaVez } from "./lib/recarregar.js";
 

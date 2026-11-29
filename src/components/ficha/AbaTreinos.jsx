@@ -347,6 +347,7 @@ export default function AbaTreinos({ f, irParaRegistrar }) {
       {/* Escolher exercícios do catálogo */}
       <Folha aberta={!!seletorId} onFechar={fecharSeletor} titulo="Adicionar exercícios">
         <SeletorExercicios
+          nivelTitulo={3}
           renderAcao={(grupo, nome) =>
             noSeletor.has(`${grupo.id}|${nome}`) ? (
               <span className="flex shrink-0 items-center gap-1 text-xs font-semibold text-ok-400"><Check className="size-4" /> Na ficha</span>
@@ -369,6 +370,7 @@ export default function AbaTreinos({ f, irParaRegistrar }) {
       <Folha aberta={!!trocando} onFechar={fecharTroca} titulo={trocando ? `Trocar: ${trocando.exercicio}` : "Trocar exercício"}>
         {trocando && (
           <SeletorExercicios
+          nivelTitulo={3}
             grupoInicial={trocando.grupo}
             renderAcao={(grupo, nome) =>
               nome === trocando.exercicio ? (

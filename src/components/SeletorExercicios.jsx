@@ -4,7 +4,9 @@ import { Eye, Search } from "lucide-react";
 import { GRUPOS, contarExercicios, normalizar } from "../data/exercicios";
 import DetalheExercicio from "./DetalheExercicio";
 
-export default function SeletorExercicios({ renderAcao, grupoInicial }) {
+// nivelTitulo: na página Exercícios os subgrupos vêm logo abaixo do h1 (h2); dentro da ficha, abaixo de um h2 (h3)
+export default function SeletorExercicios({ renderAcao, grupoInicial, nivelTitulo = 2 }) {
+  const Titulo = `h${nivelTitulo}`;
   const [grupoId, setGrupoId] = useState(GRUPOS.some((g) => g.id === grupoInicial) ? grupoInicial : GRUPOS[0].id);
   const [busca, setBusca] = useState("");
   const [aberto, setAberto] = useState(null);
@@ -70,11 +72,11 @@ export default function SeletorExercicios({ renderAcao, grupoInicial }) {
 
         {blocos.map(({ grupo, subgrupo, exercicios }) => (
           <section key={`${grupo.id}-${subgrupo.id}`}>
-            <h3 className="mb-2 flex flex-wrap items-baseline gap-2 text-sm font-bold uppercase tracking-wide text-brand-400">
+            <Titulo className="mb-2 flex flex-wrap items-baseline gap-2 text-sm font-bold uppercase tracking-wide text-brand-400">
               {buscando && <span className="normal-case text-zinc-500">{grupo.nome} ·</span>}
               {subgrupo.nome}
               <span className="text-xs font-normal text-zinc-500">({exercicios.length})</span>
-            </h3>
+            </Titulo>
             <ul className="divide-y divide-white/5 overflow-hidden rounded-xl border border-white/10 bg-ink-850/60">
               {exercicios.map((nome) => (
                 <li key={nome} className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 px-4 py-3 text-sm">
@@ -82,7 +84,7 @@ export default function SeletorExercicios({ renderAcao, grupoInicial }) {
                   <div className="flex shrink-0 items-center gap-2">
                     <button
                       onClick={() => setAberto({ nome, grupo: grupo.nome, subgrupo: subgrupo.nome })}
-                      aria-label={`Ver como executar: ${nome}`}
+                      aria-label={`Como fazer: ${nome}`}
                       className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-azul-400/40 bg-azul-500/10 px-3 py-1.5 text-xs font-bold text-azul-300 transition hover:bg-azul-500/20"
                     >
                       <Eye className="size-4" /> Como fazer

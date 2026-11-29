@@ -38,14 +38,15 @@ function Comparacao({ comparacao }) {
 
 // Busca as séries, recordes e pontos do dia e monta o resumo
 function useResumo({ aberto, itens, data }) {
-  const [estado, setEstado] = useState({ carregando: true, resumo: null, pontosDia: 0, pontosTotal: 0 });
+  const [estado, setEstado] = useState({ para: null, resumo: null, pontosDia: 0, pontosTotal: 0 });
   const chave = itens.map((i) => i.exercicio).join("|");
+  // O resumo carregado vale para esta ficha e esta data; se mudar, mostra "carregando" até chegar o novo
+  const para = aberto && chave ? `${data}#${chave}` : null;
 
   useEffect(() => {
-    if (!aberto || !chave) return;
+    if (!para) return;
     let ativo = true;
     const nomes = chave.split("|");
-    setEstado((e) => ({ ...e, carregando: true }));
     Promise.all([
       supabase.from("registros_carga")
         .select("exercicio,data,grupo,repeticoes,carga_total_kg,duracao_min,tipo_carga")
@@ -57,7 +58,7 @@ function useResumo({ aberto, itens, data }) {
       if (!ativo) return;
       const eventos = evs.data ?? [];
       setEstado({
-        carregando: false,
+        para,
         erro: Boolean(regs.error),
         resumo: resumoDoTreino({ itens: nomes.map((exercicio) => ({ exercicio })), historico: regs.data ?? [], recordes: recs.data ?? [], data }),
         pontosDia: eventos.filter((e) => e.data === data).reduce((s, e) => s + e.pontos, 0),
@@ -65,9 +66,9 @@ function useResumo({ aberto, itens, data }) {
       });
     });
     return () => { ativo = false; };
-  }, [aberto, chave, data]);
+  }, [para, chave, data]);
 
-  return estado;
+  return { ...estado, carregando: estado.para !== para };
 }
 
 export default function ResumoTreino({ aberto, onFechar, ficha, itens, data }) {
