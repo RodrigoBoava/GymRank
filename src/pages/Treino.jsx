@@ -1,5 +1,5 @@
 import { Link, useNavigate } from "react-router-dom";
-import { CalendarDays, ClipboardList, Flame, Moon, TrendingUp } from "lucide-react";
+import { CalendarDays, ClipboardList, Dumbbell, Flame, Moon, TrendingUp } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import { useFichas } from "../hooks/useFichas";
 import { ToastProvider } from "../components/Toast";
@@ -55,6 +55,7 @@ function Conteudo() {
       <div className="mt-4 flex flex-wrap gap-2">
         <Link to="/ficha?aba=treinos" className="btn-ghost btn-sm"><ClipboardList className="size-4" /> Editar fichas</Link>
         <Link to="/ficha?aba=evolucao" className="btn-ghost btn-sm"><TrendingUp className="size-4" /> Ver evolução</Link>
+        <Link to="/exercicios" className="btn-ghost btn-sm"><Dumbbell className="size-4" /> Exercícios</Link>
       </div>
 
       {f.erro && <p role="alert" className="mt-5 rounded-xl border border-red-500/30 bg-red-500/10 p-4 text-sm text-red-300">{f.erro}</p>}
