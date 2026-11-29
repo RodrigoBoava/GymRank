@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { CalendarDays, Calculator, Dumbbell } from "lucide-react";
-import icone from "../assets/gymrank-icone.png";
+import icone from "../assets/gymrank-icone.webp";
 import { NOME_APP } from "../lib/marca";
 
 const beneficios = [
@@ -15,7 +15,7 @@ export default function AuthLayout({ titulo, subtitulo, children, rodape }) {
       <section className="relative hidden lg:block">
         <div className="absolute -left-16 -top-16 -z-10 size-80 rounded-full bg-brand-500/15 blur-3xl" />
         <div className="absolute -bottom-10 left-40 -z-10 size-64 rounded-full bg-azul-500/15 blur-3xl" />
-        <img src={icone} alt="" className="size-24 object-contain" />
+        <img src={icone} alt="" width={192} height={192} decoding="async" className="size-24 object-contain" />
         <h2 className="mt-6 font-display text-6xl font-extrabold uppercase leading-[0.95] tracking-wide">
           Entre no jogo. <span className="text-brand-500">Evolua</span> de verdade.
         </h2>
@@ -33,7 +33,7 @@ export default function AuthLayout({ titulo, subtitulo, children, rodape }) {
 
       <section className="mx-auto w-full max-w-md">
         <Link to="/" className="mb-6 flex items-center justify-center gap-2 lg:hidden" aria-label={NOME_APP}>
-          <img src={icone} alt="" className="size-12 object-contain" />
+          <img src={icone} alt="" width={192} height={192} decoding="async" className="size-12 object-contain" />
           <span className="font-display text-3xl font-extrabold uppercase tracking-wide">{NOME_APP}</span>
         </Link>
 

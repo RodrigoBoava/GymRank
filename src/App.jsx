@@ -36,6 +36,7 @@ function CarregandoPagina() {
 import { useAuth } from "./context/AuthContext";
 import { supabase } from "./lib/supabase";
 import { jaPulou, onboardingCompleto } from "./lib/onboarding";
+import LimiteDeErro from "./components/LimiteDeErro";
 
 const ENTRADAS = ["/", "/painel", "/login", "/cadastro"];
 
@@ -84,7 +85,8 @@ export default function App() {
         <Navbar />
 
         <div className="flex-1">
-          <AnimatePresence mode="wait">
+          {/* initial={false}: a primeira página aparece direto, sem esperar animação (carrega mais rápido) */}
+          <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={location.pathname}
               initial={{ opacity: 0, y: 10 }}
@@ -92,6 +94,8 @@ export default function App() {
               exit={{ opacity: 0 }}
               transition={{ duration: 0.18 }}
             >
+              {/* key: ao mudar de página, a proteção recomeça e a nova página abre normalmente */}
+              <LimiteDeErro key={location.pathname}>
               <Suspense fallback={<CarregandoPagina />}>
               <Routes location={location}>
                 <Route path="/" element={<Home />} />
@@ -114,6 +118,7 @@ export default function App() {
                 <Route path="*" element={<NaoEncontrada />} />
               </Routes>
               </Suspense>
+              </LimiteDeErro>
             </motion.div>
           </AnimatePresence>
         </div>

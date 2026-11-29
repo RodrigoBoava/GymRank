@@ -6,8 +6,8 @@ import {
 } from "lucide-react";
 import DumbbellAnimation from "../components/DumbbellAnimation";
 import Contador from "../components/Contador";
-import logo from "../assets/gymrank-logo.png";
-import icone from "../assets/gymrank-icone.png";
+import logo from "../assets/gymrank-logo.webp";
+import icone from "../assets/gymrank-icone.webp";
 import { GRUPOS, contarExercicios } from "../data/exercicios";
 import { NOME_APP } from "../lib/marca";
 
@@ -83,7 +83,7 @@ export default function Home() {
         <div className="absolute inset-x-0 top-0 -z-10 h-64 bg-linear-to-b from-azul-500/10 to-transparent" />
 
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 pb-12 pt-10 lg:grid-cols-2 lg:pt-16">
-          <motion.div initial={{ opacity: 0, x: -30 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.6 }}>
+          <motion.div initial={{ x: -30 }} animate={{ x: 0 }} transition={{ duration: 0.6 }}>
             <span className="inline-flex items-center gap-2 rounded-full border border-azul-400/30 bg-azul-500/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-azul-300">
               Plataforma de treino e performance
             </span>
@@ -108,14 +108,17 @@ export default function Home() {
 
           <motion.div
             className="relative mx-auto"
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.6, delay: 0.15 }}
+            initial={{ scale: 0.92 }}
+            animate={{ scale: 1 }}
+            transition={{ duration: 0.6 }}
           >
             <div className="absolute left-1/2 top-1/2 -z-10 size-72 -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-500/25 blur-3xl" />
             <div className="absolute -right-4 top-10 -z-10 size-48 rounded-full bg-azul-500/20 blur-3xl" />
             <motion.img
               src={logo}
+              width={610}
+              height={507}
+              fetchPriority="high"
               alt={`Logo ${NOME_APP}: coroa sobre um halter`}
               className="mx-auto w-64 drop-shadow-[0_20px_60px_rgba(255,106,19,0.35)] sm:w-80 lg:w-[26rem]"
               animate={{ y: [0, -10, 0] }}
@@ -285,7 +288,7 @@ export default function Home() {
           {...aparecer}
           className="relative overflow-hidden rounded-3xl border border-brand-500/30 bg-linear-to-br from-brand-500/15 via-ink-900 to-azul-500/15 p-8 text-center sm:p-12"
         >
-          <img src={icone} alt="" className="mx-auto size-20 object-contain" />
+          <img src={icone} alt="" width={192} height={192} decoding="async" loading="lazy" className="mx-auto size-20 object-contain" />
           <Titulo className="mt-4">
             Faça parte da <span className="text-brand-500">evolução</span>
           </Titulo>
