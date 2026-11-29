@@ -55,11 +55,11 @@ export default function SeletorExercicios({ renderAcao, grupoInicial }) {
               }}
               className={`shrink-0 rounded-full border px-4 py-2 text-sm font-semibold transition ${
                 ativo
-                  ? "border-brand-500 bg-brand-500 text-white"
+                  ? "border-brand-500 bg-brand-500 text-ink-950"
                   : "border-white/10 bg-ink-900 text-zinc-300 hover:border-white/25"
               }`}
             >
-              {g.nome} <span className="opacity-60">{contarExercicios(g)}</span>
+              {g.nome} <span className="opacity-75">{contarExercicios(g)}</span>
             </button>
           );
         })}

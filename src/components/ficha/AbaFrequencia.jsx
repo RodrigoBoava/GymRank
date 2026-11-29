@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Bar, BarChart, ResponsiveContainer, Tooltip, XAxis } from "recharts";
 import { Check, ChevronLeft, ChevronRight, Flame, Moon, X } from "lucide-react";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import Folha from "../Folha";
 import { useAuth } from "../../context/AuthContext";
 import { useToast } from "../Toast";

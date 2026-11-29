@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { ChevronLeft, ChevronRight, Layers } from "lucide-react";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { supabase } from "../../lib/supabase.js";
 import { addDias, formatarData, hojeISO, inicioDaSemana } from "../../lib/datas.js";
 import { nomeDoGrupo } from "../../lib/catalogo";
@@ -78,7 +78,7 @@ export default function VolumeSemanal() {
         <div className="flex gap-1.5">
           {METRICAS.map((m) => (
             <button key={m.id} onClick={() => setMetrica(m.id)} aria-pressed={metrica === m.id}
-              className={`min-h-9 rounded-full border px-3.5 text-xs font-bold ${metrica === m.id ? "border-brand-500 bg-brand-500 text-white" : "border-white/10 text-zinc-300"}`}>
+              className={`min-h-9 rounded-full border px-3.5 text-xs font-bold ${metrica === m.id ? "border-brand-500 bg-brand-500 text-ink-950" : "border-white/10 text-zinc-300"}`}>
               {m.nome}
             </button>
           ))}

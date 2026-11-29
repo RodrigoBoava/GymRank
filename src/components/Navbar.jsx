@@ -1,5 +1,5 @@
 import { Link, NavLink } from "react-router-dom";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { LogOut } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import icone from "../assets/gymrank-icone.webp";

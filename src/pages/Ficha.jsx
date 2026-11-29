@@ -1,5 +1,5 @@
 import { Navigate, useSearchParams } from "react-router-dom";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { CalendarCheck, ClipboardList, PenLine, TrendingUp, UserRound } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import { useFichas } from "../hooks/useFichas";

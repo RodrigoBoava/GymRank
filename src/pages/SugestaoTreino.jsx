@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m as motion } from "framer-motion";
 import {
   AlertTriangle, CalendarDays, Clock, Dumbbell, HeartPulse, Info, Loader2, RefreshCw, Repeat, Sparkles, Target, X,
 } from "lucide-react";
@@ -60,7 +60,7 @@ function Chips({ titulo, opcoes, valor, onChange }) {
           <button
             key={o.id} type="button" aria-pressed={valor === o.id} onClick={() => onChange(o.id)}
             className={`min-h-10 rounded-xl border px-3 text-sm font-bold transition ${
-              valor === o.id ? "border-brand-500 bg-brand-500 text-white" : "border-white/10 bg-ink-900 text-zinc-300 hover:border-white/25"
+              valor === o.id ? "border-brand-500 bg-brand-500 text-ink-950" : "border-white/10 bg-ink-900 text-zinc-300 hover:border-white/25"
             }`}
           >
             {o.nome}

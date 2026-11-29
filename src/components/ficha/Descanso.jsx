@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m as motion } from "framer-motion";
 import { BellRing, Minus, Plus, Timer, X } from "lucide-react";
 import { DescansoContext, formatarTempo } from "../../lib/descanso.js";
 

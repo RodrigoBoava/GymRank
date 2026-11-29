@@ -1,7 +1,7 @@
 import { useCallback, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { ArrowDown, ArrowUp, Check, ChevronDown, ClipboardList, Loader2, Pencil, Play, Plus, Repeat, Sparkles, StickyNote, Trash2 } from "lucide-react";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { DIAS } from "../../data/exercicios";
 import SeletorExercicios from "../SeletorExercicios";
 import BotaoComoFazer from "../BotaoComoFazer";
@@ -315,7 +315,7 @@ export default function AbaTreinos({ f, irParaRegistrar }) {
                   const ativo = form.dias.includes(d.id);
                   return (
                     <button type="button" key={d.id} aria-pressed={ativo} onClick={() => alternarDia(d.id)}
-                      className={`min-h-11 min-w-14 rounded-xl border px-3 text-sm font-bold transition ${ativo ? "border-brand-500 bg-brand-500 text-white" : "border-white/10 bg-ink-900 text-zinc-300"}`}>
+                      className={`min-h-11 min-w-14 rounded-xl border px-3 text-sm font-bold transition ${ativo ? "border-brand-500 bg-brand-500 text-ink-950" : "border-white/10 bg-ink-900 text-zinc-300"}`}>
                       {d.curto}
                     </button>
                   );

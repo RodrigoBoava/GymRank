@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { ArrowDown, ArrowUp, Check, Dumbbell, Layers, Loader2, Minus, Share2, Shield, Trophy, Weight } from "lucide-react";
 import Folha from "../Folha";
 import { useToast } from "../Toast";

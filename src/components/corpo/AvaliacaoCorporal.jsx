@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m as motion } from "framer-motion";
 import { Activity, Calculator, LineChart as IconeGrafico, Ruler, Target } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
 import { useToast } from "../Toast";
@@ -82,7 +82,7 @@ export default function AvaliacaoCorporal({ pesos, onPesoSalvo }) {
       <div role="tablist" aria-label="Seções da avaliação corporal" className="mt-3 flex gap-1.5 overflow-x-auto px-4 pb-1 [scrollbar-width:none]">
         {ABAS.map(({ id, nome, icone: Icone }) => (
           <button key={id} role="tab" aria-selected={aba === id} onClick={() => setAba(id)}
-            className={`flex min-h-10 shrink-0 items-center gap-1.5 rounded-full border px-3.5 text-xs font-bold transition ${aba === id ? "border-brand-500 bg-brand-500 text-white" : "border-white/10 text-zinc-300 hover:bg-white/5"}`}>
+            className={`flex min-h-10 shrink-0 items-center gap-1.5 rounded-full border px-3.5 text-xs font-bold transition ${aba === id ? "border-brand-500 bg-brand-500 text-ink-950" : "border-white/10 text-zinc-300 hover:bg-white/5"}`}>
             <Icone className="size-4" /> {nome}
           </button>
         ))}

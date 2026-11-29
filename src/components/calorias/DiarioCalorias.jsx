@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { Camera, ChevronLeft, ChevronRight, Info, Loader2, PenLine, Plus, Sparkles, Trash2, X } from "lucide-react";
 import Folha from "../Folha";
 import { useAuth } from "../../context/AuthContext";
@@ -210,7 +210,7 @@ function NovaRefeicao({ aberta, modoInicial, data, onFechar, onSalva }) {
             <div className="flex flex-wrap gap-1.5">
               {MOMENTOS.map((m) => (
                 <button key={m.id} onClick={() => setMomento(m.id)} aria-pressed={momento === m.id}
-                  className={`min-h-9 rounded-full border px-3 text-xs font-bold ${momento === m.id ? "border-brand-500 bg-brand-500 text-white" : "border-white/10 text-zinc-300"}`}>
+                  className={`min-h-9 rounded-full border px-3 text-xs font-bold ${momento === m.id ? "border-brand-500 bg-brand-500 text-ink-950" : "border-white/10 text-zinc-300"}`}>
                   {m.emoji} {m.nome}
                 </button>
               ))}

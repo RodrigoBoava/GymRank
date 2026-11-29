@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { Flag, Trophy } from "lucide-react";
 import Folha from "./Folha";
 import { formatarKg } from "../lib/cargas.js";

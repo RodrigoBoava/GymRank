@@ -1,5 +1,5 @@
 import { Suspense, lazy, useCallback, useEffect, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m as motion } from "framer-motion";
 import {
   BellRing, CalendarCheck, Check, Clock, Droplet, Droplets, GlassWater, Info, Loader2, Pencil, Plus, RefreshCw, Sparkles, TrendingUp, X,
 } from "lucide-react";

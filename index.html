@@ -14,14 +14,30 @@
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#07080b" />
+    <!-- Fontes do próprio site, baixadas em paralelo para o texto não "pular" quando elas chegam -->
+    <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin />
     <meta name="description" content="GymRank: monte seu treino, acompanhe sua evolução e suba no ranking." />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
     <title>GymRank | Treine, compare e suba no ranking</title>
+    <link rel="canonical" href="https://gym-rank-one.vercel.app/" />
+
+    <!-- Pré-visualização ao compartilhar (WhatsApp, Instagram, Facebook, X) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="GymRank" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:url" content="https://gym-rank-one.vercel.app/" />
+    <meta property="og:title" content="GymRank | Seu treino. Seu ranking." />
+    <meta property="og:description" content="Ficha inteligente, sugestão de carga, calorias por foto com IA e ranking com amigos. Grátis." />
+    <meta property="og:image" content="https://gym-rank-one.vercel.app/og-image.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Logo do GymRank com o texto: Seu treino. Seu ranking." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="GymRank | Seu treino. Seu ranking." />
+    <meta name="twitter:description" content="Ficha inteligente, sugestão de carga, calorias por foto com IA e ranking com amigos." />
+    <meta name="twitter:image" content="https://gym-rank-one.vercel.app/og-image.jpg" />
   </head>
   <body>
     <div id="root"></div>

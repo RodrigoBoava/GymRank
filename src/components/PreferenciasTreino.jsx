@@ -19,7 +19,7 @@ function Grupo({ titulo, opcoes, valor, onChange, colunas = "grid-cols-2" }) {
           <button
             key={String(o.valor)} type="button" aria-pressed={valor === o.valor} onClick={() => onChange(o.valor)}
             className={`min-h-11 rounded-xl border px-3 py-2 text-left text-sm font-semibold leading-tight transition ${
-              valor === o.valor ? "border-brand-500 bg-brand-500 text-white" : "border-white/10 bg-ink-900 text-zinc-300 hover:border-zinc-600"
+              valor === o.valor ? "border-brand-500 bg-brand-500 text-ink-950" : "border-white/10 bg-ink-900 text-zinc-300 hover:border-zinc-600"
             }`}
           >
             {o.titulo}

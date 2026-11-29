@@ -1,5 +1,5 @@
 import { useId } from "react";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 
 // Círculo que "enche" de água conforme o progresso, com ondas animadas na superfície.
 // pct: 0 a 100. atingida: muda o tom para verde.

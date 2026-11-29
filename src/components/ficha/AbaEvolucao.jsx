@@ -100,7 +100,7 @@ export default function AbaEvolucao() {
         <div className="mt-3 flex gap-2">
           {lados.map((l) => (
             <button key={l} onClick={() => setLado(l)} aria-pressed={l === lado}
-              className={`min-h-10 rounded-xl border px-4 text-sm font-bold capitalize ${l === lado ? "border-brand-500 bg-brand-500 text-white" : "border-white/10 bg-ink-900 text-zinc-300"}`}>
+              className={`min-h-10 rounded-xl border px-4 text-sm font-bold capitalize ${l === lado ? "border-brand-500 bg-brand-500 text-ink-950" : "border-white/10 bg-ink-900 text-zinc-300"}`}>
               {l === "ambos" ? "Ambos" : l}
             </button>
           ))}
@@ -129,7 +129,7 @@ export default function AbaEvolucao() {
             <div className="mb-3 flex flex-wrap gap-2">
               {METRICAS.map((x) => (
                 <button key={x.id} onClick={() => setMetrica(x.id)} aria-pressed={x.id === metrica}
-                  className={`min-h-9 rounded-full border px-4 text-xs font-bold ${x.id === metrica ? "border-brand-500 bg-brand-500 text-white" : "border-white/10 text-zinc-300"}`}>
+                  className={`min-h-9 rounded-full border px-4 text-xs font-bold ${x.id === metrica ? "border-brand-500 bg-brand-500 text-ink-950" : "border-white/10 text-zinc-300"}`}>
                   {x.nome}
                 </button>
               ))}

@@ -46,7 +46,7 @@ export default function ResumoSemanal({ registros, recordes, eventos, frequencia
         <div role="tablist" className="flex rounded-full bg-white/5 p-1 text-xs font-bold">
           {[["atual", "Esta"], ["anterior", "Passada"]].map(([id, nome]) => (
             <button key={id} role="tab" aria-selected={qual === id} onClick={() => setQual(id)}
-              className={`min-h-8 rounded-full px-3 ${qual === id ? "bg-brand-500 text-white" : "text-zinc-400"}`}>
+              className={`min-h-8 rounded-full px-3 ${qual === id ? "bg-brand-500 text-ink-950" : "text-zinc-400"}`}>
               {nome}
             </button>
           ))}

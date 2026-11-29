@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Check, ChevronRight, ClipboardList, Flag } from "lucide-react";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import Folha from "../Folha";
 import RegistroSeries from "./RegistroSeries";
 import CelebracaoRecorde from "../CelebracaoRecorde";
@@ -8,6 +8,7 @@ import ResumoTreino from "./ResumoTreino";
 import { useToast } from "../Toast";
 import { supabase } from "../../lib/supabase.js";
 import { diaDaSemanaId, formatarData, hojeISO } from "../../lib/datas.js";
+import { pontuaNaData } from "../../lib/ranking.js";
 import { formatarKg } from "../../lib/cargas.js";
 import { sugerirCarga } from "../../lib/progressao.js";
 
@@ -125,7 +126,7 @@ export default function AbaRegistrar({ f, fichaInicialId, irParaTreinos, titulo 
           <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0">
             {f.fichas.map((x) => (
               <button key={x.id} onClick={() => setEscolhida(x.id)} aria-pressed={x.id === fichaId}
-                className={`shrink-0 rounded-xl border px-4 py-2 text-sm font-bold ${x.id === fichaId ? "border-brand-500 bg-brand-500 text-white" : "border-white/10 bg-ink-900 text-zinc-300"}`}>
+                className={`shrink-0 rounded-xl border px-4 py-2 text-sm font-bold ${x.id === fichaId ? "border-brand-500 bg-brand-500 text-ink-950" : "border-white/10 bg-ink-900 text-zinc-300"}`}>
                 {x.nome}
               </button>
             ))}
@@ -137,6 +138,11 @@ export default function AbaRegistrar({ f, fichaInicialId, irParaTreinos, titulo 
             className="min-h-11 rounded-xl border border-white/10 bg-ink-900 px-3 text-base text-white outline-none focus:border-brand-500" />
         </label>
       </div>
+      {!pontuaNaData(data, hojeISO()) && (
+        <p className="mt-3 rounded-xl border border-azul-400/25 bg-azul-500/10 px-3 py-2 text-xs text-zinc-300">
+          Registros com mais de 2 dias ficam no seu histórico e na evolução, mas não contam pontos no ranking.
+        </p>
+      )}
 
       {itens.length === 0 ? (
         <p className="cartao mt-6 p-6 text-center text-sm text-zinc-400">

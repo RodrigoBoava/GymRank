@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m as motion } from "framer-motion";
 import {
   ChevronDown, Copy, Crown, Droplet, Dumbbell, Flame, Loader2, LogOut, Medal, Plus, Share2, Shield, Star, Trophy, UserPlus, Users,
 } from "lucide-react";
@@ -35,7 +35,7 @@ function Chips({ opcoes, valor, onChange, rotulo }) {
         <button
           key={String(o.id)} onClick={() => onChange(o.id)} aria-pressed={valor === o.id}
           className={`min-h-10 shrink-0 rounded-full border px-4 text-sm font-bold transition ${
-            valor === o.id ? "border-brand-500 bg-brand-500 text-white" : "border-white/10 text-zinc-300 hover:border-white/25"
+            valor === o.id ? "border-brand-500 bg-brand-500 text-ink-950" : "border-white/10 text-zinc-300 hover:border-white/25"
           }`}
         >
           {o.nome}
@@ -154,7 +154,7 @@ function FolhaGrupos({ aberta, onFechar, onPronto }) {
       <div className="grid grid-cols-2 gap-2 rounded-xl bg-white/5 p-1">
         {[["entrar", "Entrar com código"], ["criar", "Criar grupo"]].map(([id, t]) => (
           <button key={id} onClick={() => { setModo(id); setErro(""); }} aria-pressed={modo === id}
-            className={`min-h-10 rounded-lg text-sm font-bold ${modo === id ? "bg-brand-500 text-white" : "text-zinc-300"}`}>{t}</button>
+            className={`min-h-10 rounded-lg text-sm font-bold ${modo === id ? "bg-brand-500 text-ink-950" : "text-zinc-300"}`}>{t}</button>
         ))}
       </div>
       <form onSubmit={enviar} className="mt-4 space-y-3">
@@ -349,6 +349,9 @@ function Conteudo() {
             </li>
           ))}
         </ul>
+        <p className="mt-3 text-xs text-zinc-500">
+          Treinos, água e recordes contam pontos quando registrados em até 2 dias. Registros mais antigos ficam no seu histórico, mas não pontuam.
+        </p>
         <p className="mt-4 text-sm font-bold">Ligas (pela pontuação total)</p>
         <div className="mt-2 flex flex-wrap gap-1.5">
           {LIGAS.map((l) => (

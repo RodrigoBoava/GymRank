@@ -40,6 +40,13 @@ export const REGRAS = [
   { tipo: "conquista", pontos: null, texto: "Conquistas: bônus de 10 a 100 pontos, uma vez cada" },
 ];
 
+// Treinos, água e recordes só pontuam se registrados em até 2 dias (mesma regra do banco, em gr_eventos)
+export const PRAZO_PONTOS_DIAS = 2;
+export const pontuaNaData = (data, hoje) => {
+  const dias = Math.round((Date.parse(`${hoje}T12:00:00`) - Date.parse(`${data}T12:00:00`)) / 86400000);
+  return dias >= -1 && dias <= PRAZO_PONTOS_DIAS;
+};
+
 export const NOME_EVENTO = {
   treino: "Treino registrado", agua: "Meta de água", recorde: "Recorde pessoal",
   semana_treino: "Meta de treinos da semana", semana_agua: "Semana hidratada",

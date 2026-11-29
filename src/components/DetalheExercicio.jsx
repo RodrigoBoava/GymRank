@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { Check, Dumbbell, Info, Wind, X } from "lucide-react";
 import { DESCRICOES } from "../data/descricoes";
 
@@ -91,7 +91,7 @@ export default function DetalheExercicio({ exercicio, onFechar }) {
                 <ol className="space-y-3">
                   {d.execucao.map((passo, i) => (
                     <li key={passo} className="flex gap-3">
-                      <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-brand-500 text-xs font-bold text-white">
+                      <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-brand-500 text-xs font-bold text-ink-950">
                         {i + 1}
                       </span>
                       <span>{passo}</span>

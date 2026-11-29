@@ -1,0 +1,12 @@
+# GymRank: páginas públicas podem ser indexadas; áreas da conta, não
+User-agent: *
+Allow: /
+Disallow: /painel
+Disallow: /treino
+Disallow: /ficha
+Disallow: /perfil
+Disallow: /sugestao-treino
+Disallow: /boas-vindas
+Disallow: /nova-senha
+
+Sitemap: https://gym-rank-one.vercel.app/sitemap.xml

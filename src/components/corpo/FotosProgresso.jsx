@@ -15,7 +15,7 @@ function Chips({ opcoes, valor, onChange, rotulo }) {
     <div role="group" aria-label={rotulo} className="flex flex-wrap gap-1.5">
       {opcoes.map((o) => (
         <button key={o.id} type="button" onClick={() => onChange(o.id)} aria-pressed={valor === o.id}
-          className={`min-h-9 rounded-full border px-3 text-xs font-bold ${valor === o.id ? "border-brand-500 bg-brand-500 text-white" : "border-white/10 text-zinc-300"}`}>
+          className={`min-h-9 rounded-full border px-3 text-xs font-bold ${valor === o.id ? "border-brand-500 bg-brand-500 text-ink-950" : "border-white/10 text-zinc-300"}`}>
           {o.nome}
         </button>
       ))}

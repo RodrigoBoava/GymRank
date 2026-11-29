@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { AlertTriangle, Calculator, CheckCircle2, Info, Target } from "lucide-react";
 import { formatarData } from "../../lib/datas.js";
 import { METODOS, metasPadrao, resultadosDisponiveis, simularMeta, fmt } from "../../lib/composicaoCorporal.js";

@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { Link, Navigate, useNavigate } from "react-router-dom";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m as motion } from "framer-motion";
 import { Activity, CalendarDays, ChevronLeft, ClipboardList, Flame, Loader2, Ruler, Scale, Sparkles, Target } from "lucide-react";
 import { supabase } from "../lib/supabase";
 import { useAuth } from "../context/AuthContext";
@@ -287,7 +287,7 @@ function Questionario({ user, perfil, recarregarPerfil }) {
                           onClick={() => definir("sexo", valor)}
                           className={`min-h-12 flex-1 rounded-xl border px-3 text-sm font-semibold transition ${
                             r.sexo === valor
-                              ? "border-brand-500 bg-brand-500 text-white"
+                              ? "border-brand-500 bg-brand-500 text-ink-950"
                               : "border-white/10 bg-ink-900 text-zinc-300 hover:border-white/25"
                           }`}
                         >

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 
 const DURACAO = 2.4;
 const tempo = { duration: DURACAO, ease: "easeInOut", repeat: Infinity, times: [0, 0.45, 0.6, 1] };

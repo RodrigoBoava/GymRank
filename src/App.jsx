@@ -1,6 +1,6 @@
 import { Suspense, lazy, useEffect } from "react";
 import { Routes, Route, useLocation, useNavigate } from "react-router-dom";
-import { AnimatePresence, MotionConfig, motion } from "framer-motion";
+import { AnimatePresence, MotionConfig, m as motion } from "framer-motion";
 import Navbar from "./components/Navbar";
 import BottomNav from "./components/BottomNav";
 import Rodape from "./components/Rodape";
@@ -27,7 +27,8 @@ const NaoEncontrada = lazy(() => import("./pages/NaoEncontrada"));
 
 function CarregandoPagina() {
   return (
-    <div className="grid min-h-[50vh] place-items-center" role="status">
+    // Ocupa a altura da tela: o rodapé não aparece no meio e depois "pula" para baixo
+    <div className="grid min-h-[100svh] place-items-center" role="status">
       <Loader2 className="size-8 animate-spin text-brand-500" />
       <span className="sr-only">Carregando</span>
     </div>

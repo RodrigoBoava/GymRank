@@ -235,7 +235,7 @@ export default function RegistroSeries({ item, data, onSalvo }) {
         <div role="tablist" className="grid grid-cols-2 gap-2">
           {LADOS.map((l) => (
             <button key={l.id} role="tab" aria-selected={ladoAtivo === l.id} onClick={() => setLadoAtivo(l.id)}
-              className={`min-h-11 rounded-xl border text-sm font-bold ${ladoAtivo === l.id ? "border-brand-500 bg-brand-500 text-white" : "border-white/10 bg-ink-900 text-zinc-300"}`}>
+              className={`min-h-11 rounded-xl border text-sm font-bold ${ladoAtivo === l.id ? "border-brand-500 bg-brand-500 text-ink-950" : "border-white/10 bg-ink-900 text-zinc-300"}`}>
               {l.nome}
             </button>
           ))}

@@ -1,5 +1,5 @@
 import { Link, useLocation } from "react-router-dom";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import {
   ArrowRight, Calculator, Camera, Check, Droplet, Dumbbell, Layers,
   ShieldCheck, Smartphone, Sparkles, Timer, TrendingUp, Trophy, UserPlus,
@@ -160,7 +160,7 @@ export default function Home() {
               className="cartao group p-6 transition hover:-translate-y-1 hover:border-brand-500/40"
             >
               <div className="flex items-start justify-between">
-                <span className="flex size-12 items-center justify-center rounded-xl bg-brand-500/10 text-brand-400 transition group-hover:bg-brand-500 group-hover:text-white">
+                <span className="flex size-12 items-center justify-center rounded-xl bg-brand-500/10 text-brand-400 transition group-hover:bg-brand-500 group-hover:text-ink-950">
                   <Icone className="size-6" />
                 </span>
                 <Selo status="Disponível" />
@@ -215,7 +215,7 @@ export default function Home() {
         <div className="mt-12 grid gap-8 md:grid-cols-3">
           {passos.map(({ icone: Icone, titulo, texto }, i) => (
             <motion.div key={titulo} {...aparecer} transition={{ duration: 0.5, delay: i * 0.12 }} className="text-center">
-              <div className="relative mx-auto flex size-16 items-center justify-center rounded-2xl bg-brand-500 text-white shadow-lg shadow-brand-500/30">
+              <div className="relative mx-auto flex size-16 items-center justify-center rounded-2xl bg-brand-500 text-ink-950 shadow-lg shadow-brand-500/30">
                 <Icone className="size-7" />
                 <span className="absolute -right-2 -top-2 flex size-7 items-center justify-center rounded-full bg-ink-950 text-sm font-bold text-azul-300 ring-2 ring-azul-400">
                   {i + 1}

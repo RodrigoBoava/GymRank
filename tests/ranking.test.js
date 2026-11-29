@@ -60,3 +60,12 @@ test("ids das conquistas batem com o banco e código de convite é normalizado",
   for (const c of CONQUISTAS) assert.ok(sql.includes(`'${c.id}'`) || sql.includes(`conquista:${c.id}`), c.id);
   assert.equal(normalizarCodigo(" 2fq-3gb x"), "2FQ3GB");
 });
+import { pontuaNaData } from "../src/lib/ranking.js";
+test("prazo de pontos: até 2 dias para trás e 1 para frente (igual ao banco)", () => {
+  assert.equal(pontuaNaData("2026-11-29", "2026-11-29"), true);
+  assert.equal(pontuaNaData("2026-11-27", "2026-11-29"), true);
+  assert.equal(pontuaNaData("2026-11-26", "2026-11-29"), false);
+  assert.equal(pontuaNaData("2026-11-30", "2026-11-29"), true);
+  assert.equal(pontuaNaData("2026-12-01", "2026-11-29"), false);
+  assert.equal(pontuaNaData("2026-03-01", "2026-03-03"), true); // virada de mês
+});
