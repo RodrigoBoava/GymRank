@@ -1,12 +1,13 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { m as motion } from "framer-motion";
-import { Camera, ChevronLeft, ChevronRight, Info, Loader2, PenLine, Plus, Sparkles, Trash2, X } from "lucide-react";
+import { Camera, ChevronLeft, ChevronRight, Dumbbell, Info, Loader2, PenLine, Plus, Sparkles, Trash2, X } from "lucide-react";
 import Folha from "../Folha";
 import { useAuth } from "../../context/AuthContext";
 import { useToast } from "../Toast";
 import { supabase } from "../../lib/supabase.js";
 import { addDias, formatarDataLonga, hojeISO } from "../../lib/datas.js";
 import { comprimirImagem } from "../../lib/corpo.js";
+import { gastoDoTreino } from "../../lib/gastoTreino.js";
 import {
   MOMENTOS, ajustarGramas, linhaDaRefeicao, mensagemErroIA, momentoPelaHora, resumoDoDia, somarItens,
 } from "../../lib/refeicoes.js";
@@ -255,6 +256,28 @@ export default function DiarioCalorias({ meta, peso }) {
     return () => { ativo = false; };
   }, [data, avisar]);
 
+  // Treino registrado no dia: séries do dia + histórico desses exercícios (para a carga relativa)
+  const [treino, setTreino] = useState({ data: null, doDia: [], anteriores: [] });
+  useEffect(() => {
+    if (!peso) return;
+    let ativo = true;
+    const campos = "exercicio,data,grupo,tipo_carga,repeticoes,carga_total_kg,duracao_min,criado_em";
+    supabase.from("registros_carga").select(campos).eq("data", data).limit(500).then(({ data: doDia, error }) => {
+      if (!ativo || error) return;
+      const nomes = [...new Set((doDia ?? []).map((l) => l.exercicio))];
+      if (!nomes.length) return setTreino({ data, doDia: [], anteriores: [] });
+      supabase.from("registros_carga").select(campos).in("exercicio", nomes).lt("data", data).gte("data", addDias(data, -90))
+        .limit(2000).then(({ data: anteriores }) => {
+          if (ativo) setTreino({ data, doDia: doDia ?? [], anteriores: anteriores ?? [] });
+        });
+    });
+    return () => { ativo = false; };
+  }, [data, peso]);
+  const gastoTreino = useMemo(
+    () => (treino.data === data ? gastoDoTreino(treino.doDia, { peso, historico: treino.anteriores }) : null),
+    [treino, data, peso]
+  );
+
   const r = useMemo(() => resumoDoDia(refeicoes ?? [], meta, peso), [refeicoes, meta, peso]);
   const fechar = useCallback(() => setNova(null), []);
 
@@ -297,6 +320,27 @@ export default function DiarioCalorias({ meta, peso }) {
         {r.meta && (
           <div className="mt-2 h-3 overflow-hidden rounded-full bg-white/10">
             <motion.div className={`h-full rounded-full ${passou ? "bg-brand-500" : "bg-ok-500"}`} animate={{ width: `${Math.min(100, r.progresso * 100)}%` }} />
+          </div>
+        )}
+        {gastoTreino?.total > 0 && (
+          <div className="mt-4 rounded-xl bg-white/5 p-3">
+            <div className="grid grid-cols-3 gap-2 text-center">
+              <div>
+                <p className="text-[11px] text-zinc-400">Comeu</p>
+                <p className="font-display text-xl font-extrabold">{r.kcal}</p>
+              </div>
+              <div>
+                <p className="flex items-center justify-center gap-1 text-[11px] text-zinc-400"><Dumbbell className="size-3" /> Treino</p>
+                <p className="font-display text-xl font-extrabold text-brand-400">−{gastoTreino.total}</p>
+              </div>
+              <div>
+                <p className="text-[11px] text-zinc-400">Saldo</p>
+                <p className="font-display text-xl font-extrabold text-azul-300">{r.kcal - gastoTreino.total}</p>
+              </div>
+            </div>
+            <p className="mt-2 text-[11px] leading-snug text-zinc-500">
+              Calorias ativas do treino registrado ({gastoTreino.minutos} min), estimadas pelas cargas, repetições e tempo. Sua meta diária já considera o seu nível de atividade.
+            </p>
           </div>
         )}
         {r.macros && (

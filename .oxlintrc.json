@@ -8,6 +8,7 @@
     "no-undef": "error"
   },
   "overrides": [
-    { "files": ["tests/**", "*.config.js"], "env": { "node": true } }
+    { "files": ["tests/**", "*.config.js"], "env": { "node": true } },
+    { "files": ["supabase/functions/**"], "globals": { "Deno": "readonly" } }
   ]
 }

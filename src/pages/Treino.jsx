@@ -1,26 +1,21 @@
 import { Link, useNavigate } from "react-router-dom";
-import { CalendarDays, ClipboardList, Dumbbell, Flame, Moon, TrendingUp } from "lucide-react";
-import { useAuth } from "../context/AuthContext";
+import { CalendarDays, ClipboardList, Dumbbell, Moon, TrendingUp } from "lucide-react";
 import { useFichas } from "../hooks/useFichas";
 import ToastProvider from "../components/ToastProvider";
 import { DescansoProvider } from "../components/ficha/Descanso";
 import AbaRegistrar from "../components/ficha/AbaRegistrar";
 import { DIAS } from "../data/exercicios";
 import { diaDaSemanaId, formatarDataLonga, hojeISO } from "../lib/datas";
-import { estimarGastoTreino } from "../lib/calorias";
 
 // "Treino de hoje": abre direto a ficha marcada para o dia da semana, com registro de cargas,
 // cronômetro de descanso e sugestão de carga. As fichas são montadas e editadas na aba Ficha.
 function Conteudo() {
   const navigate = useNavigate();
-  const { perfil } = useAuth();
   const f = useFichas();
   const hoje = hojeISO();
   const diaId = diaDaSemanaId(hoje);
   const nomeDia = DIAS.find((d) => d.id === diaId)?.nome.toLowerCase() ?? "";
   const fichaDoDia = f.fichas.find((x) => x.dias_semana?.includes(diaId));
-  const peso = Number(perfil?.peso_kg);
-  const gasto = fichaDoDia && peso > 0 ? estimarGastoTreino(f.itensDaFicha(fichaDoDia.id), peso) : null;
   const irParaFichas = () => navigate("/ficha?aba=treinos");
 
   return (
@@ -36,11 +31,6 @@ function Conteudo() {
         fichaDoDia ? (
           <div className="mt-4 flex flex-wrap items-center gap-2">
             <span className="rounded-full bg-brand-500/15 px-3 py-1 text-sm font-bold text-brand-400">{fichaDoDia.nome}</span>
-            {gasto && gasto.total > 0 && (
-              <span className="flex items-center gap-1.5 rounded-full bg-white/5 px-3 py-1 text-sm text-zinc-300">
-                <Flame className="size-4 text-brand-400" /> ~{Math.round(gasto.total)} kcal estimadas
-              </span>
-            )}
           </div>
         ) : (
           <div className="cartao mt-4 flex items-start gap-3 p-4">

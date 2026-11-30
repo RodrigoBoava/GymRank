@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { m as motion } from "framer-motion";
-import { ArrowDown, ArrowUp, Check, Dumbbell, Layers, Loader2, Minus, Share2, Shield, Trophy, Weight } from "lucide-react";
+import { ArrowDown, ArrowUp, Check, Dumbbell, Flame, Layers, Loader2, Minus, Share2, Shield, Trophy, Weight } from "lucide-react";
 import Folha from "../Folha";
+import { useAuth } from "../../context/AuthContext";
 import { useToast } from "../Toast";
 import { supabase } from "../../lib/supabase.js";
 import { addDias, formatarData, hojeISO } from "../../lib/datas.js";
@@ -10,6 +11,7 @@ import { formatarKg } from "../../lib/cargas.js";
 import { formatarVolume } from "../../lib/volume.js";
 import { resumoDoTreino, textoCompartilhar } from "../../lib/resumos.js";
 import { ligaDe } from "../../lib/ranking.js";
+import { gastoDoTreino } from "../../lib/gastoTreino.js";
 
 function Numero({ icone: Icone, rotulo, valor, cor }) {
   return (
@@ -37,8 +39,8 @@ function Comparacao({ comparacao }) {
 }
 
 // Busca as séries, recordes e pontos do dia e monta o resumo
-function useResumo({ aberto, itens, data }) {
-  const [estado, setEstado] = useState({ para: null, resumo: null, pontosDia: 0, pontosTotal: 0 });
+function useResumo({ aberto, itens, data, peso }) {
+  const [estado, setEstado] = useState({ para: null, resumo: null, gasto: null, pontosDia: 0, pontosTotal: 0 });
   const chave = itens.map((i) => i.exercicio).join("|");
   // O resumo carregado vale para esta ficha e esta data; se mudar, mostra "carregando" até chegar o novo
   const para = aberto && chave ? `${data}#${chave}` : null;
@@ -49,7 +51,7 @@ function useResumo({ aberto, itens, data }) {
     const nomes = chave.split("|");
     Promise.all([
       supabase.from("registros_carga")
-        .select("exercicio,data,grupo,repeticoes,carga_total_kg,duracao_min,tipo_carga")
+        .select("exercicio,data,grupo,repeticoes,carga_total_kg,duracao_min,tipo_carga,criado_em")
         .in("exercicio", nomes).lte("data", data).gte("data", addDias(data, -90))
         .order("data", { ascending: false }).limit(2000),
       supabase.from("recordes").select("exercicio,tipo").eq("data", data).in("exercicio", nomes),
@@ -57,27 +59,31 @@ function useResumo({ aberto, itens, data }) {
     ]).then(([regs, recs, evs]) => {
       if (!ativo) return;
       const eventos = evs.data ?? [];
+      const historico = regs.data ?? [];
       setEstado({
         para,
         erro: Boolean(regs.error),
-        resumo: resumoDoTreino({ itens: nomes.map((exercicio) => ({ exercicio })), historico: regs.data ?? [], recordes: recs.data ?? [], data }),
+        resumo: resumoDoTreino({ itens: nomes.map((exercicio) => ({ exercicio })), historico, recordes: recs.data ?? [], data }),
+        gasto: gastoDoTreino(historico.filter((r) => r.data === data), { peso, historico: historico.filter((r) => r.data < data) }),
         pontosDia: eventos.filter((e) => e.data === data).reduce((s, e) => s + e.pontos, 0),
         pontosTotal: eventos.reduce((s, e) => s + e.pontos, 0),
       });
     });
     return () => { ativo = false; };
-  }, [para, chave, data]);
+  }, [para, chave, data, peso]);
 
   return { ...estado, carregando: estado.para !== para };
 }
 
 export default function ResumoTreino({ aberto, onFechar, ficha, itens, data }) {
   const { avisar } = useToast();
-  const { carregando, erro, resumo, pontosDia, pontosTotal } = useResumo({ aberto, itens, data });
+  const { perfil } = useAuth();
+  const peso = Number(perfil?.peso_kg) || 0;
+  const { carregando, erro, resumo, gasto, pontosDia, pontosTotal } = useResumo({ aberto, itens, data, peso });
   const { liga, proxima, progresso, faltam } = ligaDe(pontosTotal);
 
   async function compartilhar() {
-    const texto = textoCompartilhar(resumo, ficha?.nome ?? "Treino", pontosDia);
+    const texto = textoCompartilhar(resumo, ficha?.nome ?? "Treino", pontosDia, gasto?.total);
     try {
       if (navigator.share) await navigator.share({ text: texto });
       else {
@@ -121,6 +127,24 @@ export default function ResumoTreino({ aberto, onFechar, ficha, itens, data }) {
           </div>
           {resumo.cardioMin > 0 && <p className="text-center text-sm text-zinc-400">+ {resumo.cardioMin} min de cardio</p>}
 
+          {gasto?.total > 0 ? (
+            <div className="flex items-center gap-3 rounded-xl border border-brand-500/25 bg-brand-500/10 p-3">
+              <Flame className="size-6 shrink-0 text-brand-400" />
+              <div className="min-w-0 flex-1">
+                <p className="font-display text-2xl font-extrabold leading-none text-white">
+                  ~{gasto.total} kcal <span className="text-sm font-semibold text-zinc-400">em ~{gasto.minutos} min</span>
+                </p>
+                <p className="mt-1 text-[11px] leading-snug text-zinc-400">
+                  Calorias ativas estimadas pelas suas cargas, repetições, tipo de exercício e tempo entre os registros. Margem de erro de 15% a 25%.
+                </p>
+              </div>
+            </div>
+          ) : !peso && (
+            <p className="text-xs text-zinc-500">
+              <Link to="/perfil" onClick={onFechar} className="font-semibold text-brand-400 hover:underline">Informe seu peso</Link> para ver as calorias gastas no treino.
+            </p>
+          )}
+
           <Comparacao comparacao={resumo.comparacao} />
 
           <ul className="divide-y divide-white/5 rounded-xl border border-white/10">
@@ -133,6 +157,7 @@ export default function ResumoTreino({ aberto, onFechar, ficha, itens, data }) {
                 {e.recorde && <Trophy className="size-4 shrink-0 text-brand-400" aria-label="Recorde pessoal" />}
                 <span className="shrink-0 text-xs text-zinc-400">
                   {!e.feito ? "não feito" : e.cardioMin ? `${e.cardioMin} min` : `${e.series} × · até ${formatarKg(e.maiorCarga)}`}
+                  {e.feito && gasto?.porExercicio[e.exercicio]?.kcal > 0 && <span className="text-brand-400"> · ~{gasto.porExercicio[e.exercicio].kcal} kcal</span>}
                 </span>
               </li>
             ))}

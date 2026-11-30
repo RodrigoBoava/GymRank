@@ -1,4 +1,4 @@
-import { normalizar } from "../data/exercicios";
+import { normalizar } from "../data/exercicios.js";
 
 export const NIVEIS = [
   { id: "sedentario", nome: "Sedentário", desc: "pouco ou nenhum exercício", fator: 1.2 },
@@ -62,23 +62,9 @@ const MET_CARDIO = [
 ];
 
 export const MET_FORCA = 5; // musculação intensidade moderada/alta
-const MIN_POR_SERIE = 3; // tempo médio de uma série, contando o descanso
 
 export function metDoCardio(nome) {
   const n = normalizar(nome);
   const achado = MET_CARDIO.find(([chave]) => n.includes(normalizar(chave)));
   return achado ? achado[1] : 6;
-}
-
-export function estimarGastoTreino(itens, pesoKg) {
-  let cardio = 0;
-  let forca = 0;
-  for (const item of itens) {
-    if (item.grupo === "cardio") {
-      cardio += kcalPorMET(metDoCardio(item.exercicio), pesoKg, item.duracao_min ?? 0);
-    } else {
-      forca += kcalPorMET(MET_FORCA, pesoKg, (item.series ?? 0) * MIN_POR_SERIE);
-    }
-  }
-  return { cardio, forca, total: cardio + forca };
 }

@@ -75,13 +75,14 @@ export function resumoDoTreino({ itens, historico, recordes = [], data }) {
 }
 
 // Texto para compartilhar (WhatsApp, Instagram etc.)
-export function textoCompartilhar(resumo, nomeFicha, pontos) {
+export function textoCompartilhar(resumo, nomeFicha, pontos, kcal = 0) {
   const partes = [`💪 ${nomeFicha} concluído no GymRank!`];
   const n = [`${resumo.feitos} exercícios`];
   if (resumo.series) n.push(`${resumo.series} séries`);
   if (resumo.volume) n.push(`${formatarVolume(resumo.volume)} levantados`);
   if (resumo.cardioMin) n.push(`${resumo.cardioMin} min de cardio`);
   partes.push(n.join(" · "));
+  if (kcal > 0) partes.push(`🔥 ~${kcal} kcal gastas`);
   if (resumo.recordes) partes.push(`🏆 ${resumo.recordes} ${resumo.recordes === 1 ? "recorde pessoal" : "recordes pessoais"}`);
   if (pontos > 0) partes.push(`+${pontos} pontos no ranking`);
   return partes.join("\n");

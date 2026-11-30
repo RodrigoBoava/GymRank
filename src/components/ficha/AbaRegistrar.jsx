@@ -1,18 +1,20 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { Check, ChevronRight, ClipboardList, Flag } from "lucide-react";
+import { Check, ChevronRight, ClipboardList, Flag, Flame } from "lucide-react";
 import { m as motion } from "framer-motion";
 import Folha from "../Folha";
 import RegistroSeries from "./RegistroSeries";
 import CelebracaoRecorde from "../CelebracaoRecorde";
 import ResumoTreino from "./ResumoTreino";
 import { useToast } from "../Toast";
+import { useAuth } from "../../context/AuthContext";
 import { supabase } from "../../lib/supabase.js";
 import { diaDaSemanaId, formatarData, hojeISO } from "../../lib/datas.js";
 import { pontuaNaData } from "../../lib/ranking.js";
 import { formatarKg } from "../../lib/cargas.js";
 import { sugerirCarga } from "../../lib/progressao.js";
+import { gastoDoTreino, preverGastoDaFicha } from "../../lib/gastoTreino.js";
 
-const SEM_RESUMO = {};
+const SEM_RESUMO = { porExercicio: {}, doDia: [], anteriores: [] };
 
 function textoUltima(linhas) {
   const ordenadas = [...linhas].sort((a, b) => a.serie_num - b.serie_num);
@@ -40,9 +42,11 @@ function chipSugestao(item, linhas) {
 
 export default function AbaRegistrar({ f, fichaInicialId, irParaTreinos, titulo = "Registrar treino" }) {
   const { avisar } = useToast();
+  const { perfil } = useAuth();
+  const peso = Number(perfil?.peso_kg) || 0;
   const [data, setData] = useState(hojeISO());
   const [escolhida, setEscolhida] = useState(fichaInicialId ?? null);
-  const [resumoCarregado, setResumo] = useState({});
+  const [resumoCarregado, setResumo] = useState(SEM_RESUMO);
   const [versao, setVersao] = useState(0);
   const [aberto, setAberto] = useState(null);
   const [celebrar, setCelebrar] = useState(null);
@@ -65,14 +69,17 @@ export default function AbaRegistrar({ f, fichaInicialId, irParaTreinos, titulo 
     let ativo = true;
     supabase
       .from("registros_carga")
-      .select("exercicio,data,lado,serie_num,repeticoes,carga_total_kg,duracao_min")
+      .select("exercicio,data,grupo,tipo_carga,lado,serie_num,repeticoes,carga_total_kg,duracao_min,criado_em")
       .in("exercicio", chaveNomes.split("|"))
       .order("data", { ascending: false })
       .limit(800)
       .then(({ data: linhas, error }) => {
         if (!ativo || error) return;
         const r = {};
+        const doDia = [];
+        const anteriores = [];
         for (const l of linhas ?? []) {
+          (l.data === data ? doDia : l.data < data ? anteriores : []).push(l);
           const e = (r[l.exercicio] ??= { feito: false, ultima: null, linhasUltima: [] });
           if (l.data === data) e.feito = true;
           else if (l.data < data) {
@@ -80,12 +87,15 @@ export default function AbaRegistrar({ f, fichaInicialId, irParaTreinos, titulo 
             if (e.ultima === l.data) e.linhasUltima.push(l);
           }
         }
-        setResumo(r);
+        setResumo({ porExercicio: r, doDia, anteriores });
       });
     return () => { ativo = false; };
   }, [chaveNomes, data, versao]);
 
-  const feitos = itens.filter((i) => resumo[i.exercicio]?.feito).length;
+  const feitos = itens.filter((i) => resumo.porExercicio[i.exercicio]?.feito).length;
+  // Calorias: o que já foi gasto hoje (cargas e tempo reais) e a previsão da ficha (última sessão de cada exercício)
+  const gasto = useMemo(() => gastoDoTreino(resumo.doDia, { peso, historico: resumo.anteriores }), [resumo, peso]);
+  const previsao = peso > 0 && itens.length ? preverGastoDaFicha(itens, { peso, historico: resumo.anteriores }) : null;
   const fecharFolha = useCallback(() => setAberto(null), []);
   const fecharCelebracao = useCallback(() => setCelebrar(null), []);
   const fecharResumo = useCallback(() => { setResumoAberto(false); setResumoPendente(false); }, []);
@@ -94,8 +104,8 @@ export default function AbaRegistrar({ f, fichaInicialId, irParaTreinos, titulo 
 
   function aoSalvar(eventos, primeiraMarca) {
     const exercicio = aberto.exercicio;
-    const todosFeitos = itens.length > 0 && itens.every((i) => i.exercicio === exercicio || resumo[i.exercicio]?.feito);
-    const jaEstavaFeito = resumo[exercicio]?.feito; // editar um exercício já registrado não reabre o resumo
+    const todosFeitos = itens.length > 0 && itens.every((i) => i.exercicio === exercicio || resumo.porExercicio[i.exercicio]?.feito);
+    const jaEstavaFeito = resumo.porExercicio[exercicio]?.feito; // editar um exercício já registrado não reabre o resumo
     setAberto(null);
     setVersao((v) => v + 1);
     if (todosFeitos && !jaEstavaFeito) setResumoPendente(true);
@@ -159,9 +169,21 @@ export default function AbaRegistrar({ f, fichaInicialId, irParaTreinos, titulo 
             </div>
           </div>
 
+          {(gasto.total > 0 || previsao?.total > 0) && (
+            <p className="mt-3 flex items-center gap-2 text-sm text-zinc-300">
+              <Flame className="size-4 shrink-0 text-brand-400" />
+              {gasto.total > 0 ? (
+                <span><strong className="text-white">~{gasto.total} kcal</strong> gastas até agora{previsao?.total > gasto.total ? <span className="text-zinc-500"> · previsão do treino ~{previsao.total} kcal</span> : null}</span>
+              ) : (
+                <span>Previsão: <strong className="text-white">~{previsao.total} kcal</strong> em ~{previsao.minutos} min<span className="text-zinc-500">{previsao.comHistorico ? " · com base nas suas últimas cargas" : " · pela ficha"}</span></span>
+              )}
+            </p>
+          )}
+
           <ul className="mt-4 space-y-2">
             {itens.map((item) => {
-              const r = resumo[item.exercicio];
+              const r = resumo.porExercicio[item.exercicio];
+              const kcal = r?.feito ? gasto.porExercicio[item.exercicio]?.kcal : 0;
               const chip = r && !r.feito ? chipSugestao(item, r.linhasUltima) : null;
               return (
                 <li key={item.id}>
@@ -176,6 +198,7 @@ export default function AbaRegistrar({ f, fichaInicialId, irParaTreinos, titulo 
                         {r?.ultima ? `Última vez (${formatarData(r.ultima)}): ${textoUltima(r.linhasUltima)}` : "Ainda sem registro anterior"}
                       </span>
                       {chip && <span className={`mt-0.5 block text-xs font-semibold ${chip.cor}`}>{chip.texto}</span>}
+                      {kcal > 0 && <span className="mt-0.5 flex items-center gap-1 text-xs font-semibold text-brand-400"><Flame className="size-3.5" /> ~{kcal} kcal hoje</span>}
                     </span>
                     <ChevronRight className="size-5 shrink-0 text-zinc-500" />
                   </button>
