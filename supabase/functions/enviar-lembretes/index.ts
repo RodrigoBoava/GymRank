@@ -2,6 +2,7 @@
 // - POST {acao:"chave"}           → devolve a chave pública VAPID (o navegador usa para se inscrever)
 // - POST {acao:"teste"} + login   → manda uma notificação de teste para os aparelhos do usuário
 // - POST do pg_cron (x-cron-secret) → confere todos os usuários e envia os lembretes desta hora
+// - POST do pg_cron {acao:"descansos"} → avisa quem tem descanso terminando (a cada 5 s, só quando há algum)
 //
 // As chaves VAPID são geradas aqui no primeiro uso e guardadas na tabela push_chaves,
 // que só o service role lê. A chave privada nunca sai do servidor.
@@ -53,10 +54,11 @@ async function servidor() {
 }
 
 type Inscricao = { id: string; user_id: string; endpoint: string; p256dh: string; auth: string };
-type Aviso = { titulo: string; corpo: string; url: string; tag: string };
+type Aviso = { titulo: string; corpo: string; url: string; tag: string; focar?: boolean };
+type Envio = { ttl?: number; urgente?: boolean };
 
 // Envia para todos os aparelhos da pessoa; remove os que não existem mais
-async function enviar(inscricoes: Inscricao[], aviso: Aviso) {
+async function enviar(inscricoes: Inscricao[], aviso: Aviso, { ttl = 3600, urgente = false }: Envio = {}) {
   const { app } = await servidor();
   let ok = 0;
   for (const i of inscricoes) {
@@ -64,7 +66,7 @@ async function enviar(inscricoes: Inscricao[], aviso: Aviso) {
       await app.subscribe({ endpoint: i.endpoint, keys: { p256dh: i.p256dh, auth: i.auth } })
         // Sem "Topic": a Apple recusa tópicos cujo tamanho não é base64 válido (ex.: "teste", "sequencia").
         // Notificações repetidas já são substituídas no aparelho pela "tag" do service worker.
-        .pushTextMessage(JSON.stringify(aviso), { ttl: 3600, urgency: webpush.Urgency.Normal });
+        .pushTextMessage(JSON.stringify(aviso), { ttl, urgency: urgente ? webpush.Urgency.High : webpush.Urgency.Normal });
       ok++;
     } catch (e) {
       const status = e instanceof webpush.PushMessageError ? e.response.status : 0;
@@ -134,6 +136,33 @@ async function rodada() {
   }
   return enviados;
 }
+
+// ---------- fim do descanso ----------
+async function avisarDescansos() {
+  // Apagar devolvendo as linhas: se duas chamadas chegarem juntas, cada descanso sai uma vez só
+  const { data: vencidos } = await admin.from("descansos_agendados")
+    .delete().lte("termina_em", new Date(Date.now() + 2000).toISOString()).select("user_id, rotulo");
+  if (!vencidos?.length) return 0;
+  const ids = vencidos.map((v) => v.user_id);
+  const [{ data: configs }, { data: inscricoes }] = await Promise.all([
+    admin.from("lembretes_config").select("user_id, descanso").in("user_id", ids),
+    admin.from("push_inscricoes").select("id, user_id, endpoint, p256dh, auth").in("user_id", ids),
+  ]);
+  const desligado = new Set((configs ?? []).filter((c) => c.descanso === false).map((c) => c.user_id));
+  let enviados = 0;
+  for (const v of vencidos) {
+    if (desligado.has(v.user_id)) continue;
+    const aparelhos = (inscricoes ?? []).filter((i) => i.user_id === v.user_id);
+    if (!aparelhos.length) continue;
+    enviados += await enviar(aparelhos, {
+      titulo: "Descanso concluído ⏱️",
+      corpo: v.rotulo ? `Bora para: ${v.rotulo}` : "Hora da próxima série!",
+      url: "/treino", tag: "descanso", focar: true,
+    }, { ttl: 60, urgente: true }); // depois de 1 min o aviso não serve mais
+  }
+  return enviados;
+}
+
 const maior = (a: string, b: string) => (a > b ? a : b);
 function somar(data: string, n: number) {
   const d = new Date(`${data}T12:00:00Z`); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10);
@@ -153,6 +182,8 @@ Deno.serve(async (req) => {
   if (segredo) {
     const { data: ok } = await admin.rpc("lembretes_segredo_ok", { p_segredo: segredo });
     if (!ok) return json({ erro: "Não autorizado" }, 401);
+    const pedido = await req.json().catch(() => ({}));
+    if (pedido?.acao === "descansos") return json({ enviados: await avisarDescansos() }, 200);
     const enviados = await rodada();
     return json({ enviados }, 200);
   }

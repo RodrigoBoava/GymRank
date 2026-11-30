@@ -4,6 +4,7 @@ import { useAuth } from "../context/AuthContext";
 import ToastProvider from "../components/ToastProvider";
 import SecaoHidratacao from "../components/hidratacao/SecaoHidratacao";
 import DiarioCalorias from "../components/calorias/DiarioCalorias";
+import CaloriasTreinoSemanal from "../components/calorias/CaloriasTreinoSemanal";
 import { calcularIdade, calcularTMB, calcularGastoDiario, calcularMeta } from "../lib/calorias";
 
 function metaDoPerfil(perfil) {
@@ -21,6 +22,7 @@ function ConteudoDoUsuario({ meta, peso }) {
     <ToastProvider>
       <DiarioCalorias meta={meta} peso={peso} />
       <SecaoHidratacao />
+      <CaloriasTreinoSemanal peso={peso} />
     </ToastProvider>
   );
 }

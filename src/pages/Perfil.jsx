@@ -10,7 +10,7 @@ import { hojeISO } from "../lib/datas";
 import { num } from "../lib/cargas.js";
 import {
   NIVEIS, OBJETIVOS, MET_FORCA, metDoCardio,
-  calcularIdade, calcularTMB, calcularGastoDiario, calcularMeta, kcalPorMET,
+  calcularIdade, calcularTMB, calcularGastoDiario, calcularMeta, kcalAtivas,
 } from "../lib/calorias";
 import CarregandoTela from "../components/CarregandoTela";
 import LembretesCelular from "../components/LembretesCelular";
@@ -270,9 +270,9 @@ export default function Perfil() {
                   <p className="text-sm font-semibold">Quanto você queima em uma sessão (estimativa)</p>
                   <ul className="mt-3 space-y-2 text-sm text-zinc-300">
                     {[
-                      ["Caminhada, 30 min", kcalPorMET(metDoCardio("Caminhada"), resultado.peso, 30)],
-                      ["Corrida, 30 min", kcalPorMET(metDoCardio("Corrida contínua"), resultado.peso, 30)],
-                      ["Musculação, 45 min", kcalPorMET(MET_FORCA, resultado.peso, 45)],
+                      ["Caminhada, 30 min", kcalAtivas(metDoCardio("Caminhada"), resultado.peso, 30)],
+                      ["Corrida, 30 min", kcalAtivas(metDoCardio("Corrida contínua"), resultado.peso, 30)],
+                      ["Musculação, 45 min", kcalAtivas(MET_FORCA, resultado.peso, 45)],
                     ].map(([nome, kcal]) => (
                       <li key={nome} className="flex justify-between">
                         <span>{nome}</span>
@@ -280,6 +280,7 @@ export default function Perfil() {
                       </li>
                     ))}
                   </ul>
+                  <p className="mt-3 text-xs text-zinc-500">Calorias ativas: além do que você gastaria parado. No treino registrado, o app calcula pelas suas cargas e pelo tempo.</p>
                 </div>
               </>
             ) : (

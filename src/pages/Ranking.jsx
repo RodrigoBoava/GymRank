@@ -9,6 +9,7 @@ import { useAuth } from "../context/AuthContext";
 import { useToast } from "../components/Toast";
 import ToastProvider from "../components/ToastProvider";
 import Folha from "../components/Folha";
+import DesafiosGrupo from "../components/ranking/DesafiosGrupo";
 import { formatarData, hojeISO } from "../lib/datas";
 import {
   CATEGORIAS, LIGAS, NOME_EVENTO, PERIODOS, REGRAS, ligaDe, normalizarCodigo, resumoEventos,
@@ -329,6 +330,8 @@ function Conteudo() {
           </motion.div>
         )}
       </AnimatePresence>
+
+      {grupo && <DesafiosGrupo key={grupo.id} grupo={grupo} userId={user.id} hoje={hoje} />}
 
       <div className="mt-4"><Lista linhas={linhas} carregando={carregando} erro={erro} /></div>
 

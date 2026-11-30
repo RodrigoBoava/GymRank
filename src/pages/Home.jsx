@@ -8,11 +8,10 @@ import DumbbellAnimation from "../components/DumbbellAnimation";
 import Contador from "../components/Contador";
 import logo from "../assets/gymrank-logo.webp";
 import icone from "../assets/gymrank-icone.webp";
-import { GRUPOS, contarExercicios } from "../data/exercicios";
+import { NUMEROS_CATALOGO } from "../data/numerosCatalogo";
 import { NOME_APP } from "../lib/marca";
 
-const totalExercicios = GRUPOS.reduce((t, g) => t + contarExercicios(g), 0);
-const totalSubgrupos = GRUPOS.reduce((t, g) => t + g.subgrupos.length, 0);
+const { exercicios: totalExercicios, grupos: totalGrupos, subgrupos: totalSubgrupos } = NUMEROS_CATALOGO;
 
 const aparecer = {
   initial: { opacity: 0, y: 24 },
@@ -23,7 +22,7 @@ const aparecer = {
 
 const numeros = [
   { valor: totalExercicios, rotulo: "exercícios no catálogo" },
-  { valor: GRUPOS.length, rotulo: "grupos musculares" },
+  { valor: totalGrupos, rotulo: "grupos musculares" },
   { valor: totalSubgrupos, rotulo: "regiões do músculo" },
 ];
 

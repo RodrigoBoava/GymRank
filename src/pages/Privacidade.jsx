@@ -34,7 +34,7 @@ export default function Privacidade() {
           <li><strong>Treinos:</strong> fichas, séries, cargas, recordes, frequência e pontos do ranking.</li>
           <li><strong>Corpo:</strong> histórico de peso, medidas corporais e fotos de progresso (opcionais).</li>
           <li><strong>Alimentação e água:</strong> refeições registradas, calorias, macros e a água que você bebe.</li>
-          <li><strong>Lembretes (opcional):</strong> se você ativar as notificações, guardamos o endereço de entrega do seu navegador, o tipo de aparelho e os horários escolhidos.</li>
+          <li><strong>Lembretes (opcional):</strong> se você ativar as notificações, guardamos o endereço de entrega do seu navegador, o tipo de aparelho e os horários escolhidos. Durante um descanso com o app fora da tela, guardamos por alguns minutos só o horário em que ele termina, para avisar você.</li>
           <li><strong>Saúde (opcional):</strong> condições como lesões ou problemas cardíacos, informadas só com o seu consentimento.</li>
         </ul>
       </Secao>
@@ -42,8 +42,9 @@ export default function Privacidade() {
       <Secao titulo="Para que usamos">
         <ul>
           <li>Calcular metas de calorias e de água, sugerir fichas de treino e cargas e mostrar sua evolução.</li>
-          <li>Enviar os lembretes que você ativar (água, treino do dia e sequência). Dá para desligar a qualquer momento em Meus dados.</li>
+          <li>Enviar os lembretes que você ativar (água, treino do dia, sequência e fim do descanso). Dá para desligar a qualquer momento em Meus dados.</li>
           <li>Montar o ranking: aparecem apenas o seu nome, liga e pontos. Cargas, medidas, fotos e dados de saúde nunca aparecem para outras pessoas.</li>
+          <li>Desafios dos grupos: os membros do mesmo grupo veem só o seu nome e o número do desafio (dias treinados, pontos ou quantidade de séries).</li>
           <li>Manter sua conta funcionando, como login, recuperação de senha e segurança.</li>
         </ul>
         <p>Não vendemos seus dados e não usamos seus dados para publicidade.</p>

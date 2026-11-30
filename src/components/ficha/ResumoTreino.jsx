@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { m as motion } from "framer-motion";
-import { ArrowDown, ArrowUp, Check, Dumbbell, Flame, Layers, Loader2, Minus, Share2, Shield, Trophy, Weight } from "lucide-react";
+import { ArrowDown, ArrowUp, Check, Dumbbell, Flame, Image as Imagem, Layers, Loader2, Minus, Share2, Shield, Trophy, Weight } from "lucide-react";
 import Folha from "../Folha";
 import { useAuth } from "../../context/AuthContext";
 import { useToast } from "../Toast";
@@ -75,15 +75,41 @@ function useResumo({ aberto, itens, data, peso }) {
   return { ...estado, carregando: estado.para !== para };
 }
 
+// Gera a imagem do resumo (card de stories) assim que os dados chegam, e a prévia para mostrar na tela
+function useCartao({ aberto, carregando, resumo, fichaNome, data, gasto, pontos }) {
+  const [cartao, setCartao] = useState({ chave: null, arquivo: null, url: null });
+  const chave = aberto && !carregando && resumo?.feitos ? JSON.stringify([fichaNome, data, resumo.series, resumo.volume, resumo.recordes, gasto?.total, pontos]) : null;
+
+  useEffect(() => {
+    if (!chave) return;
+    let ativo = true;
+    let url = null;
+    import("../../lib/cartaoResumo.js")
+      .then(({ dadosDoCartao, gerarCartao }) => gerarCartao(dadosDoCartao({ resumo, fichaNome, data, gasto, pontos })))
+      .then((arquivo) => {
+        if (!ativo) return;
+        url = URL.createObjectURL(arquivo);
+        setCartao({ chave, arquivo, url });
+      })
+      .catch(() => {});
+    return () => { ativo = false; if (url) URL.revokeObjectURL(url); };
+    // a chave resume tudo o que muda a imagem
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [chave]);
+
+  return cartao.chave === chave ? cartao : { arquivo: null, url: null };
+}
+
 export default function ResumoTreino({ aberto, onFechar, ficha, itens, data }) {
   const { avisar } = useToast();
   const { perfil } = useAuth();
   const peso = Number(perfil?.peso_kg) || 0;
   const { carregando, erro, resumo, gasto, pontosDia, pontosTotal } = useResumo({ aberto, itens, data, peso });
   const { liga, proxima, progresso, faltam } = ligaDe(pontosTotal);
+  const cartao = useCartao({ aberto, carregando, resumo, fichaNome: ficha?.nome, data, gasto, pontos: pontosDia });
+  const texto = resumo ? textoCompartilhar(resumo, ficha?.nome ?? "Treino", pontosDia, gasto?.total) : "";
 
   async function compartilhar() {
-    const texto = textoCompartilhar(resumo, ficha?.nome ?? "Treino", pontosDia, gasto?.total);
     try {
       if (navigator.share) await navigator.share({ text: texto });
       else {
@@ -91,6 +117,18 @@ export default function ResumoTreino({ aberto, onFechar, ficha, itens, data }) {
         avisar("Resumo copiado. É só colar onde quiser.");
       }
     } catch { /* o usuário cancelou o compartilhamento */ }
+  }
+
+  // A imagem já fica pronta ao abrir o resumo: no iPhone, compartilhar precisa sair direto do toque
+  async function compartilharImagem() {
+    if (!cartao.arquivo) return;
+    try {
+      const { compartilharCartao } = await import("../../lib/cartaoResumo.js");
+      const r = await compartilharCartao(cartao.arquivo, texto);
+      if (r === "baixado") avisar("Imagem salva. Poste nos stories!");
+    } catch (e) {
+      if (e?.name !== "AbortError") avisar("Não foi possível compartilhar a imagem.", "erro");
+    }
   }
 
   const titulo = resumo?.completo ? "Treino concluído!" : "Resumo do treino";
@@ -187,8 +225,17 @@ export default function ResumoTreino({ aberto, onFechar, ficha, itens, data }) {
             </p>
           )}
 
+          {cartao.url && (
+            <button onClick={compartilharImagem} className="mx-auto block w-36 overflow-hidden rounded-xl border border-white/10 shadow-lg" aria-label="Compartilhar imagem do resumo">
+              <img src={cartao.url} alt="Prévia da imagem do resumo para os stories" className="aspect-9/16 w-full object-cover" />
+            </button>
+          )}
+
           <div className="flex flex-col gap-2 sm:flex-row">
-            <button onClick={compartilhar} className="btn-ghost flex-1"><Share2 className="size-5" /> Compartilhar</button>
+            <button onClick={compartilharImagem} disabled={!cartao.arquivo} className="btn-ghost flex-1 disabled:opacity-60">
+              {cartao.arquivo ? <Imagem className="size-5" /> : <Loader2 className="size-5 animate-spin" />} Imagem para stories
+            </button>
+            <button onClick={compartilhar} className="btn-ghost flex-1"><Share2 className="size-5" /> Texto</button>
             <button onClick={onFechar} className="btn-primary flex-1">{resumo.completo ? "Fechar" : "Continuar"}</button>
           </div>
         </div>

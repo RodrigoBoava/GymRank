@@ -7,22 +7,38 @@ import Rodape from "./components/Rodape";
 import RotaPrivada from "./components/RotaPrivada";
 import Home from "./pages/Home";
 import { Loader2 } from "lucide-react";
-
 // Cada página é baixada só quando for aberta (a Home vem junto, por ser a porta de entrada)
-const Ranking = lazy(() => import("./pages/Ranking"));
-const Calorias = lazy(() => import("./pages/Calorias"));
-const Login = lazy(() => import("./pages/Login"));
-const Cadastro = lazy(() => import("./pages/Cadastro"));
-const EsqueciSenha = lazy(() => import("./pages/EsqueciSenha"));
-const NovaSenha = lazy(() => import("./pages/NovaSenha"));
-const Privacidade = lazy(() => import("./pages/Privacidade"));
-const SugestaoTreino = lazy(() => import("./pages/SugestaoTreino"));
-const Painel = lazy(() => import("./pages/Painel"));
-const Exercicios = lazy(() => import("./pages/Exercicios"));
-const Treino = lazy(() => import("./pages/Treino"));
-const Ficha = lazy(() => import("./pages/Ficha"));
-const Perfil = lazy(() => import("./pages/Perfil"));
-const Onboarding = lazy(() => import("./pages/Onboarding"));
+// Carregadores das páginas (usados pelo lazy e para baixar as mais usadas em segundo plano)
+const TELAS = {
+  Ranking: () => import("./pages/Ranking"),
+  Calorias: () => import("./pages/Calorias"),
+  Login: () => import("./pages/Login"),
+  Cadastro: () => import("./pages/Cadastro"),
+  EsqueciSenha: () => import("./pages/EsqueciSenha"),
+  NovaSenha: () => import("./pages/NovaSenha"),
+  Privacidade: () => import("./pages/Privacidade"),
+  SugestaoTreino: () => import("./pages/SugestaoTreino"),
+  Painel: () => import("./pages/Painel"),
+  Exercicios: () => import("./pages/Exercicios"),
+  Treino: () => import("./pages/Treino"),
+  Ficha: () => import("./pages/Ficha"),
+  Perfil: () => import("./pages/Perfil"),
+  Onboarding: () => import("./pages/Onboarding"),
+};
+const Ranking = lazy(TELAS.Ranking);
+const Calorias = lazy(TELAS.Calorias);
+const Login = lazy(TELAS.Login);
+const Cadastro = lazy(TELAS.Cadastro);
+const EsqueciSenha = lazy(TELAS.EsqueciSenha);
+const NovaSenha = lazy(TELAS.NovaSenha);
+const Privacidade = lazy(TELAS.Privacidade);
+const SugestaoTreino = lazy(TELAS.SugestaoTreino);
+const Painel = lazy(TELAS.Painel);
+const Exercicios = lazy(TELAS.Exercicios);
+const Treino = lazy(TELAS.Treino);
+const Ficha = lazy(TELAS.Ficha);
+const Perfil = lazy(TELAS.Perfil);
+const Onboarding = lazy(TELAS.Onboarding);
 const NaoEncontrada = lazy(() => import("./pages/NaoEncontrada"));
 
 function CarregandoPagina() {
@@ -38,6 +54,10 @@ import { useAuth } from "./context/AuthContext";
 import { supabase } from "./lib/supabase";
 import { jaPulou, onboardingCompleto } from "./lib/onboarding";
 import LimiteDeErro from "./components/LimiteDeErro";
+import { tituloDaPagina } from "./lib/titulos";
+
+// Telas mais usadas, baixadas em segundo plano depois que o site abre: trocar de aba fica instantâneo
+const MAIS_USADAS = ["Painel", "Treino", "Calorias", "Ranking", "Ficha", "Perfil"];
 
 const ENTRADAS = ["/", "/painel", "/login", "/cadastro"];
 
@@ -77,7 +97,15 @@ export default function App() {
 
   useEffect(() => {
     window.scrollTo(0, 0);
+    document.title = tituloDaPagina(location.pathname);
   }, [location.pathname]);
+
+  useEffect(() => {
+    if (navigator.connection?.saveData) return; // economia de dados ligada: baixa só o que abrir
+    const ocioso = (f) => (window.requestIdleCallback ? window.requestIdleCallback(f, { timeout: 4000 }) : setTimeout(f, 1));
+    const t = setTimeout(() => ocioso(() => MAIS_USADAS.forEach((n) => TELAS[n]().catch(() => {}))), 3500);
+    return () => clearTimeout(t);
+  }, []);
 
   return (
     <MotionConfig reducedMotion="user">

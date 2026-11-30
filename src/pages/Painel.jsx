@@ -25,9 +25,9 @@ function Numero({ icone: Icone, rotulo, valor, cor = "text-brand-500" }) {
 export default function Painel() {
   const { user, perfil } = useAuth();
   const f = useFichas();
-  const [freq, setFreq] = useState([]);
+  const [freqCarregada, setFreq] = useState(null); // null = ainda carregando
   const [recordes, setRecordes] = useState([]);
-  const [semana, setSemana] = useState({ registros: [], recordes: [], eventos: [] });
+  const [semanaCarregada, setSemana] = useState(null);
   const hoje = hojeISO();
 
   useEffect(() => {
@@ -46,6 +46,11 @@ export default function Painel() {
       setSemana({ registros: regs.data ?? [], recordes: recs.data ?? [], eventos: evs.data ?? [] })
     );
   }, [user, hoje]);
+
+  const freq = useMemo(() => freqCarregada ?? [], [freqCarregada]);
+  const semana = semanaCarregada ?? { registros: [], recordes: [], eventos: [] };
+  // O resumo e os cartões abaixo do treino só aparecem com os dados prontos (a página não "pula")
+  const resumoPronto = freqCarregada !== null && semanaCarregada !== null;
 
   const est = useMemo(
     () => estatisticasFrequencia({ registros: freq, diasPlanejados: f.diasPlanejados, hoje, mes: mesDe(hoje) }),
@@ -75,7 +80,7 @@ export default function Painel() {
       <section className="cartao mt-6 p-5">
         <h2 className="font-display text-2xl font-extrabold uppercase tracking-wide">Treino de hoje</h2>
         {f.carregando ? (
-          <p className="mt-3 text-sm text-zinc-500">Carregando…</p>
+          <div className="mt-3 h-15 animate-pulse rounded-xl bg-white/5" role="status" aria-label="Carregando treino de hoje" />
         ) : fichasDeHoje.length === 0 ? (
           <p className="mt-3 text-zinc-400">
             Nenhuma ficha marcada para hoje. <Link to="/ficha" className="font-semibold text-brand-400 hover:underline">Monte sua ficha</Link>.
@@ -94,13 +99,18 @@ export default function Painel() {
         )}
       </section>
 
-      <CartaoRenovarFicha fichas={f.fichas} frequencia={freq} hoje={hoje} />
-      <ConviteLembretes />
-
-      <ResumoSemanal
-        registros={semana.registros} recordes={semana.recordes} eventos={semana.eventos} frequencia={freq}
-        hoje={hoje} metaTreinos={metaTreinos} pontosTotal={pontosTotal}
-      />
+      {resumoPronto ? (
+        <>
+          <CartaoRenovarFicha fichas={f.fichas} frequencia={freq} hoje={hoje} />
+          <ConviteLembretes />
+          <ResumoSemanal
+            registros={semana.registros} recordes={semana.recordes} eventos={semana.eventos} frequencia={freq}
+            hoje={hoje} metaTreinos={metaTreinos} pontosTotal={pontosTotal}
+          />
+        </>
+      ) : (
+        <div className="cartao mt-4 h-112 animate-pulse" aria-hidden="true" />
+      )}
 
       <section className="cartao mt-4 p-5">
         <h2 className="flex items-center gap-2 font-display text-2xl font-extrabold uppercase tracking-wide">

@@ -72,3 +72,13 @@ test("busca por apelidos de academia", async () => {
   const nomesApelidos = [...src.slice(src.indexOf("const APELIDOS")).matchAll(/^  "([^"]+)":/gm)].map((m) => m[1]);
   assert.deepEqual(nomesApelidos.filter((n) => !todos.includes(n)), []);
 });
+
+test("números do catálogo da página inicial batem com o catálogo", async () => {
+  const { NUMEROS_CATALOGO } = await import("../src/data/numerosCatalogo.js");
+  const { contarExercicios } = await import("../src/data/exercicios.js");
+  assert.deepEqual(NUMEROS_CATALOGO, {
+    exercicios: GRUPOS.reduce((t, g) => t + contarExercicios(g), 0),
+    grupos: GRUPOS.length,
+    subgrupos: GRUPOS.reduce((t, g) => t + g.subgrupos.length, 0),
+  });
+});

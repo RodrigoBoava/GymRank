@@ -3,12 +3,15 @@ import { createPortal } from "react-dom";
 import { AnimatePresence, m as motion } from "framer-motion";
 import { BellRing, Minus, Plus, Timer, X } from "lucide-react";
 import { DescansoContext, formatarTempo } from "../../lib/descanso.js";
+import { agendarAvisoDescanso, cancelarAvisoDescanso, prepararAvisoDescanso } from "../../lib/notificacoes.js";
 
 // =====================================================================
 // Cronômetro de descanso entre séries.
 // Fica fora da folha de registro (continua contando se ela for fechada)
 // e usa o horário de término, não um contador: funciona mesmo se o
 // celular bloquear a tela ou o navegador pausar a aba.
+// Com as notificações ativas, se o app sair da tela durante o descanso,
+// o servidor manda um aviso no fim (chega com a tela bloqueada).
 // =====================================================================
 
 
@@ -62,10 +65,20 @@ export function DescansoProvider({ children }) {
   const [agora, setAgora] = useState(() => Date.now());
   const { preparar, tocar } = useBip();
   const avisado = useRef(false);
+  const preparo = useRef(null); // token e inscrição para agendar o aviso no servidor
+  const agendado = useRef(false);
+  const timerAtual = useRef(null);
+  useEffect(() => { timerAtual.current = timer; }, [timer]);
+
+  const cancelarAgendamento = useCallback(() => {
+    if (agendado.current && preparo.current) cancelarAvisoDescanso(preparo.current);
+    agendado.current = false;
+  }, []);
 
   const iniciar = useCallback((segundos, rotulo = "") => {
     preparar();
     avisado.current = false;
+    if (!preparo.current) prepararAvisoDescanso().then((p) => { preparo.current = p; });
     setTerminou(null);
     setTimer({ fim: Date.now() + segundos * 1000, total: segundos, rotulo });
     setAgora(Date.now());
@@ -76,9 +89,31 @@ export function DescansoProvider({ children }) {
   }, []);
 
   const parar = useCallback(() => {
+    cancelarAgendamento();
     setTimer(null);
     setTerminou(null);
-  }, []);
+  }, [cancelarAgendamento]);
+
+  // App saiu da tela (bloqueou o celular, trocou de app): agenda o aviso no servidor.
+  // Voltou: cancela, porque o próprio app avisa com som e vibração.
+  useEffect(() => {
+    if (!timer) return;
+    const aoMudar = () => {
+      const t = timerAtual.current;
+      if (document.visibilityState === "hidden") {
+        if (t && preparo.current && t.fim - Date.now() > 3000) {
+          agendarAvisoDescanso(preparo.current, t.fim, t.rotulo);
+          agendado.current = true;
+        }
+      } else cancelarAgendamento();
+    };
+    document.addEventListener("visibilitychange", aoMudar);
+    window.addEventListener("pagehide", aoMudar);
+    return () => {
+      document.removeEventListener("visibilitychange", aoMudar);
+      window.removeEventListener("pagehide", aoMudar);
+    };
+  }, [timer, cancelarAgendamento]);
 
   // Relógio: atualiza 4x por segundo enquanto há descanso
   useEffect(() => {

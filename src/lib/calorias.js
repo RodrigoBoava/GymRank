@@ -61,7 +61,15 @@ const MET_CARDIO = [
   ["subida de ladeira", 7], ["natação", 7],
 ];
 
-export const MET_FORCA = 5; // musculação intensidade moderada/alta
+// Musculação típica (média da sessão, com descanso). Usado só na tabela de exemplos do Perfil;
+// o treino registrado é calculado série a série em gastoTreino.js.
+export const MET_FORCA = 4.5;
+
+// Calorias ATIVAS: descontam 1 MET, o que a pessoa gastaria parada no mesmo tempo
+// (esse gasto em repouso já está na taxa metabólica basal)
+export function kcalAtivas(met, pesoKg, minutos) {
+  return Math.round(Math.max(0, met - 1) * pesoKg * (minutos / 60));
+}
 
 export function metDoCardio(nome) {
   const n = normalizar(nome);

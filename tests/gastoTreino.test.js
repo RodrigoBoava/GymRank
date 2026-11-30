@@ -67,3 +67,15 @@ test("previsão da ficha usa a última sessão e, sem histórico, a própria fic
   assert.ok(com.total > sem.total, `${com.total} > ${sem.total}`);
   assert.equal(preverGastoDaFicha(itens, { peso: 0 }), null);
 });
+
+test("calorias por semana: soma os treinos de cada semana", async () => {
+  const { gastoPorSemana } = await import("../src/lib/gastoTreino.js");
+  const reg = (data, kg) => [12, 12, 12].map((reps, i) => ({ exercicio: "Leg press 45°", grupo: "perna", tipo_carga: "maquina", data, serie_num: i + 1, repeticoes: reps, carga_total_kg: kg }));
+  const linhas = [...reg("2026-11-17", 180), ...reg("2026-11-19", 190), ...reg("2026-11-30", 200)];
+  const s = gastoPorSemana(linhas, { peso: 80, hoje: "2026-11-30", semanas: 3 });
+  assert.deepEqual(s.map((x) => x.inicio), ["2026-11-15", "2026-11-22", "2026-11-29"]);
+  assert.deepEqual(s.map((x) => x.treinos), [2, 0, 1]);
+  assert.ok(s[0].kcal > s[2].kcal && s[2].kcal > 0);
+  assert.equal(s[2].rotulo, "Esta");
+  assert.equal(gastoPorSemana(linhas, { peso: 0, hoje: "2026-11-30", semanas: 3 })[0].kcal, 0);
+});

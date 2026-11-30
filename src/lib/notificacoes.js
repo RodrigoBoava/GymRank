@@ -7,6 +7,7 @@ export const PADRAO_LEMBRETES = {
   agua: true, agua_inicio: 9, agua_fim: 21, agua_intervalo: 2,
   treino: true, treino_hora: 7,
   sequencia: true, sequencia_hora: 18,
+  descanso: true,
 };
 
 /** O que este navegador permite */
@@ -123,4 +124,46 @@ export function horariosAgua({ agua_inicio, agua_fim, agua_intervalo }) {
   const h = [];
   for (let x = agua_inicio; x <= agua_fim; x += agua_intervalo) h.push(x);
   return h;
+}
+
+// ---------- aviso de fim do descanso (tela bloqueada) ----------
+// O pedido sai no exato momento em que o app some da tela; por isso é preparado antes
+// (token e inscrição) e enviado com fetch "keepalive", que termina mesmo com a página em segundo plano.
+const API = import.meta.env.VITE_SUPABASE_URL;
+const CHAVE_ANON = import.meta.env.VITE_SUPABASE_ANON_KEY;
+
+/** Junta o necessário para agendar o aviso; null se este aparelho não recebe notificações */
+export async function prepararAvisoDescanso() {
+  try {
+    if (!API || !CHAVE_ANON || !(await aparelhoInscrito({ sincronizar: false }))) return null;
+    const { data: { session } } = await supabase.auth.getSession();
+    if (!session) return null;
+    return { token: session.access_token, uid: session.user.id };
+  } catch {
+    return null;
+  }
+}
+
+function pedidoDescanso(prep, metodo, corpo) {
+  const filtro = metodo === "DELETE" ? `?user_id=eq.${prep.uid}` : "?on_conflict=user_id";
+  try {
+    fetch(`${API}/rest/v1/descansos_agendados${filtro}`, {
+      method: metodo, keepalive: true,
+      headers: {
+        apikey: CHAVE_ANON, Authorization: `Bearer ${prep.token}`, "Content-Type": "application/json",
+        Prefer: "resolution=merge-duplicates,return=minimal",
+      },
+      body: corpo ? JSON.stringify(corpo) : undefined,
+    }).catch(() => {});
+  } catch { /* sem rede: o app ainda avisa quando voltar para a tela */ }
+}
+
+/** Agenda a notificação para o fim do descanso (chamado quando o app sai da tela) */
+export function agendarAvisoDescanso(prep, fimMs, rotulo) {
+  pedidoDescanso(prep, "POST", { user_id: prep.uid, termina_em: new Date(fimMs).toISOString(), rotulo: rotulo?.slice(0, 80) || null });
+}
+
+/** Cancela o aviso (a pessoa voltou para o app ou parou o descanso) */
+export function cancelarAvisoDescanso(prep) {
+  pedidoDescanso(prep, "DELETE");
 }

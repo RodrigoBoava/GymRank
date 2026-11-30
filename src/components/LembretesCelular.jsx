@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { BellOff, BellRing, Check, Droplets, Dumbbell, Flame, Loader2, Send, Share, SquarePlus } from "lucide-react";
+import { BellOff, BellRing, Check, Droplets, Dumbbell, Flame, Loader2, Send, Share, SquarePlus, Timer } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import {
   PADRAO_LEMBRETES, aparelhoInscrito, ativarNotificacoes, carregarPreferencias, desativarNotificacoes, enviarTeste, horariosAgua,
@@ -116,7 +116,7 @@ export default function LembretesCelular() {
           <BellRing className="size-5 text-brand-400" aria-hidden="true" /> Lembretes no celular
         </h2>
         <p className="mt-1 text-sm text-zinc-400">
-          Avisos na hora certa para beber água, lembrar o treino do dia e não perder sua sequência de semanas.
+          Avisos na hora certa para beber água, lembrar o treino do dia, não perder sua sequência de semanas e saber quando o descanso acabou.
         </p>
       </div>
 
@@ -147,6 +147,7 @@ export default function LembretesCelular() {
             <li className="flex gap-2"><Droplets className="mt-0.5 size-4 shrink-0 text-sky-400" aria-hidden="true" /> “Hora de beber água 💧 Você está em 1,2 L de 3,2 L hoje.”</li>
             <li className="flex gap-2"><Dumbbell className="mt-0.5 size-4 shrink-0 text-brand-400" aria-hidden="true" /> “Seu treino de hoje é o B 💪”</li>
             <li className="flex gap-2"><Flame className="mt-0.5 size-4 shrink-0 text-amber-400" aria-hidden="true" /> “Sua sequência termina hoje! 🔥”</li>
+            <li className="flex gap-2"><Timer className="mt-0.5 size-4 shrink-0 text-ok-400" aria-hidden="true" /> “Descanso concluído ⏱️”, mesmo com a tela bloqueada</li>
           </ul>
           <button type="button" onClick={ativar} disabled={!!ocupado} className="btn-primary w-full disabled:opacity-60">
             {ocupado === "ativar" ? <Loader2 className="size-5 animate-spin" aria-hidden="true" /> : <BellRing className="size-5" aria-hidden="true" />}
@@ -178,6 +179,12 @@ export default function LembretesCelular() {
             exemplo="Avisa quando você precisa treinar hoje para não perder suas semanas seguidas do ranking."
           >
             <Hora id="sequencia-hora" rotulo="Avisar às" valor={prefs.sequencia_hora} onChange={mudar("sequencia_hora")} />
+          </Tipo>
+          <Tipo
+            icone={Timer} cor="bg-ok-500/15 text-ok-400" titulo="Fim do descanso" ligado={prefs.descanso} onLigar={mudar("descanso")}
+            exemplo="“Descanso concluído”, mesmo com a tela bloqueada ou em outro app."
+          >
+            <p className="text-xs text-zinc-500">Chega quando o cronômetro de descanso termina com o GymRank fora da tela. Com o app aberto, o aviso é o som e a vibração de sempre.</p>
           </Tipo>
 
           <button type="button" onClick={salvar} disabled={!!ocupado || !alterado} className="btn-primary w-full disabled:opacity-50">

@@ -15,7 +15,9 @@ self.addEventListener("push", (e) => {
     tag: aviso.tag || "gymrank",
     renotify: true,
     lang: "pt-BR",
-    data: { url: aviso.url || "/painel" },
+    // Fim do descanso: vibra forte e fica na tela até a pessoa ver
+    ...(aviso.tag === "descanso" ? { vibrate: [300, 120, 300, 120, 500], requireInteraction: true } : {}),
+    data: { url: aviso.url || "/painel", focar: Boolean(aviso.focar) },
   }));
 });
 
@@ -29,7 +31,8 @@ self.addEventListener("notificationclick", (e) => {
     for (const aba of abas) {
       if (new URL(aba.url).origin === self.location.origin && "focus" in aba) {
         await aba.focus();
-        if ("navigate" in aba) await aba.navigate(destino.href).catch(() => {});
+        // "focar": só traz o app de volta, sem recarregar (o treino em andamento continua na tela)
+        if (!e.notification.data?.focar && "navigate" in aba) await aba.navigate(destino.href).catch(() => {});
         return;
       }
     }

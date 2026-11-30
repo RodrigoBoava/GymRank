@@ -7,9 +7,10 @@
 // parte da energia vem do metabolismo anaeróbico, que nem o relógio nem o app medem.
 import { normalizar } from "../data/exercicios.js";
 import { metDoCardio } from "./calorias.js";
+import { addDias, formatarData, inicioDaSemana } from "./datas.js";
 
 // Os valores são calorias ATIVAS: descontam 1 MET, o que a pessoa gastaria parada no mesmo tempo
-// (esse gasto em repouso já está na taxa metabólica basal).
+// (esse gasto em repouso já está na taxa metabólica basal). Sem arredondar aqui: soma-se antes.
 const ativas = (met, peso, minutos) => Math.max(0, met - 1) * peso * (minutos / 60);
 
 // Faixa de MET médio (com descanso) de cada tipo de exercício: da carga leve à pesada
@@ -152,4 +153,31 @@ export function preverGastoDaFicha(itens, { peso, historico = [] }) {
     minutos += m;
   }
   return { total: Math.round(total), minutos: Math.round(minutos), comHistorico: historico.length > 0 };
+}
+
+/**
+ * Calorias do treino por semana (domingo a sábado), da mais antiga à atual.
+ * registros: séries de várias semanas (e de até 90 dias antes, para a carga relativa)
+ */
+export function gastoPorSemana(registros, { peso, hoje, semanas = 8 }) {
+  const atual = inicioDaSemana(hoje);
+  const lista = Array.from({ length: semanas }, (_, i) => {
+    const inicio = addDias(atual, -7 * (semanas - 1 - i));
+    return { inicio, fim: addDias(inicio, 6), rotulo: i === semanas - 1 ? "Esta" : formatarData(inicio), kcal: 0, minutos: 0, treinos: 0 };
+  });
+  if (!(peso > 0)) return lista;
+  const porDia = new Map();
+  for (const r of registros ?? []) porDia.set(r.data, [...(porDia.get(r.data) ?? []), r]);
+  for (const s of lista) {
+    for (const [dia, linhas] of porDia) {
+      if (dia < s.inicio || dia > s.fim) continue;
+      const desde = addDias(dia, -90);
+      const historico = (registros ?? []).filter((r) => r.data < dia && r.data >= desde);
+      const g = gastoDoTreino(linhas, { peso, historico });
+      s.kcal += g.total;
+      s.minutos += g.minutos;
+      if (g.total > 0) s.treinos += 1;
+    }
+  }
+  return lista;
 }
