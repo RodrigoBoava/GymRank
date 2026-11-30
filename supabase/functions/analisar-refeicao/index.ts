@@ -199,7 +199,10 @@ Deno.serve(async (req) => {
     return resposta({ ...resultado, total, restantes });
   } catch (e) {
     console.error("analisar-refeicao", e instanceof Error ? e.message : e);
-    await supabase.rpc("devolver_uso_ia"); // falha da IA não gasta o limite do dia
+    // Falha da IA não gasta o limite do dia. Só o servidor consegue devolver (service role):
+    // pelo navegador ninguém consegue zerar o próprio limite.
+    const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
+    await admin.rpc("devolver_uso_ia", { p_user: user.id });
     if (e instanceof Error && e.message === "COTA_GEMINI") {
       return resposta({ erro: "COTA_GEMINI", mensagem: "A IA está muito requisitada agora. Tente em alguns minutos." }, 503);
     }
