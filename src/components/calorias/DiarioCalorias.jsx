@@ -1,6 +1,6 @@
 import { Suspense, lazy, useCallback, useEffect, useMemo, useState } from "react";
 import { m as motion } from "framer-motion";
-import { Camera, ChevronLeft, ChevronRight, Dumbbell, PenLine, Sparkles, Trash2 } from "lucide-react";
+import { Camera, ChefHat, ChevronLeft, ChevronRight, Dumbbell, PenLine, Sparkles, Trash2 } from "lucide-react";
 import { useToast } from "../Toast";
 import { supabase } from "../../lib/supabase.js";
 import { addDias, formatarDataLonga, hojeISO } from "../../lib/datas.js";
@@ -14,6 +14,7 @@ const MACROS = [
 ];
 const fmt = (n) => String(Math.round(Number(n) * 10) / 10).replace(".", ",");
 const NovaRefeicao = lazy(() => import("./NovaRefeicao"));
+const CardapioDoDia = lazy(() => import("./CardapioDoDia"));
 
 export default function DiarioCalorias({ meta, peso }) {
   const { avisar } = useToast();
@@ -27,7 +28,9 @@ export default function DiarioCalorias({ meta, peso }) {
     []
   );
   const [nova, setNova] = useState(null); // "foto" | "texto" | "manual"
-  const [abertura, setAbertura] = useState(0); // cada abertura cria um formulário novo (limpo)
+  const [abertura, setAbertura] = useState(0);
+  const [cardapioAberto, setCardapioAberto] = useState(false);
+  const [cardapioUsado, setCardapioUsado] = useState(false); // a folha só é baixada na primeira vez que abre // cada abertura cria um formulário novo (limpo)
   const abrir = (modo) => { setAbertura((n) => n + 1); setNova(modo); };
   const hoje = hojeISO();
 
@@ -148,6 +151,9 @@ export default function DiarioCalorias({ meta, peso }) {
         <button onClick={() => abrir("foto")} className="btn-primary col-span-2 sm:col-span-1"><Camera className="size-5" /> Foto do prato</button>
         <button onClick={() => abrir("texto")} className="btn-ghost"><Sparkles className="size-4" /> Descrever</button>
         <button onClick={() => abrir("manual")} className="btn-ghost"><PenLine className="size-4" /> Manual</button>
+        <button onClick={() => { setCardapioUsado(true); setCardapioAberto(true); }} className="btn-ghost col-span-2 border-brand-500/40! sm:col-span-3">
+          <ChefHat className="size-5 text-brand-400" /> Sugerir alimentação do dia
+        </button>
       </div>
 
       {/* Refeições */}
@@ -188,6 +194,12 @@ export default function DiarioCalorias({ meta, peso }) {
         Valores estimados, que podem variar de 10% a 30%. Não substituem a orientação de um nutricionista.
       </p>
 
+      {cardapioUsado && (
+        <Suspense fallback={null}>
+          <CardapioDoDia key={data} aberta={cardapioAberto} onFechar={() => setCardapioAberto(false)} meta={meta} peso={peso} data={data}
+            refeicoes={refeicoes ?? []} onSalva={(salva) => { setRefeicoes((l) => [...(l ?? []), salva]); avisar(`${salva.kcal} kcal adicionadas ao diário.`); }} />
+        </Suspense>
+      )}
       {abertura > 0 && (
         <Suspense fallback={null}>
           <NovaRefeicao key={abertura} aberta={!!nova} modoInicial={nova ?? "foto"} data={data} onFechar={fechar}

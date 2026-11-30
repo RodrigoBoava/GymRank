@@ -73,7 +73,7 @@ export default function Privacidade() {
         <ul>
           <li><strong>Supabase:</strong> banco de dados, login e armazenamento (servidores nos Estados Unidos).</li>
           <li><strong>Vercel:</strong> hospedagem do site.</li>
-          <li><strong>Google (Gemini):</strong> análise de refeições por foto ou texto, só quando você usa esse recurso.</li>
+          <li><strong>Google (Gemini):</strong> análise de refeições por foto ou texto e sugestão de cardápio, só quando você usa esses recursos. Para o cardápio vão só as metas de calorias e macros, o seu objetivo e as preferências que você marcar; nenhum dado de saúde ou de identificação.</li>
           <li><strong>Brevo:</strong> envio de e-mails da conta, como confirmação e recuperação de senha.</li>
           <li><strong>Serviço de notificações do seu navegador</strong> (Google, Apple ou Mozilla): entrega os lembretes, só se você ativá-los. A mensagem vai criptografada.</li>
         </ul>
