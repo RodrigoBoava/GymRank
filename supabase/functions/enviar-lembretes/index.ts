@@ -67,7 +67,10 @@ async function enviar(inscricoes: Inscricao[], aviso: Aviso) {
     } catch (e) {
       const status = e instanceof webpush.PushMessageError ? e.response.status : 0;
       if (status === 404 || status === 410) await admin.from("push_inscricoes").delete().eq("id", i.id);
-      else console.error("falha no envio", status, String(e));
+      else {
+        const motivo = e instanceof webpush.PushMessageError ? await e.response.text().catch(() => "") : "";
+        console.error("falha no envio", status, new URL(i.endpoint).host, motivo.slice(0, 300), String(e));
+      }
     }
   }
   return ok;

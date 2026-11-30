@@ -8,7 +8,7 @@ export default function Stepper({ valor, onChange, passo = 1, min = 0, max = 200
     const novo = Math.min(max, Math.max(min, Math.round((atual + delta) * 100) / 100));
     onChange(String(novo).replace(".", ","));
   };
-  const botao = "grid min-h-12 w-11 shrink-0 place-items-center text-zinc-300 transition active:bg-white/10";
+  const botao = "grid min-h-12 w-9 shrink-0 place-items-center text-zinc-300 transition active:bg-white/10 sm:w-11";
 
   return (
     <div className="flex min-w-0 flex-col gap-1">
@@ -21,7 +21,7 @@ export default function Stepper({ valor, onChange, passo = 1, min = 0, max = 200
           <input
             id={id} inputMode="decimal" value={valor} placeholder={placeholder}
             onChange={(e) => onChange(e.target.value)}
-            className="h-full w-full bg-transparent px-1 text-center text-lg font-bold text-white outline-none placeholder:text-zinc-600"
+            className="h-full w-full bg-transparent px-0.5 text-center text-base font-bold sm:text-lg text-white outline-none placeholder:text-zinc-600"
           />
           {sufixo && <span className="pointer-events-none absolute bottom-0.5 right-1.5 text-[10px] text-zinc-500">{sufixo}</span>}
         </div>

@@ -81,6 +81,23 @@
     scroll-behavior: smooth;
     scrollbar-gutter: stable;
     -webkit-tap-highlight-color: transparent;
+    /* Nada pode arrastar a página para os lados no celular */
+    overflow-x: clip;
+  }
+  /* Campos de data e hora: no iPhone (Safari) o visual nativo tem largura mínima própria
+     e o campo passa da borda do cartão. Sem o visual nativo, ele respeita a largura. */
+  input[type="date"],
+  input[type="time"],
+  input[type="datetime-local"],
+  input[type="month"] {
+    -webkit-appearance: none;
+    appearance: none;
+    min-width: 0;
+    max-width: 100%;
+  }
+  input::-webkit-date-and-time-value {
+    text-align: left;
+    min-height: 1.5em;
   }
   body {
     @apply bg-ink-950 text-white antialiased;

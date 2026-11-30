@@ -116,7 +116,7 @@ export default function Painel() {
                   <span className="block truncate font-semibold">{r.exercicio}</span>
                   <span className="text-xs text-zinc-500">{ROTULO_TIPO[r.tipo]} · {formatarData(r.data)}</span>
                 </span>
-                <span className="font-mono font-bold text-brand-400">
+                <span className="shrink-0 whitespace-nowrap font-mono font-bold text-brand-400">
                   {r.tipo === "repeticoes" ? `${r.valor} reps` : formatarKg(Number(r.valor))}
                 </span>
               </li>

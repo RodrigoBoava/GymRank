@@ -321,7 +321,7 @@ export default function RegistroSeries({ item, data, onSalvo }) {
                 <Stepper id={`min-${i}`} rotulo="Minutos" valor={s.kg} onChange={(v) => mudar(i, "kg", v)} passo={5} min={0} max={600} />
               ) : (
                 <>
-                  <div className="grid grid-cols-2 gap-3">
+                  <div className="grid gap-3 min-[360px]:grid-cols-2">
                     <Stepper id={`reps-${i}`} rotulo="Repetições" valor={s.reps} onChange={(v) => mudar(i, "reps", v)} passo={1} min={0} max={300} />
                     <Stepper id={`kg-${i}`} rotulo={rotuloKg} valor={s.kg} onChange={(v) => mudar(i, "kg", v)} passo={passoKg} />
                   </div>

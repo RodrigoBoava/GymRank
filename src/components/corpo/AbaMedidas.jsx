@@ -88,7 +88,7 @@ export default function AbaMedidas({ medidas, base, onSalva, onApagada, onCalcul
 
           <fieldset className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             <legend className="mb-2 text-xs font-semibold uppercase tracking-wide text-zinc-500">Dados da avaliação</legend>
-            <label className="flex flex-col gap-1 text-xs font-medium text-zinc-400">
+            <label className="col-span-2 flex flex-col gap-1 text-xs font-medium text-zinc-400 min-[360px]:col-span-1">
               Data
               <input type="date" value={data} max={hojeISO()} onChange={(e) => e.target.value && abrir(e.target.value)}
                 className="min-h-11 rounded-xl border border-white/10 bg-ink-900 px-3 text-base text-white outline-none focus:border-brand-500" />

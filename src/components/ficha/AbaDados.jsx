@@ -66,7 +66,7 @@ export default function AbaDados() {
 
       <form onSubmit={salvar} className="cartao mt-5 p-4">
         <p className="mb-3 flex items-center gap-2 text-sm font-bold"><Scale className="size-4 text-brand-400" /> Registrar peso corporal</p>
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid gap-3 min-[360px]:grid-cols-2">
           <Stepper id="peso-novo" rotulo="Peso (kg)" valor={valor} onChange={setValor} passo={0.1} min={0} max={400} placeholder={ultimo ? String(ultimo.peso_kg).replace(".", ",") : "0"} />
           <label className="flex flex-col gap-1 text-xs font-medium text-zinc-400">
             Data

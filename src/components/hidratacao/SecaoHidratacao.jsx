@@ -350,10 +350,10 @@ export default function SecaoHidratacao() {
         <h3 className="flex items-center gap-2 text-sm font-semibold text-zinc-300">
           <TrendingUp className="size-4 text-azul-300" /> Últimos 7 dias
         </h3>
-        <div className="mt-3 grid grid-cols-3 gap-2">
+        <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
           <Dado pequeno rotulo="Média/dia" valor={semana.diasConsiderados ? formatarLitros(semana.media) : "—"} cor="text-azul-300" />
           <Dado pequeno rotulo="Dias na meta" valor={`${semana.diasMeta}/${semana.diasConsiderados || 7}`} cor="text-ok-400" />
-          <div className="rounded-xl bg-white/5 px-3 py-2.5">
+          <div className="col-span-2 rounded-xl bg-white/5 px-3 py-2.5 sm:col-span-1">
             <p className="text-xs text-zinc-400">Consistência</p>
             <p className={`mt-1 flex items-center gap-1 text-sm font-bold leading-tight ${COR_NIVEL[semana.consistencia.cor]}`}>
               <CalendarCheck className="size-4 shrink-0" /> {semana.consistencia.rotulo}
