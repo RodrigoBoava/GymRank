@@ -62,7 +62,9 @@ async function enviar(inscricoes: Inscricao[], aviso: Aviso) {
   for (const i of inscricoes) {
     try {
       await app.subscribe({ endpoint: i.endpoint, keys: { p256dh: i.p256dh, auth: i.auth } })
-        .pushTextMessage(JSON.stringify(aviso), { ttl: 3600, urgency: webpush.Urgency.Normal, topic: aviso.tag });
+        // Sem "Topic": a Apple recusa tópicos cujo tamanho não é base64 válido (ex.: "teste", "sequencia").
+        // Notificações repetidas já são substituídas no aparelho pela "tag" do service worker.
+        .pushTextMessage(JSON.stringify(aviso), { ttl: 3600, urgency: webpush.Urgency.Normal });
       ok++;
     } catch (e) {
       const status = e instanceof webpush.PushMessageError ? e.response.status : 0;
