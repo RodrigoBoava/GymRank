@@ -100,7 +100,7 @@ function useCartao({ aberto, carregando, resumo, fichaNome, data, gasto, pontos 
   return cartao.chave === chave ? cartao : { arquivo: null, url: null };
 }
 
-export default function ResumoTreino({ aberto, onFechar, ficha, itens, data }) {
+export default function ResumoTreino({ aberto, onFechar, ficha, itens, data, finalizado = false }) {
   const { avisar } = useToast();
   const { perfil } = useAuth();
   const peso = Number(perfil?.peso_kg) || 0;
@@ -131,7 +131,7 @@ export default function ResumoTreino({ aberto, onFechar, ficha, itens, data }) {
     }
   }
 
-  const titulo = resumo?.completo ? "Treino concluído!" : "Resumo do treino";
+  const titulo = resumo?.completo ? "Treino concluído!" : finalizado ? "Treino finalizado!" : "Resumo do treino";
 
   return (
     <Folha aberta={aberto} onFechar={onFechar} titulo={titulo}>
@@ -148,10 +148,13 @@ export default function ResumoTreino({ aberto, onFechar, ficha, itens, data }) {
             initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ type: "spring", stiffness: 220, damping: 16 }}
             className="text-center"
           >
-            <p className="text-5xl" aria-hidden="true">{resumo.completo ? "💪" : "📋"}</p>
+            <p className="text-5xl" aria-hidden="true">{resumo.completo || finalizado ? "💪" : "📋"}</p>
             <p className="mt-2 font-display text-3xl font-extrabold uppercase tracking-wide">
               {ficha?.nome} <span className="text-brand-500">{resumo.completo ? "feito" : `${resumo.feitos}/${resumo.total}`}</span>
             </p>
+            {finalizado && !resumo.completo && (
+              <p className="mt-1 text-sm text-zinc-300">Bom treino! Os exercícios que faltaram ficam para a próxima.</p>
+            )}
             {pontosDia > 0 && (
               <p className="mt-1 text-sm font-bold text-ok-400">+{pontosDia} pontos hoje no ranking</p>
             )}
